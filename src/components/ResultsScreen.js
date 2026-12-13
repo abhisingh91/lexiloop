@@ -23,7 +23,8 @@ function promptFor(e) {
 export default function ResultsScreen({ mission, onAgain, onHome }) {
   const { config, entries, review, reason, retryReview } = mission;
   const answered = entries.filter((e) => !e.skipped);
-  const skipped = entries.length - answered.length;
+  const skippedEntries = entries.filter((e) => e.skipped);
+  const skipped = skippedEntries.length;
   const loading = review.status === "loading";
   const results = review.results;
   const correct = results.filter((r) => r.verdict === "correct").length;
@@ -59,6 +60,20 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
             <div><button type="button" className="btn btn-secondary" onClick={retryReview}><Icon name="refresh" size={16} /> Retry review</button></div>
           </div>
         </div>
+      )}
+
+      {skipped > 0 && (
+        <section className="skipped-review" aria-labelledby="skipped-review-title">
+          <h2 id="skipped-review-title">Words to revisit <span>{skipped}</span></h2>
+          <ul>
+            {skippedEntries.map((entry, i) => (
+              <li key={`${entry.word}-skipped-${i}`}>
+                <strong>{entry.word}</strong>
+                <span>{entry.meaning}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {review.status === "done" && answered.length > 0 && (
