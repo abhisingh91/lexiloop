@@ -9,10 +9,9 @@ export default function SetupScreen({ state, onPref, onStart, onReset, error }) 
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Vocabulary practice, B1 – C1</p>
+        <p className="eyebrow">Vocabulary practice · B1–C1</p>
         <h1>Learn words you will <em>actually use.</em></h1>
-        <p className="lead">Short timed sessions that move you from recognising a word to using it naturally —
-          with instant, specific feedback on every answer.</p>
+        <p className="lead">Short, focused sessions that help you recognise words and use them naturally, with clear feedback on your answers.</p>
       </section>
 
       <div className="grid-main">
@@ -43,7 +42,7 @@ export default function SetupScreen({ state, onPref, onStart, onReset, error }) 
           {error && <p className="notice notice-warn" role="alert"><Icon name="alert" size={16} /> {error}</p>}
           <div className="start-row">
             <p className="muted small">{mission.title} · {prefs.duration / 60} min · {prefs.level === "Mixed" ? "all levels" : prefs.level}.
-              Answers are reviewed together when the session ends.</p>
+              Answers are checked after the session; some may receive an AI second opinion.</p>
             <button type="button" className="btn btn-primary" onClick={onStart}>Start session <Icon name="arrow" /></button>
           </div>
         </section>
