@@ -1,10 +1,12 @@
  "use client";
+import { useState } from "react";
 import { Icon, Segmented } from "./ui.js";
 import ProgressPanel from "./ProgressPanel.js";
 import { MISSIONS, RELATIONS, DURATIONS, LEVEL_OPTIONS } from "../lib/modes.js";
 
 export default function SetupScreen({ state, bank, onPref, onStart, onReset, error }) {
   const { prefs } = state;
+  const [wordBankOpen, setWordBankOpen] = useState(false);
   const mission = MISSIONS.find((m) => m.id === prefs.mission);
   const levels = ["B1", "B2", "C1"];
   const supportsPractice = (w) => prefs.mission === "relations"
@@ -55,11 +57,12 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
             <Segmented label="Relation" value={prefs.relation} onChange={(relation) => onPref({ relation })} options={RELATIONS} />
           )}
 
-          <details className="wordbank">
-            <summary>
+          <section className="wordbank">
+            <div className="wordbank-summary">
               <span className="wordbank-summary-copy"><strong>Explore the word bank</strong><small>{prefs.level === "Mixed" ? "Browse vocabulary across all levels" : `Browse the ${prefs.level} collection`}</small></span>
-              <span className="wordbank-summary-meta"><strong>{visibleWords.length}</strong><span>words</span><span className="wordbank-view">View list</span></span>
-            </summary>
+              <span className="wordbank-summary-meta"><strong>{visibleWords.length}</strong><span>words</span><button type="button" className="wordbank-view" aria-expanded={wordBankOpen} onClick={() => setWordBankOpen((open) => !open)}>{wordBankOpen ? "Hide list" : "View list"}</button></span>
+            </div>
+            {wordBankOpen && (
             <div className={`wordbank-levels ${prefs.level === "Mixed" ? "mixed" : "single"}`}>
               {wordGroups.map(({ level, words }) => (
                 <section className="wordbank-level" key={level}>
@@ -68,7 +71,8 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
                 </section>
               ))}
             </div>
-          </details>
+            )}
+          </section>
 
           {error && <p className="notice notice-warn" role="alert"><Icon name="alert" size={16} /> {error}</p>}
           <div className="start-row">
