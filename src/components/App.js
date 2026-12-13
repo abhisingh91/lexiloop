@@ -5,8 +5,7 @@ import SetupScreen from "./SetupScreen.js";
 import PlayScreen from "./PlayScreen.js";
 import ResultsScreen from "./ResultsScreen.js";
 import { useMission } from "../hooks/useMission.js";
-import { mergeBank, supports } from "../lib/vocabulary.js";
-import { unseenCount } from "../lib/deck.js";
+import { mergeBank } from "../lib/vocabulary.js";
 import { engineMode } from "../lib/modes.js";
 import {
   DEFAULT_STATE, applyResults, getServerState, getState, mergeGenerated, subscribe, updateState,
@@ -21,7 +20,6 @@ export default function App() {
 
   const mission = useMission({ onReviewed: (payload) => updateState((s) => applyResults(s, payload)) });
 
-  // Resolve and apply the colour theme (system follows the OS and updates live).
   useEffect(() => {
     const query = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
@@ -34,20 +32,20 @@ export default function App() {
 
   const setPref = useCallback((patch) => updateState((s) => ({ ...s, prefs: { ...s.prefs, ...patch } })), []);
 
-  // Top up the deck with AI words in the background when a mode is nearly exhausted. Never blocks play.
+  // Add a fresh batch after each session starts. It is saved for the next session, so play never waits.
   const expandBank = useCallback((mode, level) => {
     const key = `${mode}:${level}`;
-    const pool = bank.filter((w) => supports(w, mode) && (level === "Mixed" || w.level === level));
-    if (requested.current.has(key) || unseenCount(pool, state.history[mode]) >= 8) return;
+    if (requested.current.has(key)) return;
     requested.current.add(key);
     fetch("/api/words", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ mode, level, exclude: state.bank.map((w) => w.word) }),
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => { if (data?.words?.length) updateState((s) => mergeGenerated(s, data.words)); })
-      .catch(() => requested.current.delete(key));
-  }, [bank, state.history, state.bank]);
+      .catch(() => {})
+      .finally(() => requested.current.delete(key));
+  }, [state.bank]);
 
   const startSession = useCallback(() => {
     const mode = engineMode(prefs.mission, prefs.relation);
@@ -72,7 +70,7 @@ export default function App() {
         {mission.phase === "done" && <ResultsScreen mission={mission} onAgain={startSession} onHome={goHome} />}
       </main>
       <footer className="footer">
-        <span>Progress is stored privately in this browser. Sentence and relation answers that need a second opinion are sent to Google Gemini for review.</span>
+        <span>Your progress stays in this browser. Answers that need an AI second opinion are sent to Google Gemini for feedback.</span>
       </footer>
     </div>
   );
