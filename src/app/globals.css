@@ -68,7 +68,8 @@ h2 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
 .wordbank summary strong { font-size: 14px; }
 .wordbank summary small { color: var(--muted); font-size: 12.5px; }
 .wordbank-total { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; }
-.wordbank[open] .wordbank-total svg { transform: rotate(180deg); }
+.wordbank-total > span { display: inline-block; transition: transform .15s; font-size: 18px; line-height: 1; }
+.wordbank[open] .wordbank-total > span { transform: rotate(180deg); }
 .wordbank-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .wordbank-level { min-width: 0; padding: 12px; border-radius: 10px; background: var(--surface-2); }
 .wordbank-level h3 { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 8px; }
