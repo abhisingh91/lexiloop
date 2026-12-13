@@ -44,7 +44,7 @@ Requires Node.js 20.9 or newer. Get a free key at https://aistudio.google.com/ap
 
 ## Vocabulary
 
-- 94 curated words with hand-written definitions, synonyms, antonyms and Context scenes (`src/lib/data/`).
+- 94 curated words with hand-written definitions, synonyms, antonyms and Context scenes (`src/lib/data/`): 33 B1, 37 B2 and 24 C1. Mode-specific pools are smaller where a word has no reviewed antonym or Context scene.
 - Decks surface unseen words first, then resurface words a learner missed (`src/lib/deck.js`).
 - The vocabulary bank is fixed and curated; no AI vocabulary-generation requests are made during play.
 - The setup screen includes an expandable word-bank browser showing the available words by CEFR level and practice type.
