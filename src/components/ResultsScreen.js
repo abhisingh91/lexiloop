@@ -113,8 +113,8 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
       )}
 
       <div className="results-actions">
-        <button type="button" className="btn btn-primary" onClick={onAgain}>Practise again <Icon name="arrow" /></button>
-        <button type="button" className="btn btn-secondary" onClick={onHome}>Back to start</button>
+        <button type="button" className="btn btn-primary" onClick={onAgain} disabled={loading}>Practise again <Icon name="arrow" /></button>
+        <button type="button" className="btn btn-secondary" onClick={onHome} disabled={loading}>Back to start</button>
       </div>
     </section>
   );
