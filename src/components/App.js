@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Header from "./Header.js";
 import SetupScreen from "./SetupScreen.js";
 import PlayScreen from "./PlayScreen.js";
@@ -7,17 +7,13 @@ import ResultsScreen from "./ResultsScreen.js";
 import { useMission } from "../hooks/useMission.js";
 import { mergeBank } from "../lib/vocabulary.js";
 import { engineMode } from "../lib/modes.js";
-import {
-  DEFAULT_STATE, applyResults, getServerState, getState, mergeGenerated, subscribe, updateState,
-} from "../lib/storage.js";
+import { DEFAULT_STATE, applyResults, getServerState, getState, subscribe, updateState } from "../lib/storage.js";
 
 export default function App() {
   const state = useSyncExternalStore(subscribe, getState, getServerState);
   const { prefs } = state;
-  const bank = useMemo(() => mergeBank(state.bank), [state.bank]);
+  const bank = useMemo(() => mergeBank(), []);
   const [error, setError] = useState("");
-  const requested = useRef(new Set());
-
   const mission = useMission({ onReviewed: (payload) => updateState((s) => applyResults(s, payload)) });
 
   useEffect(() => {
@@ -32,28 +28,12 @@ export default function App() {
 
   const setPref = useCallback((patch) => updateState((s) => ({ ...s, prefs: { ...s.prefs, ...patch } })), []);
 
-  // Add a fresh batch after each session starts. It is saved for the next session, so play never waits.
-  const expandBank = useCallback((mode, level) => {
-    const key = `${mode}:${level}`;
-    if (requested.current.has(key)) return;
-    requested.current.add(key);
-    fetch("/api/words", {
-      method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode, level, exclude: state.bank.map((w) => w.word) }),
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => { if (data?.words?.length) updateState((s) => mergeGenerated(s, data.words)); })
-      .catch(() => {})
-      .finally(() => requested.current.delete(key));
-  }, [state.bank]);
-
   const startSession = useCallback(() => {
     const mode = engineMode(prefs.mission, prefs.relation);
     const count = mission.start({ mode, level: prefs.level, duration: prefs.duration }, bank, state.history[mode]);
     if (!count) { setError("No words are available for this selection yet. Try another level or practice type."); return; }
     setError("");
-    expandBank(mode, prefs.level);
-  }, [prefs, bank, state.history, mission, expandBank]);
+  }, [prefs, bank, state.history, mission]);
 
   const goHome = useCallback(() => { setError(""); mission.reset(); }, [mission]);
 
@@ -63,7 +43,7 @@ export default function App() {
       <Header theme={prefs.theme} onTheme={(theme) => setPref({ theme })} onHome={goHome} inSession={mission.phase === "playing"} />
       <main id="main" className="main">
         {mission.phase === "idle" && (
-          <SetupScreen state={state} onPref={setPref} onStart={startSession} error={error}
+          <SetupScreen state={state} bank={bank} onPref={setPref} onStart={startSession} error={error}
             onReset={() => updateState(() => ({ ...DEFAULT_STATE, prefs: state.prefs }))} />
         )}
         {mission.phase === "playing" && <PlayScreen mission={mission} />}
