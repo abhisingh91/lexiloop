@@ -19,3 +19,18 @@ test("applyResults records history, session and best score immutably", () => {
   assert.deepEqual(next.sessions[0], { ts: 1000, mode: "meaning", level: "B2", correct: 1, verified: 2, answered: 3, score: 10 });
   assert.equal(next.best.meaning, 10);
 });
+
+
+test("skip-only sessions are saved and queued for another attempt without scoring", () => {
+  const next = applyResults(DEFAULT_STATE, {
+    mode: "synonym",
+    level: "B1",
+    entries: [{ word: "lucid", skipped: true }],
+    results: [],
+  }, 2000);
+  assert.equal(next.history.synonym.lucid.seen, 1);
+  assert.equal(next.history.synonym.lucid.missed, 1);
+  assert.deepEqual(next.sessions[0], {
+    ts: 2000, mode: "synonym", level: "B1", correct: 0, verified: 0, answered: 0, score: 0,
+  });
+});
