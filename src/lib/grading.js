@@ -1,0 +1,76 @@
+// Deterministic grading. Pure functions only (no I/O) so they are easy to test.
+// Verdicts: "correct" | "incorrect" | "needs-review" (an AI second opinion is required).
+
+export const normalize = (value) =>
+  String(value ?? "")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z\s'-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Common inflections of a headword (plural, tense, -ing, -ly, y→ies/ied, doubled consonant). */
+export function forms(word) {
+  const w = normalize(word);
+  const set = new Set([w, `${w}s`, `${w}es`, `${w}ed`, `${w}d`, `${w}ing`, `${w}ly`]);
+  const last = w.slice(-1);
+  if (w.endsWith("e")) { set.add(`${w.slice(0, -1)}ing`); set.add(`${w.slice(0, -1)}ably`); }
+  if (w.endsWith("y")) { set.add(`${w.slice(0, -1)}ies`); set.add(`${w.slice(0, -1)}ied`); set.add(`${w.slice(0, -1)}ily`); }
+  if (w.endsWith("le")) set.add(`${w.slice(0, -1)}y`);
+  if (/[^aeiou][aeiou][^aeiouwxy]$/.test(w)) { set.add(`${w}${last}ing`); set.add(`${w}${last}ed`); }
+  return set;
+}
+
+export const containsWord = (text, word) => {
+  const wordForms = forms(word);
+  return normalize(text).split(" ").some((token) => wordForms.has(token));
+};
+
+export function editDistance(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return dp[a.length][b.length];
+}
+
+const result = (verdict, feedback) => ({ verdict, feedback });
+
+/**
+ * entry: { mode, word, meaning, scene, response, synonyms, antonyms }
+ * Returns { verdict, feedback }. "needs-review" means the answer cannot be judged locally.
+ */
+export function gradeLocal(entry) {
+  const answer = normalize(entry.response);
+  const word = normalize(entry.word);
+  const wordForms = forms(word);
+
+  if (!answer) return result("incorrect", "No answer was given.");
+
+  if (entry.mode === "meaning") {
+    if (wordForms.has(answer)) return result("correct", "Correct word recalled.");
+    if (word.length >= 7 && editDistance(answer, word) <= 1)
+      return result("correct", `Correct — mind the spelling: “${word}”.`);
+    return result("incorrect", `The word was “${word}”.`);
+  }
+
+  if (entry.mode === "synonym" || entry.mode === "antonym") {
+    const isSyn = entry.mode === "synonym";
+    const accepted = (isSyn ? entry.synonyms : entry.antonyms) || [];
+    const opposite = (isSyn ? entry.antonyms : entry.synonyms) || [];
+    if (wordForms.has(answer)) return result("incorrect", "That is the target word itself.");
+    if (accepted.some((a) => forms(a).has(answer))) return result("correct", `Valid ${isSyn ? "synonym" : "antonym"}.`);
+    if (opposite.some((a) => forms(a).has(answer)))
+      return result("incorrect", `That is actually ${isSyn ? "an antonym" : "a synonym"}.`);
+    return result("needs-review", "");
+  }
+
+  // sentence
+  const tokens = answer.split(" ").filter(Boolean);
+  if (!containsWord(answer, word)) return result("incorrect", `Use “${word}” (or a form of it) in your sentence.`);
+  if (tokens.length < 4) return result("incorrect", "Write a complete sentence of at least four words.");
+  if (answer === normalize(entry.scene)) return result("incorrect", "Write your own sentence, not the scene.");
+  return result("needs-review", "");
+}
