@@ -34,7 +34,7 @@ export default function ProgressPanel({ state, onReset }) {
         <>
           <dl className="stats">
             <div><dt>Sessions</dt><dd>{sessions.length}</dd></div>
-            <div><dt>Words encountered</dt><dd>{words}</dd></div>
+            <div><dt>Words practised</dt><dd>{words}</dd></div>
             <div><dt>Accuracy</dt><dd>{accuracy === null ? "—" : `${accuracy}%`}</dd></div>
             <div><dt>Best score</dt><dd>{top}</dd></div>
           </dl>

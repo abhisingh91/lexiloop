@@ -198,8 +198,7 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 .shell { max-width: 1120px; }
 .topbar { height: 76px; border-bottom: 1px solid color-mix(in srgb,var(--border) 72%,transparent); }
 .brand { transition: color .15s ease; }
-.brand:hover:not(:disabled) { color: var(--accent); }
-.brand:disabled { cursor: wait; opacity: .65; }
+.brand:hover { color: var(--accent); }
 .hero { padding: 48px 0 34px; }
 .hero .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
 .hero .eyebrow::before { content: ""; width: 20px; height: 1px; background: currentColor; opacity: .65; }
@@ -331,72 +330,3 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 .mission-blurb { font-size: 13px; color: var(--muted); line-height: 1.4; }
 @media (max-width: 600px) { .mission-blurb { flex-basis: 100%; padding-left: 44px; } }
 
-
-
-/* Skipped prompts stay visible as a gentle review queue on the results screen. */
-.skipped-review {
-  margin: 20px 0;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-}
-.skipped-review h2 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-  font-size: 15px;
-}
-.skipped-review h2 span {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.skipped-review ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 16px;
-  list-style: none;
-}
-.skipped-review li {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.skipped-review li strong {
-  font-size: 13.5px;
-}
-.skipped-review li span {
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.45;
-}
-@media (max-width: 600px) {
-  .skipped-review ul { grid-template-columns: 1fr; }
-}
-
-
-.review-reference {
-  display: flex;
-  gap: 10px;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.review-reference span {
-  flex: none;
-  min-width: 84px;
-  padding-top: 3px;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-@media (max-width: 600px) {
-  .review-reference span { min-width: 70px; }
-}

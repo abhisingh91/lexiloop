@@ -38,11 +38,7 @@ export function applyResults(state, { mode, level, entries, results }, now = Dat
   for (const e of entries) {
     const prev = modeHistory[e.word] || { seen: 0, last: 0, missed: 0 };
     let missed = prev.missed;
-    if (e.skipped) {
-      // A skipped prompt signals that the learner wants to move on, not that
-      // they know the word. Keep it in the review queue without affecting score.
-      missed += 1;
-    } else {
+    if (!e.skipped) {
       const r = results[ri++];
       if (r.verdict === "correct") { verified++; correct++; missed = Math.max(0, missed - 1); }
       else if (r.verdict === "incorrect") { verified++; missed += 1; }

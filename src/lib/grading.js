@@ -37,24 +37,6 @@ export function editDistance(a, b) {
 
 const result = (verdict, feedback) => ({ verdict, feedback });
 
-/**
- * Grade a completed session when the review endpoint cannot be reached.
- * Deterministic answers retain their local verdict; anything needing judgement
- * stays unverified rather than being guessed.
- */
-export function gradeOffline(entries) {
-  return entries.filter((entry) => !entry.skipped).map((entry) => {
-    const local = gradeLocal(entry);
-    const unverified = local.verdict === "needs-review";
-    return {
-      verdict: unverified ? "unverified" : local.verdict,
-      feedback: local.feedback || (unverified ? "The AI tutor could not check this one just now." : ""),
-      suggestion: "",
-      source: unverified ? "none" : "local",
-    };
-  });
-}
-
 export function gradeLocal(entry) {
   const answer = normalize(entry.response);
   const word = normalize(entry.word);

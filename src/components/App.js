@@ -40,8 +40,7 @@ export default function App() {
   return (
     <div className="shell">
       <a href="#main" className="skip-link">Skip to content</a>
-      <Header theme={prefs.theme} onTheme={(theme) => setPref({ theme })} onHome={goHome}
-        inSession={mission.phase === "playing"} busy={mission.phase === "done" && mission.review.status === "loading"} />
+      <Header theme={prefs.theme} onTheme={(theme) => setPref({ theme })} onHome={goHome} inSession={mission.phase === "playing"} />
       <main id="main" className="main">
         {mission.phase === "idle" && (
           <SetupScreen state={state} bank={bank} onPref={setPref} onStart={startSession} error={error}

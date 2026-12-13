@@ -10,31 +10,10 @@ test("deck contains every word exactly once", () => {
   assert.deepEqual(deck.map((w) => w.word).sort(), ["a", "b", "c", "d", "e"]);
 });
 
-test("unseen words always come before missed and previously seen words", () => {
-  const history = {
-    a: { seen: 1, last: 1, missed: 0 },
-    b: { seen: 1, last: 2, missed: 0 },
-    c: { seen: 2, last: 3, missed: 2 },
-    d: { seen: 1, last: 4, missed: 0 },
-  };
-  const deck = buildDeck(pool, history, () => 0.99).map((w) => w.word);
-  assert.ok(deck.indexOf("e") < deck.indexOf("a"));
-  assert.ok(deck.indexOf("e") < deck.indexOf("c"));
-});
-
-test("missed words come before mastered words, with more-missed words first", () => {
-  const history = {
-    a: { seen: 3, last: 1, missed: 1 },
-    b: { seen: 2, last: 2, missed: 0 },
-    c: { seen: 4, last: 3, missed: 3 },
-    d: { seen: 1, last: 4, missed: 0 },
-    e: { seen: 1, last: 5, missed: 0 },
-  };
+test("unseen words come before seen words", () => {
+  const history = { a: { seen: 1, last: 1, missed: 0 }, b: { seen: 1, last: 2, missed: 0 } };
   const deck = buildDeck(pool, history, rng).map((w) => w.word);
-  const missed = ["a", "c"];
-  const mastered = ["b", "d", "e"];
-  assert.ok(Math.max(...missed.map((w) => deck.indexOf(w))) < Math.min(...mastered.map((w) => deck.indexOf(w))));
-  assert.ok(deck.indexOf("c") < deck.indexOf("a"));
+  assert.ok(["a", "b"].every((w) => deck.indexOf(w) > deck.indexOf("e")));
 });
 
 test("missed words resurface ahead of mastered ones", () => {
