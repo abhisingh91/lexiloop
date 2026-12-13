@@ -178,7 +178,7 @@ export const SCENES = {
   ubiquitous: "Wherever you travel today, you can spot a smartphone in nearly every hand.",
   unprecedented: "Floods hit the region at a scale never seen in recorded history.",
   vindicate: "New evidence proves the scientist was right all along and clears her name.",
-  withstand: "A skyscraper is designed so that it can resist earthquakes and hurricane winds.",,
+  withstand: "A skyscraper is designed so that it can resist earthquakes and hurricane winds.",
 acknowledge: "When the reviewer points out a factual error, the author accepts it openly and updates the report.",
 afford: "They would love to take a long holiday, but their budget and schedule do not allow it.",
 apparent: "At first the cause is unclear, but after checking the logs it becomes easy to see.",
