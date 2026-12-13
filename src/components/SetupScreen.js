@@ -7,14 +7,15 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
   const { prefs } = state;
   const mission = MISSIONS.find((m) => m.id === prefs.mission);
   const levels = ["B1", "B2", "C1"];
-  const counts = Object.fromEntries(levels.map((level) => [level, bank.filter((w) => w.level === level && (
-    prefs.mission === "relations" ? Boolean(w[prefs.relation === "synonym" ? "synonyms" : "antonyms"]?.length) :
-    prefs.mission === "sentence" ? Boolean(w.scene && w.meaning) : Boolean(w.meaning)
-  )).length]));
-  const visibleWords = bank.filter((w) => (prefs.level === "Mixed" || w.level === prefs.level) && (
-    prefs.mission === "relations" ? Boolean(w[prefs.relation === "synonym" ? "synonyms" : "antonyms"]?.length) :
-    prefs.mission === "sentence" ? Boolean(w.scene && w.meaning) : Boolean(w.meaning)
-  ));
+  const supportsPractice = (w) => prefs.mission === "relations"
+    ? Boolean(w[prefs.relation === "synonym" ? "synonyms" : "antonyms"]?.length)
+    : prefs.mission === "sentence" ? Boolean(w.scene && w.meaning) : Boolean(w.meaning);
+  const visibleLevels = prefs.level === "Mixed" ? levels : [prefs.level];
+  const visibleWords = bank.filter((w) => visibleLevels.includes(w.level) && supportsPractice(w));
+  const wordGroups = visibleLevels.map((level) => ({
+    level,
+    words: visibleWords.filter((w) => w.level === level),
+  }));
 
   return (
     <>
@@ -51,19 +52,16 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
 
           <details className="wordbank">
             <summary>
-              <span><strong>Explore the word bank</strong><small>See every word available for this practice type</small></span>
-              <span className="wordbank-total">{visibleWords.length} words <span aria-hidden="true">⌄</span></span>
+              <span><strong>Explore the word bank</strong><small>{prefs.level === "Mixed" ? "Browse vocabulary across all levels" : `Browse the ${prefs.level} collection`}</small></span>
+              <span className="wordbank-summary-meta"><strong>{visibleWords.length}</strong><span>words</span><span className="wordbank-view">View list</span></span>
             </summary>
-            <div className="wordbank-levels">
-              {levels.map((level) => {
-                const words = bank.filter((w) => w.level === level && (prefs.mission === "relations"
-                  ? Boolean(w[prefs.relation === "synonym" ? "synonyms" : "antonyms"]?.length)
-                  : prefs.mission === "sentence" ? Boolean(w.scene && w.meaning) : Boolean(w.meaning)));
-                return <section className="wordbank-level" key={level}>
-                  <h3>{level}<span>{counts[level]} words</span></h3>
+            <div className={`wordbank-levels ${prefs.level === "Mixed" ? "mixed" : "single"}`}>
+              {wordGroups.map(({ level, words }) => (
+                <section className="wordbank-level" key={level}>
+                  <h3>{level}<span>{words.length} words</span></h3>
                   <ul>{words.map((w) => <li key={w.word} title={w.meaning}>{w.word}</li>)}</ul>
-                </section>;
-              })}
+                </section>
+              ))}
             </div>
           </details>
 
