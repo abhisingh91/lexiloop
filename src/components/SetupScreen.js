@@ -44,7 +44,7 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
                   className={prefs.mission === m.id ? "mission active" : "mission"} onClick={() => onPref({ mission: m.id })}>
                   <span className="mission-icon"><Icon name={m.icon} size={20} /></span>
                   <strong>{m.title}</strong>
-                  <span>{m.blurb}</span>
+                  <span className="mission-blurb">{m.blurb}</span>
                   {prefs.mission === m.id && <span className="mission-selected"><Icon name="check" size={13} /> Selected</span>}
                 </button>
               ))}
@@ -74,7 +74,7 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
           <div className="start-row">
             <div className="session-details">
               <p className="session-meta">{mission.title} <span>·</span> {prefs.duration / 60} min <span>·</span> {prefs.level === "Mixed" ? "All levels" : prefs.level}</p>
-              <p className="session-note">Answers are reviewed after your session. Some may receive an AI-assisted check.</p>
+              <p className="session-note">Answers are reviewed after your session. Some answers may also get an AI check.</p>
             </div>
             <button type="button" className="btn btn-primary" onClick={onStart}>Start session <Icon name="arrow" /></button>
           </div>
