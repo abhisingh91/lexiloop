@@ -107,7 +107,7 @@ export function useMission({ onReviewed } = {}) {
     if (!skipped && !response.trim()) return false;
     const entry = {
       mode: configRef.current.mode, word: word.word, meaning: word.meaning, scene: word.scene || "",
-      synonyms: word.synonyms || [], antonyms: word.antonyms || [], origin: word.origin,
+      example: word.example || "", synonyms: word.synonyms || [], antonyms: word.antonyms || [], origin: word.origin,
       response: skipped ? "" : response.trim(), skipped,
     };
     entriesRef.current = [...entriesRef.current, entry];
