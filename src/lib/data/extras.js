@@ -47,7 +47,7 @@ adequate: ["inadequate","insufficient"],
 allocate: ["withhold","reclaim"],
 consecutive: ["interrupted","separate"],
 conventional: ["unconventional","innovative"],
-derive: ["originate","create"],
+
 disrupt: ["stabilize","restore"],
 exceed: ["fall short","underperform"],
 incentive: ["deterrent","discouragement"],
