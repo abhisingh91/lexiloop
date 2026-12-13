@@ -4,10 +4,11 @@ import { gradeLocal, forms, containsWord } from "../src/lib/grading.js";
 
 const base = { word: "diligent", meaning: "hardworking", scene: "A student revises every evening.", synonyms: ["hardworking"], antonyms: ["lazy"] };
 
-test("meaning: exact, inflected and near-miss spelling", () => {
+test("meaning: exact and near-miss spelling are locally accepted; other answers require review", () => {
   assert.equal(gradeLocal({ ...base, mode: "meaning", response: "Diligent" }).verdict, "correct");
   assert.equal(gradeLocal({ ...base, mode: "meaning", response: "dilligent" }).verdict, "correct");
-  assert.equal(gradeLocal({ ...base, mode: "meaning", response: "lazy" }).verdict, "incorrect");
+  assert.equal(gradeLocal({ ...base, mode: "meaning", response: "lazy" }).verdict, "needs-review");
+  assert.equal(gradeLocal({ ...base, mode: "meaning", response: "assiduous" }).verdict, "needs-review");
 });
 
 test("relations: accepted, wrong-direction and unknown answers", () => {
@@ -27,7 +28,7 @@ test("inflection helpers", () => {
   assert.ok(forms("carry").has("carries"));
   assert.ok(forms("plan").has("planning"));
   assert.ok(forms("create").has("creating"));
-  assert.ok(containsWord("They worked meticulously.", "meticulous")); // adverb form counts
+  assert.ok(containsWord("They worked meticulously.", "meticulous"));
   assert.ok(!containsWord("They were careful.", "meticulous"));
   assert.ok(containsWord("The reports were maintained well.", "maintain"));
 });

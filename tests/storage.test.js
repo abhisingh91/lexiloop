@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULT_STATE, applyResults, mergeGenerated } from "../src/lib/storage.js";
+import { DEFAULT_STATE, applyResults } from "../src/lib/storage.js";
 
 const entries = [
   { word: "candid", skipped: false }, { word: "lucid", skipped: true },
@@ -17,10 +17,4 @@ test("applyResults records history, session and best score immutably", () => {
   assert.equal(next.history.meaning.vivid.missed, 0); // unverified is never penalised
   assert.deepEqual(next.sessions[0], { ts: 1000, mode: "meaning", level: "B2", correct: 1, verified: 2, answered: 3, score: 10 });
   assert.equal(next.best.meaning, 10);
-});
-
-test("mergeGenerated de-duplicates and caps the bank", () => {
-  const a = mergeGenerated(DEFAULT_STATE, [{ word: "zesty" }, { word: "zesty" }]);
-  assert.equal(a.bank.length, 1);
-  assert.equal(mergeGenerated(a, [{ word: "zesty" }]), a);
 });

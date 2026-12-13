@@ -1,17 +1,17 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supports } from "../lib/vocabulary.js";
-import { buildDeck } from "../lib/deck.js";
+import { buildDeck, deckWordAt } from "../lib/deck.js";
 
-const MAX_ENTRIES = 100;
+const REVIEW_BATCH_SIZE = 100;
 const IDLE_REVIEW = { status: "idle", results: [], error: "", aiAvailable: true };
 
-/** Owns the full lifecycle of one practice session: deck → timed play → server review. */
 export function useMission({ onReviewed } = {}) {
-  const [phase, setPhase] = useState("idle"); // idle | playing | done
+  const [phase, setPhase] = useState("idle");
   const [config, setConfig] = useState(null);
   const [deck, setDeck] = useState([]);
   const [index, setIndex] = useState(0);
+  const [deckPosition, setDeckPosition] = useState(0);
   const [entries, setEntries] = useState([]);
   const [remaining, setRemaining] = useState(0);
   const [reason, setReason] = useState("time");
@@ -33,18 +33,23 @@ export function useMission({ onReviewed } = {}) {
     abortRef.current = controller;
     setReview({ ...IDLE_REVIEW, status: "loading" });
     try {
-      const res = await fetch("/api/evaluate", {
-        method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, cache: "no-store",
-        body: JSON.stringify({
-          entries: answered.map(({ mode, word, meaning, scene, response, synonyms, antonyms }) =>
-            ({ mode, word, meaning, scene, response, synonyms, antonyms })),
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(res.status === 429 ? "You're moving fast — wait a few seconds, then retry." : data.error || "The review service is unavailable.");
-      if (!Array.isArray(data.results) || data.results.length !== answered.length) throw new Error("The review came back incomplete.");
-      setReview({ status: "done", results: data.results, error: "", aiAvailable: data.aiAvailable !== false });
-      reviewedRef.current?.({ ...configRef.current, entries: list, results: data.results });
+      const results = [];
+      let aiAvailable = true;
+      for (let i = 0; i < answered.length; i += REVIEW_BATCH_SIZE) {
+        const batch = answered.slice(i, i + REVIEW_BATCH_SIZE);
+        const res = await fetch("/api/evaluate", {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, cache: "no-store",
+          body: JSON.stringify({ entries: batch.map(({ mode, word, meaning, scene, response, synonyms, antonyms }) =>
+            ({ mode, word, meaning, scene, response, synonyms, antonyms })) }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(res.status === 429 ? "You're moving fast — wait a few seconds, then retry." : data.error || "The review service is unavailable.");
+        if (!Array.isArray(data.results) || data.results.length !== batch.length) throw new Error("The review came back incomplete.");
+        results.push(...data.results);
+        aiAvailable = aiAvailable && data.aiAvailable !== false;
+      }
+      setReview({ status: "done", results, error: "", aiAvailable });
+      reviewedRef.current?.({ ...configRef.current, entries: list, results });
     } catch (err) {
       if (err?.name === "AbortError") return;
       setReview({ ...IDLE_REVIEW, status: "error", error: err?.message || "The review could not be completed." });
@@ -69,7 +74,6 @@ export function useMission({ onReviewed } = {}) {
     return () => clearInterval(timer);
   }, [phase, finish]);
 
-  /** cfg: { mode, level, duration }. Returns the number of available words (0 = cannot start). */
   const start = useCallback((cfg, bank, modeHistory) => {
     const pool = bank.filter((w) => supports(w, cfg.mode) && (cfg.level === "Mixed" || w.level === cfg.level));
     if (!pool.length) return 0;
@@ -78,14 +82,14 @@ export function useMission({ onReviewed } = {}) {
     entriesRef.current = [];
     configRef.current = cfg;
     endsAt.current = Date.now() + cfg.duration * 1000;
-    setConfig(cfg); setDeck(buildDeck(pool, modeHistory)); setIndex(0); setEntries([]);
+    setConfig(cfg); setDeck(buildDeck(pool, modeHistory)); setIndex(0); setDeckPosition(0); setEntries([]);
     setRemaining(cfg.duration); setReview(IDLE_REVIEW); setReason("time"); setPhase("playing");
     return pool.length;
   }, []);
 
   const submit = useCallback((response, skipped = false) => {
-    const word = deck[index];
-    if (!word || phase !== "playing" || entriesRef.current.length >= MAX_ENTRIES) return false;
+    const word = deckWordAt(deck, deckPosition);
+    if (!word || phase !== "playing") return false;
     if (!skipped && !response.trim()) return false;
     const entry = {
       mode: configRef.current.mode, word: word.word, meaning: word.meaning, scene: word.scene || "",
@@ -94,10 +98,15 @@ export function useMission({ onReviewed } = {}) {
     };
     entriesRef.current = [...entriesRef.current, entry];
     setEntries(entriesRef.current);
-    setIndex(index + 1);
-    if (index + 1 >= deck.length || entriesRef.current.length >= MAX_ENTRIES) finish("deck");
+    setIndex((current) => current + 1);
+    if (deckPosition + 1 >= deck.length) {
+      setDeck(buildDeck(deck, {}, Math.random));
+      setDeckPosition(0);
+    } else {
+      setDeckPosition((current) => current + 1);
+    }
     return true;
-  }, [deck, index, phase, finish]);
+  }, [deck, deckPosition, phase]);
 
   const reset = useCallback(() => {
     abortRef.current?.abort(); finishing.current = true; setPhase("idle"); setReview(IDLE_REVIEW);
@@ -105,7 +114,7 @@ export function useMission({ onReviewed } = {}) {
   const retryReview = useCallback(() => runReview(entriesRef.current), [runReview]);
 
   return {
-    phase, config, current: deck[index] || null, index, deckSize: deck.length, entries, remaining,
+    phase, config, current: deckWordAt(deck, deckPosition), index, deckSize: deck.length, entries, remaining,
     reason, review, start, submit, finish, reset, retryReview,
   };
 }

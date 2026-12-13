@@ -3,7 +3,7 @@ import { Badge, Icon } from "./ui.js";
 import { modeLabel } from "../lib/modes.js";
 
 const REASON = {
-  deck: "You completed every available word for this selection — great work.",
+  deck: "You've practised every word currently available for this selection.",
   manual: "Session finished early.",
   time: "Time is up.",
 };
@@ -62,8 +62,7 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
           {unverified > 0 && (
             <p className="notice">
               <Icon name="info" size={16} />
-              <span>{unverified} answer{unverified > 1 ? "s were" : " was"} not verified
-                {review.aiAvailable ? " because the AI tutor was unreachable" : " because AI review is not enabled on this deployment"}.
+              <span>{unverified} answer{unverified > 1 ? "s were" : " was"} not verified.
                 They are excluded from your accuracy rather than guessed.</span>
             </p>
           )}

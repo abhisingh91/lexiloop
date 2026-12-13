@@ -25,3 +25,6 @@ export function buildDeck(pool, history = {}, rng = Math.random) {
 }
 
 export const unseenCount = (pool, history = {}) => pool.filter((w) => !history[w.word]?.seen).length;
+
+/** Return the next word, wrapping to the start instead of exhausting the session. */
+export const deckWordAt = (deck, index) => deck.length ? deck[index % deck.length] : null;
