@@ -2,9 +2,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supports } from "../lib/vocabulary.js";
 import { buildDeck, deckWordAt } from "../lib/deck.js";
+import { gradeLocal } from "../lib/grading.js";
 
 const REVIEW_BATCH_SIZE = 100;
-const IDLE_REVIEW = { status: "idle", results: [], error: "", aiAvailable: true };
+const IDLE_REVIEW = { status: "idle", results: [], error: "", aiAvailable: true, fallback: false };
 
 export function useMission({ onReviewed } = {}) {
   const [phase, setPhase] = useState("idle");
@@ -27,7 +28,11 @@ export function useMission({ onReviewed } = {}) {
 
   const runReview = useCallback(async (list) => {
     const answered = list.filter((e) => !e.skipped);
-    if (!answered.length) { setReview({ ...IDLE_REVIEW, status: "done" }); return; }
+    if (!answered.length) {
+      setReview({ ...IDLE_REVIEW, status: "done" });
+      reviewedRef.current?.({ ...configRef.current, entries: list, results: [] });
+      return;
+    }
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -52,7 +57,21 @@ export function useMission({ onReviewed } = {}) {
       reviewedRef.current?.({ ...configRef.current, entries: list, results });
     } catch (err) {
       if (err?.name === "AbortError") return;
-      setReview({ ...IDLE_REVIEW, status: "error", error: err?.message || "The review could not be completed." });
+
+      // Preserve the session if the review endpoint is temporarily unreachable.
+      // Deterministic checks remain useful; uncertain answers are never guessed.
+      const fallbackResults = answered.map((entry) => {
+        const local = gradeLocal(entry);
+        const unverified = local.verdict === "needs-review";
+        return {
+          verdict: unverified ? "unverified" : local.verdict,
+          feedback: local.feedback || (unverified ? "The AI tutor could not check this one just now." : ""),
+          suggestion: "",
+          source: unverified ? "none" : "local",
+        };
+      });
+      setReview({ status: "done", results: fallbackResults, error: "", aiAvailable: false, fallback: true });
+      reviewedRef.current?.({ ...configRef.current, entries: list, results: fallbackResults });
     }
   }, []);
 
