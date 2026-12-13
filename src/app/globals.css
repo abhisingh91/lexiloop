@@ -226,7 +226,7 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 .wordbank summary:hover strong { color: var(--text); }
 .wordbank-summary-copy { cursor: default; }
 .wordbank-view { cursor: pointer; padding: 5px 0 5px 5px; transition: color .15s ease; }
-.wordbank-view:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.wordbank-view:hover, .wordbank-view:focus-visible { color: var(--accent); text-decoration: none; }
 .wordbank-summary-meta { gap: 5px; }
 .wordbank-level { border: 1px solid var(--border); }
 .wordbank-level li { padding: 4px 8px; }
@@ -315,3 +315,6 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 
 .mission-blurb { font-size: 13px; color: var(--muted); line-height: 1.4; }
 @media (max-width: 600px) { .mission-blurb { flex-basis: 100%; padding-left: 44px; } }
+
+.wordbank-view { color: var(--accent); }
+.wordbank-view:hover, .wordbank-view:active, .wordbank-view:focus { color: var(--accent); text-decoration: none; }
