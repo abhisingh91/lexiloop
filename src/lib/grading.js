@@ -10,7 +10,6 @@ export const normalize = (value) =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** Common inflections of a headword (plural, tense, -ing, -ly, y→ies/ied, doubled consonant). */
 export function forms(word) {
   const w = normalize(word);
   const set = new Set([w, `${w}s`, `${w}es`, `${w}ed`, `${w}d`, `${w}ing`, `${w}ly`]);
@@ -38,10 +37,6 @@ export function editDistance(a, b) {
 
 const result = (verdict, feedback) => ({ verdict, feedback });
 
-/**
- * entry: { mode, word, meaning, scene, response, synonyms, antonyms }
- * Returns { verdict, feedback }. "needs-review" means the answer cannot be judged locally.
- */
 export function gradeLocal(entry) {
   const answer = normalize(entry.response);
   const word = normalize(entry.word);
@@ -53,7 +48,8 @@ export function gradeLocal(entry) {
     if (wordForms.has(answer)) return result("correct", "Correct word recalled.");
     if (word.length >= 7 && editDistance(answer, word) <= 1)
       return result("correct", `Correct — mind the spelling: “${word}”.`);
-    return result("incorrect", `The word was “${word}”.`);
+    // A different word may still fit the definition; let the tutor assess it.
+    return result("needs-review", "");
   }
 
   if (entry.mode === "synonym" || entry.mode === "antonym") {
@@ -67,7 +63,6 @@ export function gradeLocal(entry) {
     return result("needs-review", "");
   }
 
-  // sentence
   const tokens = answer.split(" ").filter(Boolean);
   if (!containsWord(answer, word)) return result("incorrect", `Use “${word}” (or a form of it) in your sentence.`);
   if (tokens.length < 4) return result("incorrect", "Write a complete sentence of at least four words.");
