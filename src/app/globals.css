@@ -62,15 +62,17 @@ h2 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
 .options-row-top { margin-bottom: 24px; }
 .practice-field { margin-top: 2px; }
 .wordbank { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
-.wordbank summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+.wordbank summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; list-style: none; padding: 4px 0; }
 .wordbank summary::-webkit-details-marker { display: none; }
-.wordbank summary > span:first-child { display: grid; gap: 2px; }
+.wordbank summary > span:first-child { display: grid; gap: 3px; }
 .wordbank summary strong { font-size: 14px; }
 .wordbank summary small { color: var(--muted); font-size: 12.5px; }
-.wordbank-total { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; }
-.wordbank-total > span { display: inline-block; transition: transform .15s; font-size: 18px; line-height: 1; }
-.wordbank[open] .wordbank-total > span { transform: rotate(180deg); }
-.wordbank-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.wordbank summary:hover strong { color: var(--accent); }
+.wordbank-summary-meta { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; color: var(--muted); font-size: 12.5px; }
+.wordbank-summary-meta strong { color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+.wordbank-view { margin-left: 8px; color: var(--accent); font-weight: 650; }
+.wordbank-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.wordbank-levels.single { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
 .wordbank-level { min-width: 0; padding: 12px; border-radius: 10px; background: var(--surface-2); }
 .wordbank-level h3 { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 8px; }
 .wordbank-level h3 span { color: var(--muted); font-size: 11px; font-weight: 500; }
