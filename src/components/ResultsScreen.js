@@ -20,6 +20,14 @@ function promptFor(e) {
   return `${e.mode === "synonym" ? "Synonym" : "Antonym"} for “${e.word}”`;
 }
 
+function referenceFor(e) {
+  if (e.mode === "meaning") return { label: "Target word", value: e.word };
+  if (e.mode === "synonym" && e.synonyms?.length) return { label: "Other synonyms", value: e.synonyms.join(", ") };
+  if (e.mode === "antonym" && e.antonyms?.length) return { label: "Other antonyms", value: e.antonyms.join(", ") };
+  if (e.mode === "sentence" && e.example) return { label: "Example sentence", value: e.example };
+  return null;
+}
+
 export default function ResultsScreen({ mission, onAgain, onHome }) {
   const { config, entries, review, reason, retryReview } = mission;
   const answered = entries.filter((e) => !e.skipped);
@@ -95,6 +103,7 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
             {answered.map((e, i) => {
               const r = results[i];
               const v = VERDICT[r.verdict];
+              const reference = referenceFor(e);
               return (
                 <li key={`${e.word}-${i}`} className="review-item">
                   <div className="review-top">
@@ -105,6 +114,7 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
                   <p className="review-answer"><span>Your answer</span>{e.response}</p>
                   {r.feedback && <p className="review-feedback">{r.feedback}</p>}
                   {r.suggestion && <p className="review-suggestion"><span>Suggested</span>{r.suggestion}</p>}
+                  {reference && <p className="review-reference"><span>{reference.label}</span>{reference.value}</p>}
                 </li>
               );
             })}
