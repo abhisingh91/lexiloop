@@ -1,6 +1,6 @@
 # LexiLoop
 
-Focused, AI-assisted vocabulary practice for B1–C1 learners. Timed sessions in three modes —
+Focused vocabulary practice for B1–C1 learners. Timed sessions in three modes —
 **Recall**, **Relations** (synonyms / antonyms) and **Context** (write a sentence for a real-world scene) —
 with feedback on every answer, persistent progress, and light/dark themes.
 
@@ -29,7 +29,7 @@ Requires Node.js 20.9 or newer. Get a free key at https://aistudio.google.com/ap
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | No | Enables AI review of answers that need a second opinion and vocabulary expansion. **Server-side only — never prefix with `NEXT_PUBLIC_`.** |
+| `GEMINI_API_KEY` | No | Enables AI review of answers that need a second opinion. **Server-side only — never prefix with `NEXT_PUBLIC_`.** |
 | `GEMINI_MODEL` | No | Model override (default `gemini-3.5-flash-lite`). |
 | `RATE_LIMIT_PER_MINUTE` | No | Per-IP limit on AI endpoints (default `20`). |
 | `GEMINI_API_BASE` | No | Override the Gemini endpoint (proxies / testing). |
@@ -46,13 +46,14 @@ Requires Node.js 20.9 or newer. Get a free key at https://aistudio.google.com/ap
 
 - 94 curated words with hand-written definitions, synonyms, antonyms and Context scenes (`src/lib/data/`).
 - Decks surface unseen words first, then resurface words a learner missed (`src/lib/deck.js`).
-- A fresh batch of AI-generated words is requested in the background whenever a session starts. Validated words are retained locally, de-duplicated against curated and previously generated entries, and the generated-word bank is capped at 400 entries.
-- Vocabulary generation is optional; the curated deck remains playable if the AI service is unavailable.
+- The vocabulary bank is fixed and curated; no AI vocabulary-generation requests are made during play.
+- The setup screen includes an expandable word-bank browser showing the available words by CEFR level and practice type.
+- Timed sessions cycle through the selected word pool until the timer ends. Skipping a word never ends a session.
 
 ## Project structure
 
 ```
-src/app/            routes, layout, global styles, API routes (evaluate, words, health)
+src/app/            routes, layout, global styles, API routes (evaluate, health)
 src/components/     App shell and screens (Setup, Play, Results, Progress)
 src/hooks/          useMission — session state machine (timer, deck, review)
 src/lib/            grading, deck, validation, storage, vocabulary, modes (UI copy)
