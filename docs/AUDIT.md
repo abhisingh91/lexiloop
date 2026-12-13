@@ -23,7 +23,8 @@
 
 ## Product & UX
 - Progress was not persisted ("personal best this visit") → versioned local persistence, session history, accuracy, per-mode best.
-- Added Skip, keyboard flow, live timer based on wall-clock (no drift in background tabs), retry on review failure.
+- Added Skip, keyboard flow, live timer based on wall-clock (no drift in background tabs), retry on review failure. Skips are now queued as missed practice without affecting score.
+- Deck priority is enforced as strict tiers (unseen → missed/skipped → previously-correct). Review-endpoint outages fall back to deterministic local grading, retain unverified status for uncertain answers, and still persist session progress.
 - Replaced 7–9 px monospace microcopy and sci-fi jargon with accessible, readable typography (WCAG-minded contrast, focus rings, ARIA roles, reduced-motion).
 - Single cohesive design system with light / dark / system themes, no external font requests.
 - Error boundary and 404 page; `/api/health` for monitoring.
