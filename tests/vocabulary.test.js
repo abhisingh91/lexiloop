@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CURATED, supports, mergeBank } from "../src/lib/vocabulary.js";
+import { CURATED, supports } from "../src/lib/vocabulary.js";
 import { containsWord } from "../src/lib/grading.js";
 
 test("curated data is clean", () => {
@@ -29,8 +29,7 @@ test("each mode has a healthy pool at every level", () => {
       assert.ok(CURATED.filter((w) => w.level === level && supports(w, mode)).length >= 8, `${mode}/${level} pool too small`);
 });
 
-test("mergeBank never overrides curated words", () => {
-  const merged = mergeBank([{ word: "candid", meaning: "WRONG" }, { word: "zesty", meaning: "full of flavour", level: "B2" }]);
-  assert.equal(merged.find((w) => w.word === "candid").meaning, CURATED.find((w) => w.word === "candid").meaning);
-  assert.equal(merged.find((w) => w.word === "zesty").origin, "ai");
+test("the practice bank is fixed and entirely curated", () => {
+  assert.equal(CURATED.length, 94);
+  assert.ok(CURATED.every((w) => w.origin === "curated"));
 });
