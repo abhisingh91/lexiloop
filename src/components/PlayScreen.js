@@ -6,13 +6,12 @@ import { PROMPTS, modeLabel } from "../lib/modes.js";
 const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export default function PlayScreen({ mission }) {
-  const { config, current, entries, remaining, submit, finish } = mission;
+  const { config, current, entries, index, deckSize, remaining, submit, finish } = mission;
   const [answer, setAnswer] = useState("");
   const inputRef = useRef(null);
   const answered = entries.filter((e) => !e.skipped).length;
   const skipped = entries.length - answered;
 
-  // Focus the field whenever a new word appears.
   useEffect(() => { inputRef.current?.focus(); }, [current?.word]);
 
   if (!config || !current) return null;
@@ -25,8 +24,8 @@ export default function PlayScreen({ mission }) {
   return (
     <section className="play" aria-label="Practice session">
       <div className="play-bar">
-        <div>
-          <span className="badge badge-accent">{modeLabel(config.mode)}</span>{" "}
+        <div className="play-mode">
+          <span className="badge badge-accent">{modeLabel(config.mode)}</span>
           <span className="muted small">{config.level === "Mixed" ? "All levels" : config.level}</span>
         </div>
         <div className="play-actions">
@@ -36,12 +35,21 @@ export default function PlayScreen({ mission }) {
           <button type="button" className="btn btn-ghost" onClick={() => finish("manual")}>Finish</button>
         </div>
       </div>
-      <div className="progress" aria-hidden="true"><span style={{ width: `${(remaining / config.duration) * 100}%` }} /></div>
+      <div className="progress" role="progressbar" aria-label="Time remaining" aria-valuemin={0} aria-valuemax={config.duration} aria-valuenow={remaining}>
+        <span style={{ width: `${(remaining / config.duration) * 100}%` }} />
+      </div>
+
+      <div className="play-count" role="status" aria-live="polite">
+        <span className="play-count-label">Prompts completed</span>
+        <strong>{index}</strong>
+        <span className="play-count-detail">{answered} answered{skipped ? ` · ${skipped} skipped` : ""}</span>
+      </div>
 
       <article className="card prompt">
         <div className="prompt-meta">
           <span className="badge">{current.level}</span>
           {current.origin === "ai" && <span className="badge badge-accent"><Icon name="spark" size={12} /> AI-generated</span>}
+          <span className="prompt-sequence">Prompt {index + 1}</span>
         </div>
         <p className="prompt-label">{prompt.label}{config.mode === "sentence" && <strong> “{current.word}”</strong>}</p>
         {config.mode === "meaning" && <h2 className="prompt-main">{current.meaning}</h2>}
@@ -56,14 +64,10 @@ export default function PlayScreen({ mission }) {
           <button type="submit" className="btn btn-primary" disabled={!answer.trim()}>Submit</button>
         </form>
         <div className="prompt-foot">
-          <span className="muted small">Press Enter to submit. Answers are reviewed when the session ends.</span>
-          <button type="button" className="link" onClick={onSkip}><Icon name="skip" size={14} /> Skip word</button>
+          <span className="muted small prompt-hint">Press Enter to submit. Answers are reviewed when the session ends.</span>
+          <button type="button" className="link skip-link-action" onClick={onSkip}><Icon name="skip" size={14} /> Skip word</button>
         </div>
       </article>
-
-      <p className="muted small center" role="status" aria-live="polite">
-        {answered} answered{skipped ? ` · ${skipped} skipped` : ""}
-      </p>
     </section>
   );
 }
