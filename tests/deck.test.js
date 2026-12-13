@@ -29,3 +29,14 @@ test("deck wraps around so a timed session never runs out of words", () => {
   assert.equal(deckWordAt(pool, pool.length + 2).word, "c");
   assert.equal(deckWordAt([], 20), null);
 });
+
+
+test("fresh deck builds produce a different shuffled order", () => {
+  const seeded = (seed) => () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+  const first = buildDeck(pool, {}, seeded(17)).map((w) => w.word);
+  const nextCycle = buildDeck(pool, {}, seeded(83)).map((w) => w.word);
+  assert.notDeepEqual(first, nextCycle);
+});
