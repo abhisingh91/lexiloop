@@ -55,7 +55,7 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
           <Icon name="alert" size={16} />
           <div>
             <strong>AI review couldn&apos;t connect.</strong> Locally checkable answers are scored; uncertain answers are marked Not verified.
-            <div><button type="button" className="btn btn-secondary" onClick={retryReview}><Icon name="refresh" size={16} /> Retry AI review</button></div>
+            <p className="muted">Your progress has been saved using the available local checks.</p>
           </div>
         </div>
       )}
@@ -65,7 +65,7 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
           <Icon name="alert" size={16} />
           <div>
             <strong>Review unavailable.</strong> {review.error} Your answers are safe — nothing was marked wrong.
-            <div><button type="button" className="btn btn-secondary" onClick={retryReview}><Icon name="refresh" size={16} /> Retry review</button></div>
+            <p className="muted">Your answers remain available in this review.</p>
           </div>
         </div>
       )}
