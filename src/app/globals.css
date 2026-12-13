@@ -312,3 +312,6 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
   .badge { padding-inline: 8px; }
   .prompt { padding: 17px; }
 }
+
+.mission-blurb { font-size: 13px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 600px) { .mission-blurb { flex-basis: 100%; padding-left: 44px; } }
