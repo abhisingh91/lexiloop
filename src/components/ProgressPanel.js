@@ -7,7 +7,7 @@ const date = (ts) => new Date(ts).toLocaleDateString(undefined, { month: "short"
 
 export default function ProgressPanel({ state, onReset }) {
   const [confirming, setConfirming] = useState(false);
-  const { sessions, history, best, bank } = state;
+  const { sessions, history, best } = state;
   const words = new Set(Object.values(history).flatMap((m) => Object.keys(m))).size;
   const verified = sessions.reduce((n, s) => n + s.verified, 0);
   const correct = sessions.reduce((n, s) => n + s.correct, 0);
@@ -46,7 +46,6 @@ export default function ProgressPanel({ state, onReset }) {
               </li>
             ))}
           </ul>
-          {bank.length > 0 && <p className="muted small"><Icon name="spark" size={13} /> {bank.length} AI-generated words added to your deck.</p>}
         </>
       )}
     </section>
