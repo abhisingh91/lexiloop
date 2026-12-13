@@ -233,6 +233,6 @@ redundant: "After the system combines both reports automatically, the extra manu
 rigorous: "The journal accepts the paper only after a thorough review of its methods and evidence.",
 stringent: "The factory must meet very strict hygiene rules before it can reopen.",
 tentative: "They reach an initial agreement but wait for the legal team to approve the final terms.",
-viable: "After testing the costs and demand, the founders decide the business model can succeed."
+viable: "After testing the costs and demand, the founders decide the business model can succeed.",
   withstand: "A skyscraper is designed so that it can resist earthquakes and hurricane winds."
 };
