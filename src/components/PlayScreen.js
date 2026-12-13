@@ -6,7 +6,7 @@ import { PROMPTS, modeLabel } from "../lib/modes.js";
 const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export default function PlayScreen({ mission }) {
-  const { config, current, entries, index, deckSize, remaining, submit, finish } = mission;
+  const { config, current, entries, index, remaining, submit, finish } = mission;
   const [answer, setAnswer] = useState("");
   const inputRef = useRef(null);
   const answered = entries.filter((e) => !e.skipped).length;
