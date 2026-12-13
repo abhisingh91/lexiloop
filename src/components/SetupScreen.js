@@ -52,7 +52,7 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
           <details className="wordbank">
             <summary>
               <span><strong>Explore the word bank</strong><small>See every word available for this practice type</small></span>
-              <span className="wordbank-total">{visibleWords.length} words <Icon name="chevron-down" size={15} /></span>
+              <span className="wordbank-total">{visibleWords.length} words <span aria-hidden="true">⌄</span></span>
             </summary>
             <div className="wordbank-levels">
               {levels.map((level) => {
