@@ -1,4 +1,4 @@
-"use client";
+ "use client";
 import { Icon, Segmented } from "./ui.js";
 import ProgressPanel from "./ProgressPanel.js";
 import { MISSIONS, RELATIONS, DURATIONS, LEVEL_OPTIONS } from "../lib/modes.js";
@@ -26,8 +26,12 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
       </section>
 
       <div className="grid-main">
-        <section className="card" aria-labelledby="setup-title">
-          <h2 id="setup-title">Start a session</h2>
+        <section className="card setup-card" aria-labelledby="setup-title">
+          <div className="section-intro">
+            <span className="section-kicker">Your next session</span>
+            <h2 id="setup-title">Set up your practice</h2>
+            <p className="muted small">Choose a pace, a level and how you want to practise.</p>
+          </div>
           <div className="options-row options-row-top">
             <Segmented label="Duration" value={prefs.duration} onChange={(duration) => onPref({ duration })} options={DURATIONS} />
             <Segmented label="Level" value={prefs.level} onChange={(level) => onPref({ level })} options={LEVEL_OPTIONS} />
@@ -41,6 +45,7 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
                   <span className="mission-icon"><Icon name={m.icon} size={20} /></span>
                   <strong>{m.title}</strong>
                   <span>{m.blurb}</span>
+                  {prefs.mission === m.id && <span className="mission-selected"><Icon name="check" size={13} /> Selected</span>}
                 </button>
               ))}
             </div>
@@ -52,7 +57,7 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
 
           <details className="wordbank">
             <summary>
-              <span><strong>Explore the word bank</strong><small>{prefs.level === "Mixed" ? "Browse vocabulary across all levels" : `Browse the ${prefs.level} collection`}</small></span>
+              <span className="wordbank-summary-copy"><strong>Explore the word bank</strong><small>{prefs.level === "Mixed" ? "Browse vocabulary across all levels" : `Browse the ${prefs.level} collection`}</small></span>
               <span className="wordbank-summary-meta"><strong>{visibleWords.length}</strong><span>words</span><span className="wordbank-view">View list</span></span>
             </summary>
             <div className={`wordbank-levels ${prefs.level === "Mixed" ? "mixed" : "single"}`}>
@@ -67,7 +72,10 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
 
           {error && <p className="notice notice-warn" role="alert"><Icon name="alert" size={16} /> {error}</p>}
           <div className="start-row">
-            <p className="muted small">{mission.title} · {prefs.duration / 60} min · {prefs.level === "Mixed" ? "all levels" : prefs.level}. Answers are checked after the session; some may receive an AI second opinion.</p>
+            <div className="session-details">
+              <p className="session-meta">{mission.title} <span>·</span> {prefs.duration / 60} min <span>·</span> {prefs.level === "Mixed" ? "All levels" : prefs.level}</p>
+              <p className="session-note">Answers are reviewed after your session. Some may receive an AI-assisted check.</p>
+            </div>
             <button type="button" className="btn btn-primary" onClick={onStart}>Start session <Icon name="arrow" /></button>
           </div>
         </section>
