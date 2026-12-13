@@ -198,7 +198,8 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 .shell { max-width: 1120px; }
 .topbar { height: 76px; border-bottom: 1px solid color-mix(in srgb,var(--border) 72%,transparent); }
 .brand { transition: color .15s ease; }
-.brand:hover { color: var(--accent); }
+.brand:hover:not(:disabled) { color: var(--accent); }
+.brand:disabled { cursor: wait; opacity: .65; }
 .hero { padding: 48px 0 34px; }
 .hero .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
 .hero .eyebrow::before { content: ""; width: 20px; height: 1px; background: currentColor; opacity: .65; }
