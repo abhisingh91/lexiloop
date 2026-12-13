@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supports } from "../lib/vocabulary.js";
-import { buildDeck } from "../lib/deck.js";
+import { buildDeck, deckWordAt } from "../lib/deck.js";
 
 const REVIEW_BATCH_SIZE = 100;
 const IDLE_REVIEW = { status: "idle", results: [], error: "", aiAvailable: true };
@@ -87,7 +87,7 @@ export function useMission({ onReviewed } = {}) {
   }, []);
 
   const submit = useCallback((response, skipped = false) => {
-    const word = deck.length ? deck[index % deck.length] : null;
+    const word = deckWordAt(deck, index);
     if (!word || phase !== "playing") return false;
     if (!skipped && !response.trim()) return false;
     const entry = {
@@ -107,7 +107,7 @@ export function useMission({ onReviewed } = {}) {
   const retryReview = useCallback(() => runReview(entriesRef.current), [runReview]);
 
   return {
-    phase, config, current: deck.length ? deck[index % deck.length] : null, index, deckSize: deck.length, entries, remaining,
+    phase, config, current: deckWordAt(deck, index), index, deckSize: deck.length, entries, remaining,
     reason, review, start, submit, finish, reset, retryReview,
   };
 }
