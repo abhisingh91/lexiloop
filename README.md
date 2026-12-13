@@ -50,7 +50,7 @@ Requires Node.js 20.9 or newer. Get a free key at https://aistudio.google.com/ap
 - The setup screen includes an expandable word-bank browser showing only the selected level (or all levels when Mixed is selected), filtered by practice type.
 - Timed sessions cycle through the selected word pool until the timer ends. Skipped words do not affect score, but are prioritised for review in the next session.
 - Results include a reference answer: the target word, other curated synonyms/antonyms, or a model sentence.
-- If the review endpoint is unreachable, local grading is preserved, uncertain answers stay **Not verified**, and progress is still saved; AI review can be retried from the results screen.
+- If the review endpoint is unreachable, local grading is preserved, uncertain answers stay **Not verified**, and progress is still saved.
 
 ## Project structure
 
