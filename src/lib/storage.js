@@ -4,23 +4,22 @@ const KEY = "lexiloop:v3";
 export const DEFAULT_STATE = Object.freeze({
   version: 3,
   prefs: { mission: "meaning", relation: "synonym", duration: 180, level: "Mixed", theme: "system" },
-  history: {}, // { [mode]: { [word]: { seen, last, missed } } }
-  bank: [],    // AI-generated words
-  sessions: [], // last 50 sessions
-  best: {},     // { [mode]: bestScore }
+  history: {},
+  bank: [],
+  sessions: [],
+  best: {},
 });
 
 function read() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "null");
     if (!raw || raw.version !== 3) return DEFAULT_STATE;
-    return { ...DEFAULT_STATE, ...raw, prefs: { ...DEFAULT_STATE.prefs, ...raw.prefs } };
+    return { ...DEFAULT_STATE, ...raw, bank: [], prefs: { ...DEFAULT_STATE.prefs, ...raw.prefs } };
   } catch { return DEFAULT_STATE; }
 }
 
 let current = null;
 const listeners = new Set();
-
 export const getServerState = () => DEFAULT_STATE;
 export function getState() {
   if (current === null) current = typeof window === "undefined" ? DEFAULT_STATE : read();
@@ -32,8 +31,6 @@ export function updateState(fn) {
   try { localStorage.setItem(KEY, JSON.stringify(current)); } catch { /* storage full or blocked */ }
   listeners.forEach((l) => l());
 }
-
-/* ---------- pure transforms (unit-tested) ---------- */
 
 export function applyResults(state, { mode, level, entries, results }, now = Date.now()) {
   const modeHistory = { ...(state.history[mode] || {}) };
@@ -56,10 +53,4 @@ export function applyResults(state, { mode, level, entries, results }, now = Dat
     sessions: [session, ...state.sessions].slice(0, 50),
     best: { ...state.best, [mode]: Math.max(state.best[mode] || 0, score) },
   };
-}
-
-export function mergeGenerated(state, words) {
-  const known = new Set(state.bank.map((w) => w.word));
-  const fresh = words.filter((w) => w?.word && !known.has(w.word) && known.add(w.word));
-  return fresh.length ? { ...state, bank: [...state.bank, ...fresh].slice(-400) } : state;
 }
