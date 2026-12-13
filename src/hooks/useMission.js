@@ -11,6 +11,7 @@ export function useMission({ onReviewed } = {}) {
   const [config, setConfig] = useState(null);
   const [deck, setDeck] = useState([]);
   const [index, setIndex] = useState(0);
+  const [deckPosition, setDeckPosition] = useState(0);
   const [entries, setEntries] = useState([]);
   const [remaining, setRemaining] = useState(0);
   const [reason, setReason] = useState("time");
@@ -81,13 +82,13 @@ export function useMission({ onReviewed } = {}) {
     entriesRef.current = [];
     configRef.current = cfg;
     endsAt.current = Date.now() + cfg.duration * 1000;
-    setConfig(cfg); setDeck(buildDeck(pool, modeHistory)); setIndex(0); setEntries([]);
+    setConfig(cfg); setDeck(buildDeck(pool, modeHistory)); setIndex(0); setDeckPosition(0); setEntries([]);
     setRemaining(cfg.duration); setReview(IDLE_REVIEW); setReason("time"); setPhase("playing");
     return pool.length;
   }, []);
 
   const submit = useCallback((response, skipped = false) => {
-    const word = deckWordAt(deck, index);
+    const word = deckWordAt(deck, deckPosition);
     if (!word || phase !== "playing") return false;
     if (!skipped && !response.trim()) return false;
     const entry = {
@@ -98,8 +99,14 @@ export function useMission({ onReviewed } = {}) {
     entriesRef.current = [...entriesRef.current, entry];
     setEntries(entriesRef.current);
     setIndex((current) => current + 1);
+    if (deckPosition + 1 >= deck.length) {
+      setDeck(buildDeck(deck, {}, Math.random));
+      setDeckPosition(0);
+    } else {
+      setDeckPosition((current) => current + 1);
+    }
     return true;
-  }, [deck, index, phase]);
+  }, [deck, deckPosition, phase]);
 
   const reset = useCallback(() => {
     abortRef.current?.abort(); finishing.current = true; setPhase("idle"); setReview(IDLE_REVIEW);
@@ -107,7 +114,7 @@ export function useMission({ onReviewed } = {}) {
   const retryReview = useCallback(() => runReview(entriesRef.current), [runReview]);
 
   return {
-    phase, config, current: deckWordAt(deck, index), index, deckSize: deck.length, entries, remaining,
+    phase, config, current: deckWordAt(deck, deckPosition), index, deckSize: deck.length, entries, remaining,
     reason, review, start, submit, finish, reset, retryReview,
   };
 }
