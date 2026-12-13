@@ -1,8 +1,8 @@
 // All user-facing mission copy lives here so it can be rebranded in one place.
 export const MISSIONS = [
-  { id: "meaning", title: "Recall", icon: "recall", blurb: "Read a definition and type the word it describes." },
-  { id: "relations", title: "Relations", icon: "relations", blurb: "Find synonyms or antonyms for a target word." },
-  { id: "sentence", title: "Context", icon: "sentence", blurb: "Write a natural sentence for a real-world scene, reviewed by AI." },
+  { id: "meaning", title: "Recall", icon: "recall", blurb: "Read a definition and recall the word it describes." },
+  { id: "relations", title: "Relations", icon: "relations", blurb: "Find a synonym or antonym for a target word." },
+  { id: "sentence", title: "Context", icon: "sentence", blurb: "Write a natural sentence for a real-world scene." },
 ];
 
 export const RELATIONS = [
@@ -20,7 +20,6 @@ export const LEVEL_OPTIONS = [
   { value: "B2", label: "B2" }, { value: "C1", label: "C1" },
 ];
 
-/** Resolve the engine mode used by grading/decks from the selected mission. */
 export const engineMode = (mission, relation) => (mission === "relations" ? relation : mission);
 
 export const modeLabel = (mode) =>
