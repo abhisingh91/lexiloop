@@ -59,6 +59,22 @@ h2 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
 .field { margin-bottom: 20px; }
 .field-label { font-size: 13px; font-weight: 650; color: var(--muted); margin-bottom: 8px; }
 .options-row { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 4px 16px; }
+.options-row-top { margin-bottom: 24px; }
+.practice-field { margin-top: 2px; }
+.wordbank { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
+.wordbank summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+.wordbank summary::-webkit-details-marker { display: none; }
+.wordbank summary > span:first-child { display: grid; gap: 2px; }
+.wordbank summary strong { font-size: 14px; }
+.wordbank summary small { color: var(--muted); font-size: 12.5px; }
+.wordbank-total { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.wordbank[open] .wordbank-total svg { transform: rotate(180deg); }
+.wordbank-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.wordbank-level { min-width: 0; padding: 12px; border-radius: 10px; background: var(--surface-2); }
+.wordbank-level h3 { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 8px; }
+.wordbank-level h3 span { color: var(--muted); font-size: 11px; font-weight: 500; }
+.wordbank-level ul { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; max-height: 160px; overflow-y: auto; }
+.wordbank-level li { border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 3px 7px; font-size: 11.5px; color: var(--muted); }
 .segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
 .seg { border: 0; background: transparent; padding: 7px 12px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s; }
 .seg:hover { color: var(--text); }
@@ -157,6 +173,8 @@ h2 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
 @media (max-width: 600px) {
   .shell { padding: 0 16px; }
   .mission-grid, .options-row { grid-template-columns: 1fr; }
+  .wordbank-levels { grid-template-columns: 1fr; }
+  .wordbank-level ul { max-height: 120px; }
   .mission { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .mission > span:last-child { flex-basis: 100%; }
   .start-row { flex-direction: column; align-items: stretch; }
