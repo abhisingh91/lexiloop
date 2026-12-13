@@ -2,9 +2,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supports } from "../lib/vocabulary.js";
 import { buildDeck, deckWordAt } from "../lib/deck.js";
+import { gradeOffline } from "../lib/grading.js";
 
 const REVIEW_BATCH_SIZE = 100;
-const IDLE_REVIEW = { status: "idle", results: [], error: "", aiAvailable: true };
+const IDLE_REVIEW = { status: "idle", results: [], error: "", aiAvailable: true, fallback: false };
 
 export function useMission({ onReviewed } = {}) {
   const [phase, setPhase] = useState("idle");
@@ -27,7 +28,15 @@ export function useMission({ onReviewed } = {}) {
 
   const runReview = useCallback(async (list) => {
     const answered = list.filter((e) => !e.skipped);
-    if (!answered.length) { setReview({ ...IDLE_REVIEW, status: "done" }); return; }
+    if (!list.length) {
+      setReview({ ...IDLE_REVIEW, status: "done" });
+      return;
+    }
+    if (!answered.length) {
+      setReview({ ...IDLE_REVIEW, status: "done" });
+      reviewedRef.current?.({ ...configRef.current, entries: list, results: [] });
+      return;
+    }
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -52,7 +61,12 @@ export function useMission({ onReviewed } = {}) {
       reviewedRef.current?.({ ...configRef.current, entries: list, results });
     } catch (err) {
       if (err?.name === "AbortError") return;
-      setReview({ ...IDLE_REVIEW, status: "error", error: err?.message || "The review could not be completed." });
+
+      // Preserve the session if the review endpoint is temporarily unreachable.
+      // Deterministic checks remain useful; uncertain answers are never guessed.
+      const fallbackResults = gradeOffline(list);
+      setReview({ status: "done", results: fallbackResults, error: "", aiAvailable: false, fallback: true });
+      reviewedRef.current?.({ ...configRef.current, entries: list, results: fallbackResults });
     }
   }, []);
 
@@ -93,7 +107,7 @@ export function useMission({ onReviewed } = {}) {
     if (!skipped && !response.trim()) return false;
     const entry = {
       mode: configRef.current.mode, word: word.word, meaning: word.meaning, scene: word.scene || "",
-      synonyms: word.synonyms || [], antonyms: word.antonyms || [], origin: word.origin,
+      example: word.example || "", synonyms: word.synonyms || [], antonyms: word.antonyms || [], origin: word.origin,
       response: skipped ? "" : response.trim(), skipped,
     };
     entriesRef.current = [...entriesRef.current, entry];

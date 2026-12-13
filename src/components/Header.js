@@ -4,10 +4,10 @@ import { Icon, Logo } from "./ui.js";
 const NEXT = { system: "light", light: "dark", dark: "system" };
 const LABEL = { system: "System theme", light: "Light theme", dark: "Dark theme" };
 
-export default function Header({ theme, onTheme, onHome, inSession }) {
+export default function Header({ theme, onTheme, onHome, inSession, busy = false }) {
   return (
     <header className="topbar">
-      <button type="button" className="brand" onClick={onHome} aria-label="LexiLoop home">
+      <button type="button" className="brand" onClick={onHome} aria-label="LexiLoop home" disabled={busy} title={busy ? "Saving your session review…" : "LexiLoop home"}>
         <Logo /> <span>LexiLoop</span>
       </button>
       <div className="topbar-right">

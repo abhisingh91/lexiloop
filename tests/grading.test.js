@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { gradeLocal, forms, containsWord } from "../src/lib/grading.js";
+import { gradeLocal, gradeOffline, forms, containsWord } from "../src/lib/grading.js";
 
 const base = { word: "diligent", meaning: "hardworking", scene: "A student revises every evening.", synonyms: ["hardworking"], antonyms: ["lazy"] };
 
@@ -31,4 +31,18 @@ test("inflection helpers", () => {
   assert.ok(containsWord("They worked meticulously.", "meticulous"));
   assert.ok(!containsWord("They were careful.", "meticulous"));
   assert.ok(containsWord("The reports were maintained well.", "maintain"));
+});
+
+
+test("offline review preserves deterministic grades and leaves uncertain answers unverified", () => {
+  const entries = [
+    { ...base, mode: "meaning", response: "diligent", skipped: false },
+    { ...base, mode: "meaning", response: "assiduous", skipped: false },
+    { ...base, mode: "meaning", response: "", skipped: true },
+  ];
+  const results = gradeOffline(entries);
+  assert.deepEqual(results.map((r) => r.verdict), ["correct", "unverified"]);
+  assert.equal(results[0].source, "local");
+  assert.equal(results[1].source, "none");
+  assert.match(results[1].feedback, /could not check/i);
 });

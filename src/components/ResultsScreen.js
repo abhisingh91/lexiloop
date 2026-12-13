@@ -20,10 +20,19 @@ function promptFor(e) {
   return `${e.mode === "synonym" ? "Synonym" : "Antonym"} for “${e.word}”`;
 }
 
+function referenceFor(e) {
+  if (e.mode === "meaning") return { label: "Target word", value: e.word };
+  if (e.mode === "synonym" && e.synonyms?.length) return { label: "Other synonyms", value: e.synonyms.join(", ") };
+  if (e.mode === "antonym" && e.antonyms?.length) return { label: "Other antonyms", value: e.antonyms.join(", ") };
+  if (e.mode === "sentence" && e.example) return { label: "Example sentence", value: e.example };
+  return null;
+}
+
 export default function ResultsScreen({ mission, onAgain, onHome }) {
-  const { config, entries, review, reason, retryReview } = mission;
+  const { config, entries, review, reason } = mission;
   const answered = entries.filter((e) => !e.skipped);
-  const skipped = entries.length - answered.length;
+  const skippedEntries = entries.filter((e) => e.skipped);
+  const skipped = skippedEntries.length;
   const loading = review.status === "loading";
   const results = review.results;
   const correct = results.filter((r) => r.verdict === "correct").length;
@@ -41,14 +50,38 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
 
       {loading && <div className="notice" role="status"><span className="spinner" /> Reviewing your answers…</div>}
 
+      {review.fallback && (
+        <div className="notice notice-warn" role="status">
+          <Icon name="alert" size={16} />
+          <div>
+            <strong>AI review couldn&apos;t connect.</strong> Locally checkable answers are scored; uncertain answers are marked Not verified.
+            <p className="muted">Your progress has been saved using the available local checks.</p>
+          </div>
+        </div>
+      )}
+
       {review.status === "error" && (
         <div className="notice notice-warn" role="alert">
           <Icon name="alert" size={16} />
           <div>
             <strong>Review unavailable.</strong> {review.error} Your answers are safe — nothing was marked wrong.
-            <div><button type="button" className="btn btn-secondary" onClick={retryReview}><Icon name="refresh" size={16} /> Retry review</button></div>
+            <p className="muted">Your answers remain available in this review.</p>
           </div>
         </div>
+      )}
+
+      {skipped > 0 && (
+        <section className="skipped-review" aria-labelledby="skipped-review-title">
+          <h2 id="skipped-review-title">Words to revisit <span>{skipped}</span></h2>
+          <ul>
+            {skippedEntries.map((entry, i) => (
+              <li key={`${entry.word}-skipped-${i}`}>
+                <strong>{entry.word}</strong>
+                <span>{entry.meaning}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {review.status === "done" && answered.length > 0 && (
@@ -70,6 +103,7 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
             {answered.map((e, i) => {
               const r = results[i];
               const v = VERDICT[r.verdict];
+              const reference = referenceFor(e);
               return (
                 <li key={`${e.word}-${i}`} className="review-item">
                   <div className="review-top">
@@ -80,6 +114,7 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
                   <p className="review-answer"><span>Your answer</span>{e.response}</p>
                   {r.feedback && <p className="review-feedback">{r.feedback}</p>}
                   {r.suggestion && <p className="review-suggestion"><span>Suggested</span>{r.suggestion}</p>}
+                  {reference && <p className="review-reference"><span>{reference.label}</span>{reference.value}</p>}
                 </li>
               );
             })}
@@ -88,8 +123,8 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
       )}
 
       <div className="results-actions">
-        <button type="button" className="btn btn-primary" onClick={onAgain}>Practise again <Icon name="arrow" /></button>
-        <button type="button" className="btn btn-secondary" onClick={onHome}>Back to start</button>
+        <button type="button" className="btn btn-primary" onClick={onAgain} disabled={loading}>Practise again <Icon name="arrow" /></button>
+        <button type="button" className="btn btn-secondary" onClick={onHome} disabled={loading}>Back to start</button>
       </div>
     </section>
   );
