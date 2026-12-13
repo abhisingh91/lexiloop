@@ -377,3 +377,26 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 @media (max-width: 600px) {
   .skipped-review ul { grid-template-columns: 1fr; }
 }
+
+
+.review-reference {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.review-reference span {
+  flex: none;
+  min-width: 84px;
+  padding-top: 3px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+@media (max-width: 600px) {
+  .review-reference span { min-width: 70px; }
+}
