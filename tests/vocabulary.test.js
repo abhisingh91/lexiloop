@@ -30,6 +30,7 @@ test("each mode has a healthy pool at every level", () => {
 });
 
 test("the practice bank is fixed and entirely curated", () => {
-  assert.equal(CURATED.length, 94);
+  assert.equal(CURATED.length, 150);
+  for (const level of ["B1", "B2", "C1"]) assert.equal(CURATED.filter((w) => w.level === level).length, 50);
   assert.ok(CURATED.every((w) => w.origin === "curated"));
 });
