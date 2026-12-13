@@ -41,6 +41,16 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
 
       {loading && <div className="notice" role="status"><span className="spinner" /> Reviewing your answers…</div>}
 
+      {review.fallback && (
+        <div className="notice notice-warn" role="status">
+          <Icon name="alert" size={16} />
+          <div>
+            <strong>AI review couldn't connect.</strong> Locally checkable answers are scored; uncertain answers are marked Not verified.
+            <div><button type="button" className="btn btn-secondary" onClick={retryReview}><Icon name="refresh" size={16} /> Retry AI review</button></div>
+          </div>
+        </div>
+      )}
+
       {review.status === "error" && (
         <div className="notice notice-warn" role="alert">
           <Icon name="alert" size={16} />
