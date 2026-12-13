@@ -29,7 +29,7 @@ function referenceFor(e) {
 }
 
 export default function ResultsScreen({ mission, onAgain, onHome }) {
-  const { config, entries, review, reason, retryReview } = mission;
+  const { config, entries, review, reason } = mission;
   const answered = entries.filter((e) => !e.skipped);
   const skippedEntries = entries.filter((e) => e.skipped);
   const skipped = skippedEntries.length;
