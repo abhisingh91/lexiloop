@@ -6,11 +6,9 @@ import { PROMPTS, modeLabel } from "../lib/modes.js";
 const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export default function PlayScreen({ mission }) {
-  const { config, current, entries, index, remaining, submit, finish } = mission;
+  const { config, current, index, remaining, submit, finish } = mission;
   const [answer, setAnswer] = useState("");
   const inputRef = useRef(null);
-  const answered = entries.filter((e) => !e.skipped).length;
-  const skipped = entries.length - answered;
 
   useEffect(() => { inputRef.current?.focus(); }, [current?.word]);
 
@@ -39,11 +37,6 @@ export default function PlayScreen({ mission }) {
         <span style={{ width: `${(remaining / config.duration) * 100}%` }} />
       </div>
 
-      <div className="play-count" role="status" aria-live="polite">
-        <span className="play-count-label">Prompts completed</span>
-        <strong>{index}</strong>
-        <span className="play-count-detail">{answered} answered{skipped ? ` · ${skipped} skipped` : ""}</span>
-      </div>
 
       <article className="card prompt">
         <div className="prompt-meta">
