@@ -28,7 +28,7 @@ export const WORDS=[
 {word:"brief",level:"B2",meaning:"lasting only a short time or using few words",synonyms:["short","concise","succinct"],example:"She gave a brief explanation."},
 {word:"capable",level:"B2",meaning:"having the ability or qualities needed to do something",synonyms:["able","competent","qualified"],example:"He is capable of leading the team."},
 {word:"complex",level:"B1",meaning:"made of many connected parts and difficult to understand",synonyms:["complicated","intricate","involved"],example:"It is a complex issue."},
-{word:"concern",level:"B1",meaning:"a feeling of worry or something that matters",synonyms:["worry","anxiety","matter"],example:"Safety is our main concern."},
+{word:"concern",level:"B2",meaning:"a feeling of worry or something that matters",synonyms:["worry","anxiety","matter"],example:"Safety is our main concern."},
 {word:"confirm",level:"B1",meaning:"to establish that something is true or correct",synonyms:["verify","validate","prove"],example:"Please confirm your booking."},
 {word:"decline",level:"B2",meaning:"to become smaller, weaker, or less; or politely refuse",synonyms:["decrease","diminish","refuse"],example:"Sales began to decline."},
 {word:"demand",level:"B2",meaning:"a strong need or request for something",synonyms:["requirement","need","request"],example:"There is high demand for skilled workers."},
