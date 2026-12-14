@@ -17,6 +17,6 @@ The audit corrected clear mismatches in the existing bank, including:
 - Moved *assess* from C1 to B2 and *temporary* from B1 to B2.
 - Replaced five below-range entries whose selected senses are listed at A1/A2 (*benefit, certain, create, similar,* and *evidence*) with *generous, confident, indirect,* and *impression* at B1, plus *temporary* at B2.
 
-The full bank remains 150 words. Every entry has a meaning, example, context scene, synonyms, and at least one curated contrast for Relations mode. Tests enforce complete mode coverage and scene answer-leak checks.
+The bank now contains 168 words: 47 B1, 65 B2, and 56 C1. The 18 new B1 entries (*admire, admit, advise, appreciate, balance, belief, challenge, claim, concentrate, convince, effective, effort, encourage, familiar, grateful, ignore, reliable,* and *remain*) were checked against the B1 section of Oxford's official Oxford 3000 by CEFR level. The selected meanings and parts of speech match the Oxford entries; each addition also has a learner-friendly definition, example, curated synonyms and contrast, and a leak-free Context scene. Every entry has a meaning, example, context scene, synonyms, and at least one curated contrast for Relations mode. Tests enforce complete mode coverage and scene answer-leak checks.
 
 This is a documented editorial audit, not a claim that every dictionary sense has one universally agreed CEFR level.

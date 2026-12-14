@@ -21,7 +21,7 @@ export default function App() {
     const apply = () => {
       document.documentElement.dataset.theme = prefs.theme === "system" ? (query.matches ? "dark" : "light") : prefs.theme;
     };
-    document.documentElement.dataset.visualStyle = prefs.visualStyle || "classic";
+    document.documentElement.dataset.visualStyle = prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "pixel" : "classic";
     apply();
     query.addEventListener("change", apply);
     return () => query.removeEventListener("change", apply);
@@ -39,7 +39,7 @@ export default function App() {
   const goHome = useCallback(() => { setError(""); mission.reset(); }, [mission]);
 
   return (
-    <div className={`shell ${prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "theme-pixel" : ""} ${prefs.visualStyle === "pixel-light" ? "theme-pixel-light" : ""}`}>
+    <div className={`shell ${prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "theme-pixel" : ""}`}>
       <a href="#main" className="skip-link">Skip to content</a>
       <Header theme={prefs.theme} visualStyle={prefs.visualStyle || "classic"} onTheme={(theme) => setPref({ theme })} onHome={goHome}
         inSession={mission.phase === "playing"} busy={mission.phase === "done" && mission.review.status === "loading"} />
