@@ -176,12 +176,21 @@ const ANTONYMS_ADDITIONAL = {
   "derive": [
     "originate",
     "create"
-  ]
+  ],
+  generous: ["selfish", "stingy"],
+  temporary: ["permanent", "lasting"],
+  ordinary: ["extraordinary", "unusual"],
+  independent: ["dependent", "reliant"]
 };
 export const ANTONYMS = { ...ANTONYMS_BASE, ...ANTONYMS_ADDITIONAL };
 
 
 export const SCENES = {
+  generous: "A neighbour shares food with a family and asks for nothing in return.",
+  temporary: "The workers will use this office until their main building is ready.",
+  ordinary: "Nothing seems special about the morning until a rainbow appears.",
+  independent: "The student completes every project without asking others to do the work.",
+
   abundant: "After a wet spring, farmers report far more fruit than they can sell.",
   candid: "Your manager asks what you really think of the new plan, and you tell the whole truth.",
   diligent: "A student revises every evening for weeks and never skips a session.",
