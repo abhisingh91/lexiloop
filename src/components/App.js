@@ -39,9 +39,9 @@ export default function App() {
   const goHome = useCallback(() => { setError(""); mission.reset(); }, [mission]);
 
   return (
-    <div className={`shell ${prefs.visualStyle === "pixel" ? "theme-pixel" : ""}`}>
+    <div className={`shell ${prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "theme-pixel" : ""} ${prefs.visualStyle === "pixel-light" ? "theme-pixel-light" : ""}`}>
       <a href="#main" className="skip-link">Skip to content</a>
-      <Header theme={prefs.theme} onTheme={(theme) => setPref({ theme })} onHome={goHome}
+      <Header theme={prefs.theme} visualStyle={prefs.visualStyle || "classic"} onTheme={(theme) => setPref({ theme })} onHome={goHome}
         inSession={mission.phase === "playing"} busy={mission.phase === "done" && mission.review.status === "loading"} />
       <main id="main" className="main">
         {mission.phase === "idle" && (

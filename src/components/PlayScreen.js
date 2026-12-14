@@ -47,7 +47,12 @@ export default function PlayScreen({ mission }) {
         <p className="prompt-label">{prompt.label}{config.mode === "sentence" && <strong> “{current.word}”</strong>}</p>
         {config.mode === "meaning" && <h2 className="prompt-main">{current.meaning}</h2>}
         {(config.mode === "synonym" || config.mode === "antonym") && <h2 className="prompt-main word">{current.word}</h2>}
-        {isSentence && <blockquote className="scene"><span>Scene</span>{current.scene}</blockquote>}
+        {isSentence && (
+          <>
+            <blockquote className="scene"><span>Scene</span>{current.scene}</blockquote>
+            <p className="sentence-guidance play-guidance">Write a natural sentence using the target word. Minimum: <strong>4 words.</strong></p>
+          </>
+        )}
 
         <form onSubmit={onSubmit} className="answer">
           <label htmlFor="answer" className="sr-only">Your answer</label>

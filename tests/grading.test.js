@@ -26,6 +26,7 @@ test("relations: accepted, wrong-direction and unknown answers", () => {
 test("sentence: never auto-passes; requires AI for plausible sentences", () => {
   assert.equal(gradeLocal({ ...base, mode: "sentence", response: "She is a diligent student who studies daily." }).verdict, "needs-review");
   assert.equal(gradeLocal({ ...base, mode: "sentence", response: "She studies daily." }).verdict, "incorrect");
+  assert.equal(gradeLocal({ ...base, mode: "sentence", response: "She is diligent today." }).verdict, "needs-review");
   assert.equal(gradeLocal({ ...base, mode: "sentence", response: "Diligent." }).verdict, "incorrect");
 });
 

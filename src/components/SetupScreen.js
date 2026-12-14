@@ -27,6 +27,21 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
         <p className="lead">Short, focused sessions that help you recognise words and use them naturally, with clear feedback on your answers.</p>
       </section>
 
+      <section className="experience-picker" aria-label="Choose your interface">
+        <div className="experience-copy">
+          <span className="section-kicker">Make it yours</span>
+          <strong>Choose your interface</strong>
+          <span>Switch looks anytime. Your progress stays the same.</span>
+        </div>
+        <div className="experience-controls">
+          <Segmented label="Interface" value={prefs.visualStyle || "classic"} onChange={(visualStyle) => onPref({ visualStyle })} options={[
+            { value: "classic", label: "Classic" },
+            { value: "pixel", label: "Arcade dark" },
+            { value: "pixel-light", label: "Arcade green" },
+          ]} />
+        </div>
+      </section>
+
       <div className="grid-main">
         <section className="card setup-card" aria-labelledby="setup-title">
           <div className="section-intro">
@@ -37,9 +52,6 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
           <div className="options-row options-row-top">
             <Segmented label="Duration" value={prefs.duration} onChange={(duration) => onPref({ duration })} options={DURATIONS} />
             <Segmented label="Level" value={prefs.level} onChange={(level) => onPref({ level })} options={LEVEL_OPTIONS} />
-          </div>
-          <div className="options-row interface-row">
-            <Segmented label="Interface" value={prefs.visualStyle || "classic"} onChange={(visualStyle) => onPref({ visualStyle })} options={[{ value: "classic", label: "Classic" }, { value: "pixel", label: "Pixel arcade" }]} />
           </div>
           <div className="field practice-field">
             <div className="field-label" id="mission-label">Practice type</div>
@@ -55,6 +67,9 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
               ))}
             </div>
           </div>
+          {prefs.mission === "sentence" && (
+            <p className="sentence-guidance"><strong>Sentence challenge:</strong> Write a natural, complete sentence using the target word. It must contain at least 4 words.</p>
+          )}
 
           {prefs.mission === "relations" && (
             <Segmented label="Relation" value={prefs.relation} onChange={(relation) => onPref({ relation })} options={RELATIONS} />
