@@ -174,8 +174,8 @@ const ANTONYMS_ADDITIONAL = {
     "anomaly"
   ],
   "derive": [
-    "originate",
-    "create"
+    "supply",
+    "provide"
   ],
   generous: ["selfish", "stingy"],
   temporary: ["permanent", "lasting"],
