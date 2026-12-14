@@ -3,7 +3,7 @@ const KEY = "lexiloop:v3";
 
 export const DEFAULT_STATE = Object.freeze({
   version: 3,
-  prefs: { mission: "meaning", relation: "synonym", duration: 180, level: "Mixed", theme: "system" },
+  prefs: { mission: "meaning", relation: "synonym", duration: 180, level: "Mixed", theme: "system", visualStyle: "classic" },
   history: {},
   bank: [],
   sessions: [],
