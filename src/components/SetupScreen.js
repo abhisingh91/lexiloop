@@ -34,7 +34,7 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
           <span>Switch looks anytime. Your progress stays the same.</span>
         </div>
         <div className="experience-controls">
-          <Segmented label="Interface" value={prefs.visualStyle === "classic" ? "classic" : "arcade"} onChange={(visualStyle) => onPref({ visualStyle: visualStyle === "arcade" ? "pixel" : "classic" })} options={[
+          <Segmented label="Interface" value={prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "arcade" : "classic"} onChange={(visualStyle) => onPref({ visualStyle: visualStyle === "arcade" ? "pixel" : "classic" })} options={[
             { value: "classic", label: "Classic" },
             { value: "arcade", label: "Arcade" },
           ]} />
