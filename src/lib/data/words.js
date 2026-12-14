@@ -1,4 +1,6 @@
-// Curated base vocabulary (CEFR B1–C1). Antonyms and scenes live in extras.js.
+// Curated base vocabulary (CEFR B1–C1), benchmarked against Oxford 3000/5000.
+// CEFR does not publish an official English word list; Oxford levels are word-sense specific.
+// Antonyms and scenes live in extras.js.
 export const WORDS=[
 {word:"abundant",level:"B2",meaning:"existing in large quantities; more than enough",synonyms:["plentiful","ample","copious"],example:"The garden gets abundant sunlight in summer."},
 {word:"candid",level:"B2",meaning:"honest and direct, even when the truth is uncomfortable",synonyms:["frank","open","straightforward"],example:"She gave me a candid opinion."},
