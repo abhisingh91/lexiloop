@@ -302,7 +302,6 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
   .play-bar { align-items: center; }
   .play-actions { gap: 10px; }
   .timer { font-size: 17px; }
-  .play-count { margin-bottom: 10px; font-size: 12px; }
   .prompt { padding: 20px; }
   .prompt-meta { margin-bottom: 18px; }
   .prompt-main { margin-bottom: 22px; }
