@@ -21,10 +21,11 @@ export default function App() {
     const apply = () => {
       document.documentElement.dataset.theme = prefs.theme === "system" ? (query.matches ? "dark" : "light") : prefs.theme;
     };
+    document.documentElement.dataset.visualStyle = prefs.visualStyle || "classic";
     apply();
     query.addEventListener("change", apply);
     return () => query.removeEventListener("change", apply);
-  }, [prefs.theme]);
+  }, [prefs.theme, prefs.visualStyle]);
 
   const setPref = useCallback((patch) => updateState((s) => ({ ...s, prefs: { ...s.prefs, ...patch } })), []);
 
