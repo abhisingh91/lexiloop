@@ -433,10 +433,10 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
   text-shadow: 2px 2px 0 rgba(112, 91, 165, .65);
 }
 .theme-pixel .topbar-right .pill {
-  gap: 6px;
-  padding: 4px 8px;
+  gap: 5px;
+  padding: 3px 7px;
   border-radius: 7px;
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.25;
   letter-spacing: .01em;
 }
@@ -655,4 +655,11 @@ html[data-visual-style="pixel-light"] body {
     linear-gradient(90deg, rgba(83, 125, 68, .075) 1px, transparent 1px),
     radial-gradient(ellipse at 50% -18%, rgba(117, 160, 87, .18), transparent 60%);
   background-size: 12px 12px, 12px 12px, auto;
+}
+
+@media (max-width: 600px) {
+  .theme-pixel .card { padding: 18px; }
+  .theme-pixel .mission { min-height: 0; }
+  .theme-pixel .topbar-right { gap: 8px; }
+  .theme-pixel .topbar-right .pill { padding: 3px 6px; font-size: 9px; }
 }
