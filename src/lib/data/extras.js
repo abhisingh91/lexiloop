@@ -180,7 +180,7 @@ const ANTONYMS_ADDITIONAL = {
   generous: ["selfish", "stingy"],
   temporary: ["permanent", "lasting"],
   ordinary: ["extraordinary", "unusual"],
-  independent: ["dependent", "reliant"]
+  independent: ["dependent", "reliant"],
   "confident": ["insecure", "unsure"],
   "indirect": ["direct", "explicit"],
   "impression": ["reality", "fact"]
