@@ -147,7 +147,7 @@ export const WORDS=[
 {word:"rigorous",level:"C1",meaning:"careful, thorough, and strict in the way something is done",synonyms:["thorough","stringent","demanding"],example:"The study used a rigorous method to test the hypothesis."},
 {word:"stringent",level:"C1",meaning:"very strict and demanding",synonyms:["strict","rigorous","tough"],example:"The laboratory follows stringent safety standards."},
 {word:"tentative",level:"C1",meaning:"not final or certain; done without full confidence",synonyms:["provisional","uncertain","preliminary"],example:"The team made a tentative agreement pending legal review."},
-{word:"viable",level:"C1",meaning:"able to work successfully or be done in practice",synonyms:["workable","feasible","practicable"],example:"They need a viable plan before requesting investment."}
+{word:"viable",level:"C1",meaning:"able to work successfully or be done in practice",synonyms:["workable","feasible","practicable"],example:"They need a viable plan before requesting investment."},
 {word:"generous",level:"B1",meaning:"willing to give or share more than is usual or expected",synonyms:["giving","charitable","open-handed"],example:"The generous donor funded new library books."},
 {word:"temporary",level:"B1",meaning:"lasting for only a limited period of time",synonyms:["short-term","provisional","brief"],example:"We found a temporary solution while repairs were made."},
 {word:"ordinary",level:"B1",meaning:"usual and not different or special",synonyms:["usual","common","typical"],example:"It looked like an ordinary day until the lights went out."},
