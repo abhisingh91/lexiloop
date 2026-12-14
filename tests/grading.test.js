@@ -11,6 +11,11 @@ test("meaning: exact and near-miss spelling are locally accepted; other answers 
   assert.equal(gradeLocal({ ...base, mode: "meaning", response: "assiduous" }).verdict, "needs-review");
 });
 
+test("Recall rejects answers copied from the definition", () => {
+  assert.equal(gradeLocal({ ...base, mode: "meaning", response: "hardworking" }).verdict, "incorrect");
+  assert.equal(gradeLocal({ ...base, mode: "meaning", response: "assiduous" }).verdict, "needs-review");
+});
+
 test("relations: accepted, wrong-direction and unknown answers", () => {
   assert.equal(gradeLocal({ ...base, mode: "synonym", response: "hardworking" }).verdict, "correct");
   assert.equal(gradeLocal({ ...base, mode: "synonym", response: "lazy" }).verdict, "incorrect");
