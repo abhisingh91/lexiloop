@@ -181,11 +181,18 @@ const ANTONYMS_ADDITIONAL = {
   temporary: ["permanent", "lasting"],
   ordinary: ["extraordinary", "unusual"],
   independent: ["dependent", "reliant"]
+  "confident": ["insecure", "unsure"],
+  "indirect": ["direct", "explicit"],
+  "impression": ["reality", "fact"]
 };
 export const ANTONYMS = { ...ANTONYMS_BASE, ...ANTONYMS_ADDITIONAL };
 
 
 export const SCENES = {
+  confident: "Before the presentation, she knows her material and speaks without hesitation.",
+  indirect: "Instead of saying no, he hints that the proposal may not be suitable.",
+  impression: "After one short meeting, she forms a strong view of the new manager.",
+
   generous: "A neighbour shares food with a family and asks for nothing in return.",
   temporary: "The workers will use this office until their main building is ready.",
   ordinary: "Nothing seems special about the morning until a rainbow appears.",
