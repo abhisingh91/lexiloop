@@ -21,10 +21,11 @@ export default function App() {
     const apply = () => {
       document.documentElement.dataset.theme = prefs.theme === "system" ? (query.matches ? "dark" : "light") : prefs.theme;
     };
+    document.documentElement.dataset.visualStyle = prefs.visualStyle || "classic";
     apply();
     query.addEventListener("change", apply);
     return () => query.removeEventListener("change", apply);
-  }, [prefs.theme]);
+  }, [prefs.theme, prefs.visualStyle]);
 
   const setPref = useCallback((patch) => updateState((s) => ({ ...s, prefs: { ...s.prefs, ...patch } })), []);
 
@@ -38,7 +39,7 @@ export default function App() {
   const goHome = useCallback(() => { setError(""); mission.reset(); }, [mission]);
 
   return (
-    <div className="shell">
+    <div className={`shell ${prefs.visualStyle === "pixel" ? "theme-pixel" : ""}`}>
       <a href="#main" className="skip-link">Skip to content</a>
       <Header theme={prefs.theme} onTheme={(theme) => setPref({ theme })} onHome={goHome}
         inSession={mission.phase === "playing"} busy={mission.phase === "done" && mission.review.status === "loading"} />

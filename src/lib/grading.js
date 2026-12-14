@@ -63,6 +63,9 @@ export function gradeLocal(entry) {
   if (!answer) return result("incorrect", "No answer was given.");
 
   if (entry.mode === "meaning") {
+    const definitionTokens = new Set(normalize(entry.meaning).split(" "));
+    if ([...forms(answer)].some((form) => definitionTokens.has(form)))
+      return result("incorrect", "Use the word being defined, not a word copied from the definition.");
     if (wordForms.has(answer)) return result("correct", "Correct word recalled.");
     if (word.length >= 7 && editDistance(answer, word) <= 1)
       return result("correct", `Correct — mind the spelling: “${word}”.`);

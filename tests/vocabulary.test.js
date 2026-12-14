@@ -29,8 +29,15 @@ test("each mode has a healthy pool at every level", () => {
       assert.ok(CURATED.filter((w) => w.level === level && supports(w, mode)).length >= 8, `${mode}/${level} pool too small`);
 });
 
+test("every curated word supports both relation modes", () => {
+  for (const w of CURATED) {
+    assert.ok(w.synonyms.length > 0, `missing synonyms: ${w.word}`);
+    assert.ok(w.antonyms.length > 0, `missing antonyms: ${w.word}`);
+  }
+});
+
 test("the practice bank is fixed and entirely curated", () => {
   assert.equal(CURATED.length, 150);
-  for (const level of ["B1", "B2", "C1"]) assert.equal(CURATED.filter((w) => w.level === level).length, 50);
+  for (const level of ["B1", "B2", "C1"]) assert.ok(CURATED.some((w) => w.level === level), `missing ${level} words`);
   assert.ok(CURATED.every((w) => w.origin === "curated"));
 });

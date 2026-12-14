@@ -38,6 +38,9 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
             <Segmented label="Duration" value={prefs.duration} onChange={(duration) => onPref({ duration })} options={DURATIONS} />
             <Segmented label="Level" value={prefs.level} onChange={(level) => onPref({ level })} options={LEVEL_OPTIONS} />
           </div>
+          <div className="options-row interface-row">
+            <Segmented label="Interface" value={prefs.visualStyle || "classic"} onChange={(visualStyle) => onPref({ visualStyle })} options={[{ value: "classic", label: "Classic" }, { value: "pixel", label: "Pixel arcade" }]} />
+          </div>
           <div className="field practice-field">
             <div className="field-label" id="mission-label">Practice type</div>
             <div className="mission-grid" role="radiogroup" aria-labelledby="mission-label">

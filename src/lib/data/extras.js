@@ -1,7 +1,7 @@
 // Hand-reviewed antonyms and Context scenes for the curated deck.
 // Scenes must NOT contain the target word (enforced by tests/vocabulary.test.js).
 
-export const ANTONYMS = {
+const ANTONYMS_BASE = {
   abundant: ["scarce", "sparse"], candid: ["evasive", "guarded"], diligent: ["lazy", "careless"],
   eloquent: ["inarticulate", "hesitant"], fragile: ["sturdy", "durable"], genuine: ["fake", "counterfeit"],
   hostile: ["friendly", "welcoming"], impartial: ["biased", "partial"], lucid: ["confusing", "unclear"],
@@ -84,7 +84,120 @@ tentative: ["definite","confirmed"],
 viable: ["unworkable","impractical"]
 };
 
+const ANTONYMS_ADDITIONAL = {
+  "approach": [
+    "avoidance",
+    "withdrawal"
+  ],
+  "concern": [
+    "indifference",
+    "unconcern"
+  ],
+  "demand": [
+    "supply",
+    "offer"
+  ],
+  "evidence": [
+    "disproof",
+    "contradiction"
+  ],
+  "impact": [
+    "insignificance",
+    "triviality"
+  ],
+  "require": [
+    "waive",
+    "dispense"
+  ],
+  "anticipate": [
+    "doubt",
+    "be surprised by"
+  ],
+  "assert": [
+    "deny",
+    "retract"
+  ],
+  "convey": [
+    "withhold",
+    "conceal"
+  ],
+  "deduce": [
+    "guess",
+    "misinterpret"
+  ],
+  "evaluate": [
+    "ignore",
+    "disregard"
+  ],
+  "fluctuate": [
+    "remain stable",
+    "stabilize"
+  ],
+  "implement": [
+    "abandon",
+    "cancel"
+  ],
+  "interpret": [
+    "misinterpret",
+    "misunderstand"
+  ],
+  "justify": [
+    "condemn",
+    "criticize"
+  ],
+  "negotiate": [
+    "dictate",
+    "impose"
+  ],
+  "transform": [
+    "preserve",
+    "maintain"
+  ],
+  "articulate": [
+    "mumble",
+    "misstate"
+  ],
+  "eloquence": [
+    "inarticulacy",
+    "incoherence"
+  ],
+  "formidable": [
+    "harmless",
+    "unthreatening"
+  ],
+  "nuance": [
+    "simplicity",
+    "bluntness"
+  ],
+  "paradigm": [
+    "exception",
+    "anomaly"
+  ],
+  "derive": [
+    "supply",
+    "provide"
+  ],
+  generous: ["selfish", "stingy"],
+  temporary: ["permanent", "lasting"],
+  ordinary: ["extraordinary", "unusual"],
+  independent: ["dependent", "reliant"],
+  "confident": ["insecure", "unsure"],
+  "indirect": ["direct", "explicit"],
+  "impression": ["reality", "fact"]
+};
+export const ANTONYMS = { ...ANTONYMS_BASE, ...ANTONYMS_ADDITIONAL };
+
+
 export const SCENES = {
+  confident: "Before the presentation, she knows her material and speaks without hesitation.",
+  indirect: "Instead of saying no, he hints that the proposal may not be suitable.",
+  impression: "After one short meeting, she forms a strong view of the new manager.",
+
+  generous: "A neighbour shares food with a family and asks for nothing in return.",
+  temporary: "The workers will use this office until their main building is ready.",
+  ordinary: "Nothing seems special about the morning until a rainbow appears.",
+  independent: "The student completes every project without asking others to do the work.",
+
   abundant: "After a wet spring, farmers report far more fruit than they can sell.",
   candid: "Your manager asks what you really think of the new plan, and you tell the whole truth.",
   diligent: "A student revises every evening for weeks and never skips a session.",
