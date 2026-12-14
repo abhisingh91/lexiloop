@@ -422,3 +422,12 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
   .theme-pixel .card { padding: 17px; }
   .theme-pixel .mission { min-height: 0; }
 }
+
+html[data-visual-style="pixel"] body {
+  background-color: #090b1d;
+  background-image:
+    linear-gradient(rgba(95, 110, 190, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 110, 190, .055) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% -12%, rgba(114, 83, 255, .22), transparent 55%);
+  background-size: 8px 8px, 8px 8px, auto;
+}
