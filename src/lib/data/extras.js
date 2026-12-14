@@ -81,7 +81,34 @@ redundant: ["necessary","essential"],
 rigorous: ["careless","lax"],
 stringent: ["lenient","flexible"],
 tentative: ["definite","confirmed"],
-viable: ["unworkable","impractical"]
+viable: ["unworkable","impractical"],
+
+  // Additional hand-reviewed opposites to ensure every curated word is playable in Antonyms.
+  candid: ["dishonest", "insincere"], diligent: ["lazy", "negligent"], fragile: ["strong", "robust"],
+  genuine: ["fake", "insincere"], impartial: ["biased", "prejudiced"], lucid: ["confusing", "opaque"],
+  novel: ["familiar", "conventional"], obscure: ["clear", "well-known"], resilient: ["vulnerable", "fragile"],
+  scarce: ["abundant", "plentiful"], versatile: ["limited", "inflexible"], vivid: ["dull", "vague"],
+  zealous: ["apathetic", "unenthusiastic"], adapt: ["resist", "remain"], approach: ["avoidance", "withdrawal"],
+  aware: ["unaware", "ignorant"], capable: ["incapable", "inept"], certain: ["uncertain", "doubtful"],
+  complex: ["simple", "straightforward"], concern: ["indifference", "unconcern"], confirm: ["deny", "disprove"],
+  demand: ["supply", "offer"], efficient: ["inefficient", "wasteful"], essential: ["optional", "inessential"],
+  evidence: ["disproof", "contradiction"], frequent: ["rare", "infrequent"], impact: ["insignificance", "triviality"],
+  maintain: ["neglect", "abandon"], precise: ["vague", "imprecise"], require: ["waive", "dispense"],
+  significant: ["insignificant", "trivial"], similar: ["different", "dissimilar"], typical: ["unusual", "exceptional"],
+  accurate: ["inaccurate", "incorrect"], ambiguous: ["unambiguous", "clear"], anticipate: ["doubt", "be surprised by"],
+  assert: ["deny", "retract"], compelling: ["unconvincing", "weak"], convey: ["withhold", "conceal"],
+  credible: ["incredible", "unbelievable"], deduce: ["guess", "misinterpret"], emerge: ["disappear", "vanish"],
+  emphasize: ["downplay", "understate"], enhance: ["diminish", "damage"], evaluate: ["ignore", "disregard"],
+  fluctuate: ["remain stable", "stabilize"], implement: ["abandon", "cancel"], inevitable: ["avoidable", "preventable"],
+  interpret: ["misinterpret", "misunderstand"], justify: ["condemn", "criticize"], negotiate: ["dictate", "impose"],
+  substantial: ["minor", "insignificant"], transform: ["preserve", "maintain"], transparent: ["opaque", "secretive"],
+  undermine: ["strengthen", "support"], validate: ["invalidate", "disprove"], articulate: ["mumble", "misstate"],
+  discrepancy: ["agreement", "consistency"], eloquence: ["inarticulacy", "incoherence"], formidable: ["harmless", "unthreatening"],
+  intricate: ["simple", "plain"], nuance: ["simplicity", "bluntness"], paradigm: ["exception", "anomaly"],
+  pragmatic: ["impractical", "idealistic"], scrutinize: ["skim", "overlook"], ubiquitous: ["rare", "scarce"],
+  unprecedented: ["common", "ordinary"], withstand: ["succumb", "yield"], derive: ["originate", "create"
+  ],
+
 };
 
 export const SCENES = {
