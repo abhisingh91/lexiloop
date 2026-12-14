@@ -261,10 +261,6 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 .play-actions { gap: 16px; }
 .timer { font-size: 19px; letter-spacing: -.02em; }
 .progress { height: 5px; margin: 12px 0 14px; }
-.play-count { display: flex; align-items: baseline; gap: 9px; min-height: 34px; margin: 0 2px 12px; color: var(--muted); font-size: 12.5px; }
-.play-count-label { font-weight: 650; }
-.play-count strong { color: var(--text); font-size: 16px; font-variant-numeric: tabular-nums; }
-.play-count-detail { margin-left: auto; font-variant-numeric: tabular-nums; }
 .prompt { padding: 32px; }
 .prompt-meta { align-items: center; margin-bottom: 22px; }
 .prompt-sequence { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -333,50 +329,6 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 
 
 
-/* Skipped prompts stay visible as a gentle review queue on the results screen. */
-.skipped-review {
-  margin: 20px 0;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-}
-.skipped-review h2 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-  font-size: 15px;
-}
-.skipped-review h2 span {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.skipped-review ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 16px;
-  list-style: none;
-}
-.skipped-review li {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.skipped-review li strong {
-  font-size: 13.5px;
-}
-.skipped-review li span {
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.45;
-}
-@media (max-width: 600px) {
-  .skipped-review ul { grid-template-columns: 1fr; }
-}
 
 
 .review-reference {
@@ -399,4 +351,75 @@ html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 50% 
 }
 @media (max-width: 600px) {
   .review-reference span { min-width: 70px; }
+}
+
+
+/* Optional Pixel Arcade interface. Classic remains the default. */
+.theme-pixel {
+  --bg: #090b1d;
+  --surface: #111632;
+  --surface-2: #191f43;
+  --border: #343d70;
+  --border-strong: #5865a6;
+  --text: #f4f4ff;
+  --muted: #a4add4;
+  --accent: #ffdf5d;
+  --accent-ink: #17172a;
+  --accent-soft: #343052;
+  --success: #62f5b2;
+  --success-soft: #153d3a;
+  --danger: #ff718d;
+  --danger-soft: #421e39;
+  --warn: #ffcb70;
+  --warn-soft: #42351f;
+  --radius: 3px;
+  color: var(--text);
+  font-family: "Courier New", ui-monospace, monospace;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(95, 110, 190, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 110, 190, .055) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(114, 83, 255, .2), transparent 55%);
+  background-size: 8px 8px, 8px 8px, auto;
+}
+.theme-pixel .topbar { border-bottom: 2px solid var(--border); }
+.theme-pixel .brand, .theme-pixel h1, .theme-pixel h2, .theme-pixel h3,
+.theme-pixel .section-kicker, .theme-pixel .eyebrow { font-family: inherit; letter-spacing: .035em; }
+.theme-pixel .brand span { color: #ffdf5d; text-shadow: 2px 2px 0 #7b4bce; }
+.theme-pixel .card, .theme-pixel .review-item, .theme-pixel .wordbank-level,
+.theme-pixel .mission, .theme-pixel .stats > div, .theme-pixel .notice {
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.35);
+  background-color: var(--surface);
+}
+.theme-pixel .mission { min-height: 150px; }
+.theme-pixel .mission.active { border-color: var(--accent); background: #22234b; box-shadow: 4px 4px 0 #6a4ac2; }
+.theme-pixel .mission-icon { border-radius: 2px; background: #30245a; color: #c5a8ff; }
+.theme-pixel .btn, .theme-pixel .icon-btn, .theme-pixel .seg {
+  border: 2px solid var(--border-strong);
+  border-radius: 2px;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.35);
+}
+.theme-pixel .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: #fff0a6; }
+.theme-pixel .btn-secondary, .theme-pixel .btn-ghost, .theme-pixel .icon-btn { background: #1b2147; color: var(--text); }
+.theme-pixel .segmented { border: 2px solid var(--border); border-radius: 2px; background: #0c112a; }
+.theme-pixel .seg.active { background: #463477; color: #fff; border-radius: 1px; }
+.theme-pixel .badge, .theme-pixel .pill { border-radius: 2px; border: 1px solid var(--border-strong); font-family: inherit; }
+.theme-pixel .progress { height: 10px; border: 2px solid var(--border-strong); border-radius: 0; background: #111632; }
+.theme-pixel .progress span { background: repeating-linear-gradient(90deg,#ffdf5d 0 8px,#ffad55 8px 12px); border-radius: 0; }
+.theme-pixel .answer input { border: 2px solid var(--border-strong); border-radius: 2px; background: #080d22; color: var(--text); font-family: inherit; }
+.theme-pixel .prompt-main.word { color: #ffdf5d; text-shadow: 2px 2px 0 #7b4bce; }
+.theme-pixel .scene { border: 2px dashed #8068cb; border-left: 5px solid #ffdf5d; border-radius: 2px; background: #171b3c; }
+.theme-pixel .timer { color: #ffdf5d; }
+.theme-pixel .dot { background: #62f5b2; box-shadow: 0 0 8px #62f5b2; }
+.theme-pixel .review-item { border-left: 4px solid #8f76ff; }
+.theme-pixel .footer { color: var(--muted); }
+.theme-pixel button:focus-visible, .theme-pixel input:focus-visible { outline: 3px solid #ffdf5d; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .theme-pixel .card { padding: 17px; }
+  .theme-pixel .mission { min-height: 0; }
 }
