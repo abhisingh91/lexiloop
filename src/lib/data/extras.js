@@ -1,7 +1,7 @@
 // Hand-reviewed antonyms and Context scenes for the curated deck.
 // Scenes must NOT contain the target word (enforced by tests/vocabulary.test.js).
 
-export const ANTONYMS = {
+const BASE_ANTONYMS = {
   abundant: ["scarce", "sparse"], candid: ["evasive", "guarded"], diligent: ["lazy", "careless"],
   eloquent: ["inarticulate", "hesitant"], fragile: ["sturdy", "durable"], genuine: ["fake", "counterfeit"],
   hostile: ["friendly", "welcoming"], impartial: ["biased", "partial"], lucid: ["confusing", "unclear"],
@@ -83,7 +83,9 @@ stringent: ["lenient","flexible"],
 tentative: ["definite","confirmed"],
 viable: ["unworkable","impractical"],
 
-  // Additional hand-reviewed opposites to ensure every curated word is playable in Antonyms.
+  };
+
+const ADDITIONAL_ANTONYMS = {
   candid: ["dishonest", "insincere"], diligent: ["lazy", "negligent"], fragile: ["strong", "robust"],
   genuine: ["fake", "insincere"], impartial: ["biased", "prejudiced"], lucid: ["confusing", "opaque"],
   novel: ["familiar", "conventional"], obscure: ["clear", "well-known"], resilient: ["vulnerable", "fragile"],
@@ -107,10 +109,10 @@ viable: ["unworkable","impractical"],
   intricate: ["simple", "plain"], nuance: ["simplicity", "bluntness"], paradigm: ["exception", "anomaly"],
   pragmatic: ["impractical", "idealistic"], scrutinize: ["skim", "overlook"], ubiquitous: ["rare", "scarce"],
   unprecedented: ["common", "ordinary"], withstand: ["succumb", "yield"], derive: ["originate", "create"
-  ],
-
+  ]
 };
 
+export const ANTONYMS = { ...BASE_ANTONYMS, ...ADDITIONAL_ANTONYMS };
 export const SCENES = {
   abundant: "After a wet spring, farmers report far more fruit than they can sell.",
   candid: "Your manager asks what you really think of the new plan, and you tell the whole truth.",
