@@ -69,19 +69,6 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
         </div>
       )}
 
-      {skipped > 0 && (
-        <section className="skipped-review" aria-labelledby="skipped-review-title">
-          <h2 id="skipped-review-title">Words to revisit <span>{skipped}</span></h2>
-          <ul>
-            {skippedEntries.map((entry, i) => (
-              <li key={`${entry.word}-skipped-${i}`}>
-                <strong>{entry.word}</strong>
-                <span>{entry.meaning}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       {review.status === "done" && answered.length > 0 && (
         <>
