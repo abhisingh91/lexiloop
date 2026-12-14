@@ -36,8 +36,8 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
         <div className="experience-controls">
           <Segmented label="Interface" value={prefs.visualStyle || "classic"} onChange={(visualStyle) => onPref({ visualStyle })} options={[
             { value: "classic", label: "Classic" },
-            { value: "pixel", label: "Arcade · Night" },
-            { value: "pixel-light", label: "Arcade · Meadow" },
+            { value: "pixel", label: "Arcade dark" },
+            { value: "pixel-light", label: "Arcade green" },
           ]} />
         </div>
       </section>
