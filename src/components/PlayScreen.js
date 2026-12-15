@@ -15,6 +15,9 @@ export default function PlayScreen({ mission }) {
   if (!config || !current) return null;
   const prompt = PROMPTS[config.mode];
   const isSentence = config.mode === "sentence";
+  const isHindi = config.language === "hi";
+  const hindiPrompt = ({ meaning: "Is meaning se match karta hua word likho:", synonym: "Is word ka ek synonym likho:", antonym: "Is word ka ek antonym likho:", sentence: "Is scene ke liye natural Hinglish sentence likho, jisme" })[config.mode];
+  const hindiPlaceholder = ({ meaning: "Roman Hinglish mein word likho…", synonym: "Hinglish synonym likho…", antonym: "Hinglish antonym likho…", sentence: "Apna Hinglish sentence likho…" })[config.mode];
 
   const onSubmit = (e) => { e.preventDefault(); if (submit(answer)) setAnswer(""); };
   const onSkip = () => { if (submit("", true)) setAnswer(""); };
@@ -25,6 +28,7 @@ export default function PlayScreen({ mission }) {
         <div className="play-mode">
           <span className="badge badge-accent">{modeLabel(config.mode)}</span>
           <span className="muted small">{config.level === "Mixed" ? "All levels" : config.level}</span>
+          {isHindi && <span className="muted small">Hinglish · Roman script</span>}
         </div>
         <div className="play-actions">
           <span className={remaining <= 10 ? "timer urgent" : "timer"} role="timer" aria-label={`${remaining} seconds remaining`}>
@@ -44,20 +48,20 @@ export default function PlayScreen({ mission }) {
           {current.origin === "ai" && <span className="badge badge-accent"><Icon name="spark" size={12} /> AI-generated</span>}
           <span className="prompt-sequence">Prompt {index + 1}</span>
         </div>
-        <p className="prompt-label">{prompt.label}{config.mode === "sentence" && <strong> “{current.word}”</strong>}</p>
+        <p className="prompt-label">{isHindi ? hindiPrompt : prompt.label}{config.mode === "sentence" && <strong> “{current.word}”</strong>}</p>
         {config.mode === "meaning" && <h2 className="prompt-main">{current.meaning}</h2>}
         {(config.mode === "synonym" || config.mode === "antonym") && <h2 className="prompt-main word">{current.word}</h2>}
         {isSentence && (
           <>
             <blockquote className="scene"><span>Scene</span>{current.scene}</blockquote>
-            <p className="sentence-guidance play-guidance">Write a natural sentence using the target word. Minimum: <strong>4 words.</strong></p>
+            <p className="sentence-guidance play-guidance">{isHindi ? <>Natural, conversational Hinglish mein apna sentence likho. Minimum <strong>3 words.</strong></> : <>Write a natural sentence using the target word. Minimum: <strong>4 words.</strong></>}</p>
           </>
         )}
 
         <form onSubmit={onSubmit} className="answer">
           <label htmlFor="answer" className="sr-only">Your answer</label>
           <input id="answer" ref={inputRef} value={answer} onChange={(e) => setAnswer(e.target.value)}
-            placeholder={prompt.placeholder} autoComplete="off" autoCapitalize="off" spellCheck={isSentence}
+            placeholder={isHindi ? hindiPlaceholder : prompt.placeholder} autoComplete="off" autoCapitalize="off" spellCheck={isSentence}
             maxLength={isSentence ? 300 : 60} />
           <button type="submit" className="btn btn-primary" disabled={!answer.trim()}>Submit</button>
         </form>
