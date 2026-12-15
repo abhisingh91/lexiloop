@@ -846,3 +846,62 @@ html[data-visual-style="pixel"][data-theme="light"] body {
     text-align: center;
   }
 }
+
+
+/* Final sizing pass: equal preference controls and content-safe segmented options. */
+.experience-picker .preference-control {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 280px) !important;
+}
+.experience-picker .combined-controls .segmented,
+.options-row .segmented {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none !important;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap !important;
+}
+.experience-picker .combined-controls .seg,
+.options-row .seg {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 5px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 13px;
+}
+@media (max-width: 860px) {
+  .options-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+  .options-row > .field,
+  .options-row .field {
+    width: 100%;
+    min-width: 0;
+  }
+  .experience-picker .preference-control {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 280px) !important;
+  }
+}
+@media (max-width: 600px) {
+  .options-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .experience-picker .preference-control {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .experience-picker .combined-controls .segmented,
+  .options-row .segmented {
+    width: 100% !important;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .experience-picker .combined-controls .seg,
+  .options-row .seg {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+}
