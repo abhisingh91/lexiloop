@@ -32,16 +32,23 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
         <div className="experience-copy">
           <span className="section-kicker">Make it yours</span>
           <strong>Choose your interface</strong>
-          <span>Switch your language or look anytime. Progress follows your selection.</span>
         </div>
-        <div className="experience-controls">
-          <Segmented label="Language" value={language} onChange={(value) => onPref({ language: value, level: "Mixed" })} options={LANGUAGE_OPTIONS} />
+        <div className="experience-controls single-control">
           <Segmented label="Interface" value={prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "arcade" : "classic"} onChange={(visualStyle) => onPref({ visualStyle: visualStyle === "arcade" ? "pixel" : "classic" })} options={[
             { value: "classic", label: "Classic" },
             { value: "arcade", label: "Arcade" },
           ]} />
         </div>
-        <p className="language-note">{language === "hi" ? "Hindi mode uses Roman-script Hinglish for words, meanings, scenes, prompts and answers. The app interface stays in English." : "English mode uses English words, meanings, scenes and prompts."}</p>
+      </section>
+
+      <section className="experience-picker language-picker" aria-label="Choose your language">
+        <div className="experience-copy">
+          <span className="section-kicker">Learning language</span>
+          <strong>Choose your language</strong>
+        </div>
+        <div className="experience-controls single-control">
+          <Segmented label="Language" value={language} onChange={(value) => onPref({ language: value, level: "Mixed" })} options={LANGUAGE_OPTIONS} />
+        </div>
       </section>
 
       <div className="grid-main">
