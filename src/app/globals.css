@@ -905,3 +905,55 @@ html[data-visual-style="pixel"][data-theme="light"] body {
     padding-inline: 3px;
   }
 }
+
+
+/* Correct setup sizing: duration and level each occupy half the row on desktop/tablet. */
+.options-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  justify-content: stretch !important;
+  gap: 12px;
+}
+.options-row > .field {
+  width: 100%;
+  min-width: 0;
+}
+.options-row > .field .segmented {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none !important;
+  width: 100% !important;
+  min-width: 0;
+}
+.options-row > .field .seg {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .options-row { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Arcade-only correction for the longer "All levels" option and its selected tile. */
+.theme-pixel .options-row > .field .segmented {
+  padding: 4px;
+  gap: 3px;
+  overflow: visible;
+}
+.theme-pixel .options-row > .field .seg {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: 2px;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.theme-pixel .options-row > .field .seg.active {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 2px;
+  white-space: nowrap;
+}
