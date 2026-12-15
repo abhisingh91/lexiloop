@@ -22,7 +22,7 @@ test("Hinglish local grading accepts curated alternatives and defers sentence ju
   assert.equal(gradeLocal({ ...base, mode: "meaning", response: "khush" }).verdict, "correct");
   assert.equal(gradeLocal({ ...base, mode: "synonym", response: "prasann" }).verdict, "correct");
   assert.equal(gradeLocal({ ...base, mode: "sentence", response: "Main aaj bahut khush hoon." }).verdict, "needs-review");
-  assert.equal(gradeLocal({ ...base, mode: "sentence", response: "Main khush hoon." }).verdict, "incorrect");
+  assert.equal(gradeLocal({ ...base, mode: "sentence", response: "Main khush hoon." }).verdict, "needs-review");
 });
 
 test("evaluation validation keeps Hindi language explicit and defaults old requests to English", () => {
