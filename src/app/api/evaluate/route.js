@@ -34,7 +34,7 @@ IMPORTANT: The learner is expected to write natural, conversational Hinglish usi
 - meaning (Recall): accept the intended Roman-Hinglish headword, or a genuinely interchangeable everyday variant. Reject a word copied from the definition.
 - synonym / antonym: judge whether the answer is a genuine everyday Hinglish synonym / opposite in the supplied sense. Curated alternatives are reference anchors, not an exhaustive list.
 - sentence: mark correct only when it is a complete, understandable, natural conversational Hinglish sentence; the target word is used in its intended sense; it fits the scene; and it contains at least three words. Accept natural mixing of Hindi and common English words. Do not demand formal Hindi, Devanagari, or English sentence structure. Reject fragments, keyword lists, and sentences that merely insert the target word unnaturally.
-Give specific, kind feedback in Hinglish or simple English (max 140 characters). For a wrong or awkward sentence, offer a natural Roman-script Hinglish correction (max 160 characters). Return one result per item, echoing its id.`;
+Give specific, kind feedback in natural Roman-script Hinglish (max 140 characters). For a wrong or awkward sentence, offer a natural Roman-script Hinglish correction (max 160 characters). Return one result per item, echoing its id.`;
 
 const SCHEMA = {
   type: "OBJECT",
