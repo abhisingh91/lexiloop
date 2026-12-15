@@ -1,6 +1,6 @@
-// Curated contemporary conversational Hinglish vocabulary in Roman script.
-// H1-H3 are pedagogical difficulty bands, not official proficiency certifications.
-// Frequency-informed selection; meanings and scenes are written for natural spoken usage.
+// Hand-curated spoken-Hindi vocabulary in Roman script (Hinglish meanings and prompts).
+// H1-H3 are learning bands, not official proficiency certifications.
+// Headwords are Hindi; no English code-switches or artificial opposite pairs.
 export const HINDI_WORDS = [
   {
     "word": "waise",
@@ -518,1007 +518,1003 @@ export const HINDI_WORDS = [
     "scene": "Kisi cheez ke baare mein batao jise tum thoda aur seekhna chahte ho."
   },
   {
-    "word": "tajurba",
+    "word": "pehchaan",
     "level": "H2",
-    "meaning": "Kisi kaam ko karke ya dekhkar mili samajh",
+    "meaning": "Kisi ko dekhkar ya sunkar jaan lena ki woh kaun hai",
     "synonyms": [
-      "anubhav"
+      "jaan-pehchaan"
     ],
     "antonyms": [],
-    "scene": "Kisi naye tajurbe se tumne kya seekha?"
+    "scene": "Naye logon se milkar unhe pehchaanne mein kya madad karta hai?"
   },
   {
-    "word": "nazariya",
+    "word": "sujhav",
     "level": "H2",
-    "meaning": "Kisi cheez ko dekhne ya samajhne ka apna tareeka",
+    "meaning": "Kisi kaam ko behtar banane ke liye di gayi raay",
+    "synonyms": [
+      "salah"
+    ],
+    "antonyms": [],
+    "scene": "Apne college ko behtar banane ke liye ek sujhav do."
+  },
+  {
+    "word": "vichaar",
+    "level": "H2",
+    "meaning": "Kisi baat ke baare mein mann mein bani soch",
     "synonyms": [
       "soch"
     ],
     "antonyms": [],
-    "scene": "Ek hi situation ko do log alag nazariye se kaise dekh sakte hain?"
+    "scene": "Kisi bade faisle se pehle apne vichaar kaise saaf karte ho?"
   },
   {
-    "word": "rawaiya",
+    "word": "vyavahar",
     "level": "H2",
     "meaning": "Doosron ke saath pesh aane ka tareeka",
     "synonyms": [
       "bartav"
     ],
     "antonyms": [],
-    "scene": "Achhe rawaiye ki ek misaal do."
+    "scene": "Kisi ka vyavahar tumhe achha kab lagta hai?"
   },
   {
-    "word": "bartav",
+    "word": "sambandh",
     "level": "H2",
-    "meaning": "Logon ke saath behave karne ka tareeka",
+    "meaning": "Do logon ya cheezon ke beech ka rishta",
     "synonyms": [
-      "vyavhaar"
+      "rishta"
     ],
     "antonyms": [],
-    "scene": "Kisi public place par achhe bartav ka example do."
+    "scene": "Dosti mein achhe sambandh banaye rakhne ke liye kya zaroori hai?"
   },
   {
-    "word": "zimmedari",
+    "word": "parinaam",
     "level": "H2",
-    "meaning": "Kisi kaam ko sambhalne aur poora karne ka farz",
+    "meaning": "Kisi kaam ke baad saamne aane wala nateeja",
     "synonyms": [
-      "farz"
+      "nateeja"
     ],
     "antonyms": [],
-    "scene": "Ghar ya college ki ek zimmedari batao jo tum sambhalte ho."
+    "scene": "Bina soche faisla lene ka kya parinaam ho sakta hai?"
   },
   {
-    "word": "laaparwahi",
+    "word": "prabhav",
     "level": "H2",
-    "meaning": "Zaroori baat par dhyaan na dena",
+    "meaning": "Kisi baat ka doosri cheez par padne wala asar",
+    "synonyms": [
+      "asar"
+    ],
+    "antonyms": [],
+    "scene": "Der raat tak phone chalane ka neend par kya prabhav padta hai?"
+  },
+  {
+    "word": "sandarbh",
+    "level": "H2",
+    "meaning": "Woh jaankari jisse kisi baat ka matlab saaf ho",
+    "synonyms": [
+      "prasang"
+    ],
+    "antonyms": [],
+    "scene": "Kisi baat ko samajhne ke liye uska sandarbh jaanana kyun zaroori hai?"
+  },
+  {
+    "word": "spasht",
+    "level": "H2",
+    "meaning": "Jo bina uljhan ke samajh aa jaaye",
+    "synonyms": [
+      "saaf"
+    ],
+    "antonyms": [],
+    "scene": "Apni baat ko spasht tareeke se rakhne ka udaharan do."
+  },
+  {
+    "word": "asahaj",
+    "level": "H2",
+    "meaning": "Jisme mann ko aaraam ya apnapan mehsoos na ho",
+    "synonyms": [
+      "ajeeb"
+    ],
+    "antonyms": [],
+    "scene": "Kisi anjaan jagah par tum kab asahaj mehsoos karte ho?"
+  },
+  {
+    "word": "santulan",
+    "level": "H2",
+    "meaning": "Do ya zyada cheezon ko theek maatra mein sambhalna",
+    "synonyms": [
+      "taal-mel"
+    ],
+    "antonyms": [],
+    "scene": "Padhai aur aaraam ke beech santulan kaise banaoge?"
+  },
+  {
+    "word": "seemit",
+    "level": "H2",
+    "meaning": "Jiski ek tay seema ho",
+    "synonyms": [
+      "bandha hua"
+    ],
+    "antonyms": [],
+    "scene": "Seemit samay mein zaroori kaam kaise poore karoge?"
+  },
+  {
+    "word": "lagataar",
+    "level": "H2",
+    "meaning": "Bina zyada ruke jaari rehna",
+    "synonyms": [
+      "musalsal"
+    ],
+    "antonyms": [],
+    "scene": "Kisi hunar ko lagataar seekhne se kya badlav aata hai?"
+  },
+  {
+    "word": "sambhavna",
+    "level": "H2",
+    "meaning": "Kisi baat ke hone ki gunjaish",
+    "synonyms": [
+      "aasaar"
+    ],
+    "antonyms": [],
+    "scene": "Agle saal tumhare liye kis naye mauke ki sambhavna hai?"
+  },
+  {
+    "word": "prathmikta",
+    "level": "H2",
+    "meaning": "Sabse pehle dhyaan dene layak cheez",
+    "synonyms": [
+      "pehli zaroorat"
+    ],
+    "antonyms": [],
+    "scene": "Kai kaam ek saath hon to prathmikta kaise tay karte ho?"
+  },
+  {
+    "word": "vishwasniya",
+    "level": "H2",
+    "meaning": "Jis par bharosa kiya ja sake",
+    "synonyms": [
+      "bharosemand"
+    ],
+    "antonyms": [],
+    "scene": "Kisi jaankari ko vishwasniya maan-ne se pehle kya dekhoge?"
+  },
+  {
+    "word": "upyogi",
+    "level": "H2",
+    "meaning": "Jo kisi kaam mein sach mein madad kare",
+    "synonyms": [
+      "kaam ka"
+    ],
+    "antonyms": [],
+    "scene": "Roz ke jeevan mein sabse upyogi cheez kya hai?"
+  },
+  {
+    "word": "anubhav",
+    "level": "H2",
+    "meaning": "Kisi kaam ko karne ya dekhne se mili samajh",
+    "synonyms": [
+      "tajurba"
+    ],
+    "antonyms": [],
+    "scene": "Kisi galti se mila anubhav tumhare kaam kaise aaya?"
+  },
+  {
+    "word": "sahayata",
+    "level": "H2",
+    "meaning": "Kisi kaam mein di gayi madad",
+    "synonyms": [
+      "madad"
+    ],
+    "antonyms": [],
+    "scene": "Jab sahayata chahiye hoti hai to tum kisse poochte ho?"
+  },
+  {
+    "word": "anumati",
+    "level": "H2",
+    "meaning": "Kisi kaam ko karne ki di gayi ijaazat",
+    "synonyms": [
+      "manzoori"
+    ],
+    "antonyms": [],
+    "scene": "Kisi ki cheez lene se pehle anumati lena kyun zaroori hai?"
+  },
+  {
+    "word": "sweekar",
+    "level": "H2",
+    "meaning": "Kisi baat ko maan lena",
+    "synonyms": [
+      "maan lena"
+    ],
+    "antonyms": [],
+    "scene": "Apni galti sweekar karna kab mushkil lagta hai?"
+  },
+  {
+    "word": "asweekar",
+    "level": "H2",
+    "meaning": "Kisi baat ko maan-ne se mana karna",
+    "synonyms": [
+      "na maanna"
+    ],
+    "antonyms": [],
+    "scene": "Kisi sujhav se sehmat na ho to use kaise asweekar karoge?"
+  },
+  {
+    "word": "samasya",
+    "level": "H2",
+    "meaning": "Aisi dikkat jiska hal dhoondhna ho",
+    "synonyms": [
+      "pareshani"
+    ],
+    "antonyms": [],
+    "scene": "Roz saamne aane wali kisi samasya ka hal batao."
+  },
+  {
+    "word": "samadhan",
+    "level": "H2",
+    "meaning": "Kisi dikkat ko door karne ka tareeka",
+    "synonyms": [
+      "hal"
+    ],
+    "antonyms": [],
+    "scene": "Ghar mein chhoti behas ka samadhan kaise nikaaloge?"
+  },
+  {
+    "word": "sanket",
+    "level": "H2",
+    "meaning": "Kisi baat ka pata dene wala chhota ishara",
+    "synonyms": [
+      "ishara"
+    ],
+    "antonyms": [],
+    "scene": "Kaunsa sanket batata hai ki saamne wala tumhari baat samajh gaya?"
+  },
+  {
+    "word": "aakalan",
+    "level": "H2",
+    "meaning": "Kisi cheez ki sthiti ya keemat samajhne ki prakriya",
+    "synonyms": [
+      "parakh"
+    ],
+    "antonyms": [],
+    "scene": "Kisi naye mauke ka aakalan karte waqt kya dekhna chahiye?"
+  },
+  {
+    "word": "parakh",
+    "level": "H2",
+    "meaning": "Soch-samajhkar kisi cheez ki asli quality jaan-na",
+    "synonyms": [
+      "jaanch"
+    ],
+    "antonyms": [],
+    "scene": "Kisi daave ko maan-ne se pehle use kaise parakhte ho?"
+  },
+  {
+    "word": "nishchit",
+    "level": "H2",
+    "meaning": "Jiske baare mein poora yakeen ho ya jo tay ho",
+    "synonyms": [
+      "pakka"
+    ],
+    "antonyms": [],
+    "scene": "Kisi yojana ko nishchit karne se pehle kya tay karte ho?"
+  },
+  {
+    "word": "anishchit",
+    "level": "H2",
+    "meaning": "Jiske baare mein abhi pakka pata na ho",
+    "synonyms": [
+      "atay"
+    ],
+    "antonyms": [],
+    "scene": "Jab aage ka raasta anishchit ho to kya karte ho?"
+  },
+  {
+    "word": "sahaj",
+    "level": "H2",
+    "meaning": "Jo bina banawat ke aasani se ho",
+    "synonyms": [
+      "swabhavik"
+    ],
+    "antonyms": [],
+    "scene": "Naye logon ke saamne sahaj rehne ke liye kya karte ho?"
+  },
+  {
+    "word": "swabhavik",
+    "level": "H2",
+    "meaning": "Jo apne aap ya aam taur par hota ho",
+    "synonyms": [
+      "sahaj"
+    ],
+    "antonyms": [],
+    "scene": "Ghabrahat mehsoos hona kab swabhavik hai?"
+  },
+  {
+    "word": "vinamrata",
+    "level": "H2",
+    "meaning": "Doosron se namrata aur izzat se pesh aana",
+    "synonyms": [
+      "namrata"
+    ],
+    "antonyms": [],
+    "scene": "Asahmati jatate waqt vinamrata kaise banaye rakhoge?"
+  },
+  {
+    "word": "sahyog",
+    "level": "H2",
+    "meaning": "Milkar kisi kaam mein madad karna",
+    "synonyms": [
+      "saath dena"
+    ],
+    "antonyms": [],
+    "scene": "Group kaam mein achha sahyog kaise diya ja sakta hai?"
+  },
+  {
+    "word": "sahmati",
+    "level": "H2",
+    "meaning": "Kisi baat par ek jaisi raay hona",
+    "synonyms": [
+      "ittefaq"
+    ],
+    "antonyms": [],
+    "scene": "Kisi faisle par sabki sahmati lena kab zaroori hota hai?"
+  },
+  {
+    "word": "asahmati",
+    "level": "H2",
+    "meaning": "Kisi baat par alag raay hona",
+    "synonyms": [
+      "matbhed"
+    ],
+    "antonyms": [],
+    "scene": "Dost se asahmati hone par baat ko bigadne se kaise rokoge?"
+  },
+  {
+    "word": "matbhed",
+    "level": "H2",
+    "meaning": "Do logon ki raay ya soch mein farq",
+    "synonyms": [
+      "farq"
+    ],
+    "antonyms": [],
+    "scene": "Chhote matbhed ko badi behas banne se kaise rok sakte hain?"
+  },
+  {
+    "word": "parichit",
+    "level": "H2",
+    "meaning": "Jise pehle se jaante ya pehchante ho",
+    "synonyms": [
+      "jaana-pehchana"
+    ],
+    "antonyms": [],
+    "scene": "Naye shehar mein parichit jagah milne par kaisa lagta hai?"
+  },
+  {
+    "word": "aparichit",
+    "level": "H2",
+    "meaning": "Jise pehle se na jaante ho",
+    "synonyms": [
+      "anjaan"
+    ],
+    "antonyms": [],
+    "scene": "Aparichit logon se milte waqt kya saavdhaani rakhte ho?"
+  },
+  {
+    "word": "saavdhaani",
+    "level": "H2",
+    "meaning": "Nuksaan se bachne ke liye rakha gaya dhyaan",
+    "synonyms": [
+      "ehtiyaat"
+    ],
+    "antonyms": [],
+    "scene": "Online len-den karte waqt kaunsi saavdhaani zaroori hai?"
+  },
+  {
+    "word": "laparwahi",
+    "level": "H2",
+    "meaning": "Zaroori baat ka dhyaan na rakhna",
     "synonyms": [
       "be-dhyaani"
     ],
-    "antonyms": [
-      "ehtiyaat"
-    ],
-    "scene": "Laaparwahi ki wajah se hone wali ek aam problem samjhao."
+    "antonyms": [],
+    "scene": "Chhoti laparwahi se kaunsi badi dikkat ho sakti hai?"
   },
   {
-    "word": "ehtiyaat",
+    "word": "nirbhar",
     "level": "H2",
-    "meaning": "Nuksaan ya galti se bachne ke liye pehle se dhyaan",
+    "meaning": "Jis kaam ke liye kisi par aasra ho",
     "synonyms": [
-      "savdhaani"
+      "aashrit"
     ],
-    "antonyms": [
-      "laaparwahi"
-    ],
-    "scene": "Safar karte waqt kaunsi ehtiyaat rakhni chahiye?"
+    "antonyms": [],
+    "scene": "Kya har kaam mein doosron par nirbhar rehna theek hai?"
   },
   {
-    "word": "uljhan",
+    "word": "aatmavishwas",
     "level": "H2",
-    "meaning": "Jab samajh na aaye ki kya karna ya maanna hai",
+    "meaning": "Apni kshamta par khud ka bharosa",
     "synonyms": [
-      "duvidha"
+      "khud par bharosa"
     ],
     "antonyms": [],
-    "scene": "Kisi aisi uljhan ka zikr karo jiska tumne hal nikala."
+    "scene": "Naye logon ke saamne aatmavishwas kaise badhaoge?"
   },
   {
-    "word": "andaaza",
+    "word": "kshamta",
     "level": "H2",
-    "meaning": "Adhoori jaankari se lagaya gaya estimate",
-    "synonyms": [
-      "anumaan"
-    ],
-    "antonyms": [],
-    "scene": "Bina ghadi dekhe waqt ka andaaza lagane ka example do."
-  },
-  {
-    "word": "iraada",
-    "level": "H2",
-    "meaning": "Kuch karne ka mann ya plan",
-    "synonyms": [
-      "mansha"
-    ],
-    "antonyms": [],
-    "scene": "Apna ek aisa iraada batao jise tum poora karna chahte ho."
-  },
-  {
-    "word": "intezar",
-    "level": "H2",
-    "meaning": "Kisi ke aane ya kuch hone tak rukna",
-    "synonyms": [
-      "prateeksha"
-    ],
-    "antonyms": [],
-    "scene": "Aakhri baar kis cheez ka intezar karna pada?"
-  },
-  {
-    "word": "nateeja",
-    "level": "H2",
-    "meaning": "Kisi kaam ya koshish ka final result",
-    "synonyms": [
-      "parinaam"
-    ],
-    "antonyms": [],
-    "scene": "Koshish aur nateeje ke beech ka rishta samjhao."
-  },
-  {
-    "word": "asar",
-    "level": "H2",
-    "meaning": "Kisi baat ya cheez ka padne wala effect",
-    "synonyms": [
-      "prabhav"
-    ],
-    "antonyms": [],
-    "scene": "Social media ka rozmarra ki zindagi par kya asar padta hai?"
-  },
-  {
-    "word": "faayda",
-    "level": "H2",
-    "meaning": "Kisi cheez se milne wala benefit",
-    "synonyms": [
-      "laabh"
-    ],
-    "antonyms": [],
-    "scene": "Online padhai ka ek faayda batao."
-  },
-  {
-    "word": "nuksaan",
-    "level": "H2",
-    "meaning": "Kisi cheez se hone wali haani ya loss",
-    "synonyms": [
-      "ghata"
-    ],
-    "antonyms": [],
-    "scene": "Late sone ka ek nuksaan batao."
-  },
-  {
-    "word": "samjhauta",
-    "level": "H2",
-    "meaning": "Dono taraf se kuch maan kar beech ka raasta nikalna",
-    "synonyms": [
-      "sulah"
-    ],
-    "antonyms": [],
-    "scene": "Doston ke beech kisi plan par samjhauta kaise ho sakta hai?"
-  },
-  {
-    "word": "inkaar",
-    "level": "H2",
-    "meaning": "Kisi request ya baat ko na maanna",
-    "synonyms": [
-      "mana karna"
-    ],
-    "antonyms": [],
-    "scene": "Agar tum kisi invitation ko accept nahi kar sakte to inkaar kaise karoge?"
-  },
-  {
-    "word": "manzoor",
-    "level": "H2",
-    "meaning": "Kisi baat ko accept kar lena",
-    "synonyms": [
-      "sweekar"
-    ],
-    "antonyms": [],
-    "scene": "Kisi plan ko manzoor karne se pehle tum kya check karte ho?"
-  },
-  {
-    "word": "shikayat",
-    "level": "H2",
-    "meaning": "Kisi problem ya na-insaafi ke baare mein kehna",
-    "synonyms": [
-      "gila"
-    ],
-    "antonyms": [],
-    "scene": "Customer service se shikayat karne ki ek situation batao."
-  },
-  {
-    "word": "sifarish",
-    "level": "H2",
-    "meaning": "Kisi ko ya kisi cheez ko recommend karna",
-    "synonyms": [
-      "recommendation"
-    ],
-    "antonyms": [],
-    "scene": "Kisi dost ko movie ya book ki sifarish karo."
-  },
-  {
-    "word": "tarteeb",
-    "level": "H2",
-    "meaning": "Cheezon ko sahi order mein rakhna",
-    "synonyms": [
-      "kram"
-    ],
-    "antonyms": [],
-    "scene": "Apne kaam ko tarteeb se karne ka tareeka batao."
-  },
-  {
-    "word": "silsila",
-    "level": "H2",
-    "meaning": "Ek ke baad ek judi hui ghatna ya baat",
-    "synonyms": [
-      "kram"
-    ],
-    "antonyms": [],
-    "scene": "Kisi series ya event ka silsila samjhao."
-  },
-  {
-    "word": "rawani",
-    "level": "H2",
-    "meaning": "Bina rukawat ke aasani se chalna ya bolna",
-    "synonyms": [
-      "flow"
-    ],
-    "antonyms": [],
-    "scene": "Kisi language mein rawani lane ke liye tum kya karoge?"
-  },
-  {
-    "word": "raahat",
-    "level": "H2",
-    "meaning": "Tension ya takleef kam hone par milne wala aaraam",
-    "synonyms": [
-      "sukoon"
-    ],
-    "antonyms": [],
-    "scene": "Kisi mushkil ke khatam hone par mili raahat ka zikr karo."
-  },
-  {
-    "word": "majboori",
-    "level": "H2",
-    "meaning": "Aisi situation jahan choice bahut kam ho",
-    "synonyms": [
-      "bebasi"
-    ],
-    "antonyms": [],
-    "scene": "Kisi ko samjhao ki tum majboori mein plan kyun badal rahe ho."
-  },
-  {
-    "word": "ikhtiyaar",
-    "level": "H2",
-    "meaning": "Kisi faisle ya kaam par apna control hona",
-    "synonyms": [
-      "adhikaar"
-    ],
-    "antonyms": [],
-    "scene": "Apni zindagi ke kis faisle par tumhara poora ikhtiyaar hai?"
-  },
-  {
-    "word": "bharosemand",
-    "level": "H2",
-    "meaning": "Jis par yakeen karke kaam chhoda ja sake",
-    "synonyms": [
-      "vishwasniya"
-    ],
-    "antonyms": [],
-    "scene": "Ek bharosemand dost ki do qualities batao."
-  },
-  {
-    "word": "kaabil",
-    "level": "H2",
-    "meaning": "Jo kisi kaam ko achhe se karne ki ability rakhta ho",
-    "synonyms": [
-      "layak"
-    ],
-    "antonyms": [],
-    "scene": "Kisi job ke liye kaabil hone ka matlab samjhao."
-  },
-  {
-    "word": "mehnat",
-    "level": "H2",
-    "meaning": "Kisi kaam ke liye lagaya gaya effort",
-    "synonyms": [
-      "parishram"
-    ],
-    "antonyms": [],
-    "scene": "Mehnat aur smart work mein tum kya farq dekhte ho?"
-  },
-  {
-    "word": "lagan",
-    "level": "H2",
-    "meaning": "Kisi kaam ko dil se aur lagataar karne ka jazba",
-    "synonyms": [
-      "junoon"
-    ],
-    "antonyms": [],
-    "scene": "Kisi skill ko seekhne mein lagan kyun zaroori hai?"
-  },
-  {
-    "word": "dhyaan",
-    "level": "H2",
-    "meaning": "Kisi cheez par mann lagana",
-    "synonyms": [
-      "tawajjoh"
-    ],
-    "antonyms": [],
-    "scene": "Padhai ke waqt dhyaan banaye rakhne ka tareeka batao."
-  },
-  {
-    "word": "tawajjoh",
-    "level": "H2",
-    "meaning": "Kisi baat par khaas dhyaan dena",
-    "synonyms": [
-      "dhyaan"
-    ],
-    "antonyms": [],
-    "scene": "Kisi se baat karte waqt tawajjoh dikhane ka tareeka batao."
-  },
-  {
-    "word": "tanaav",
-    "level": "H2",
-    "meaning": "Zyada pressure ya stress mehsoos hona",
-    "synonyms": [
-      "stress"
-    ],
-    "antonyms": [],
-    "scene": "Tanaav kam karne ke liye tum kya karte ho?"
-  },
-  {
-    "word": "jhijhak",
-    "level": "H2",
-    "meaning": "Kuch kehne ya karne se pehle hone wali hesitation",
-    "synonyms": [
-      "hichkichahat"
-    ],
-    "antonyms": [],
-    "scene": "Naye logon se milte waqt jhijhak kaise door karoge?"
-  },
-  {
-    "word": "hichkichana",
-    "level": "H2",
-    "meaning": "Kuch karne ya kehne mein rukna kyunki mann poora sure na ho",
-    "synonyms": [
-      "jhijhakna"
-    ],
-    "antonyms": [],
-    "scene": "Kisi situation ka example do jahan tum pehle hichkichaye."
-  },
-  {
-    "word": "suljhana",
-    "level": "H2",
-    "meaning": "Kisi mushkil ya uljhe hue maamle ko samajhkar theek karna",
-    "synonyms": [
-      "hal karna"
-    ],
-    "antonyms": [],
-    "scene": "Doston ke beech misunderstanding ko kaise suljhaoge?"
-  },
-  {
-    "word": "bigadna",
-    "level": "H2",
-    "meaning": "Haalaat ya cheez ka pehle se kharab ho jaana",
-    "synonyms": [
-      "kharab hona"
-    ],
-    "antonyms": [],
-    "scene": "Ek aisi aadat batao jo routine bigaad sakti hai."
-  },
-  {
-    "word": "sudharna",
-    "level": "H2",
-    "meaning": "Kisi cheez ko pehle se behtar banana",
-    "synonyms": [
-      "behtar karna"
-    ],
-    "antonyms": [],
-    "scene": "Apne communication ko sudharne ke liye kya karoge?"
-  },
-  {
-    "word": "nibhana",
-    "level": "H2",
-    "meaning": "Rishte ya zimmedari ko imaandari se jaari rakhna",
-    "synonyms": [
-      "poora karna"
-    ],
-    "antonyms": [],
-    "scene": "Dosti nibhaane ke liye kya zaroori hai?"
-  },
-  {
-    "word": "jhelna",
-    "level": "H2",
-    "meaning": "Mushkil ya takleef ko sehna",
-    "synonyms": [
-      "bardasht karna"
-    ],
-    "antonyms": [],
-    "scene": "Kisi difficult day ko tumne kaise jhela?"
-  },
-  {
-    "word": "bardasht",
-    "level": "H2",
-    "meaning": "Takleef ya buri baat ko seh paana",
-    "synonyms": [
-      "sahna"
-    ],
-    "antonyms": [],
-    "scene": "Aisi kaunsi cheez hai jo tum bilkul bardasht nahi kar sakte?"
-  },
-  {
-    "word": "takraar",
-    "level": "H2",
-    "meaning": "Do logon ke beech baar-baar behas ya jhagda",
-    "synonyms": [
-      "bahas"
-    ],
-    "antonyms": [],
-    "scene": "Chhoti si baat par takraar hone se kaise bacha ja sakta hai?"
-  },
-  {
-    "word": "bahana",
-    "level": "H2",
-    "meaning": "Asli wajah chhupane ke liye banayi gayi baat",
-    "synonyms": [
-      "excuse"
-    ],
-    "antonyms": [],
-    "scene": "Ek aam bahana batao jo log late hone par dete hain."
-  },
-  {
-    "word": "dikhawa",
-    "level": "H2",
-    "meaning": "Asli haalat se zyada ya alag dikhne ki koshish",
-    "synonyms": [
-      "show-off"
-    ],
-    "antonyms": [],
-    "scene": "Social media par dikhawa karne ka ek example do."
-  },
-  {
-    "word": "saadgi",
-    "level": "H2",
-    "meaning": "Bina extra dikhave ke simple hona",
-    "synonyms": [
-      "sahajta"
-    ],
-    "antonyms": [],
-    "scene": "Rozmarra ki zindagi mein saadgi ka ek fayda batao."
-  },
-  {
-    "word": "raay",
-    "level": "H2",
-    "meaning": "Kisi maamle par apni soch ya opinion",
-    "synonyms": [
-      "mat"
-    ],
-    "antonyms": [],
-    "scene": "Kisi controversial topic par apni raay kaise rakhoge?"
-  },
-  {
-    "word": "mudda",
-    "level": "H2",
-    "meaning": "Woh khaas baat jis par discussion ya disagreement ho",
-    "synonyms": [
-      "masla"
-    ],
-    "antonyms": [],
-    "scene": "College ya office ka koi aam mudda batao."
-  },
-  {
-    "word": "masla",
-    "level": "H2",
-    "meaning": "Aisi baat jiska hal nikalna ho",
-    "synonyms": [
-      "samasya"
-    ],
-    "antonyms": [],
-    "scene": "Kisi chhote masle ko bada hone se pehle kaise suljhaoge?"
-  },
-  {
-    "word": "hal",
-    "level": "H2",
-    "meaning": "Kisi problem ko door karne ka tareeka",
-    "synonyms": [
-      "samadhan"
-    ],
-    "antonyms": [],
-    "scene": "Phone distraction ka practical hal batao."
-  },
-  {
-    "word": "sambhalna",
-    "level": "H2",
-    "meaning": "Kisi mushkil situation ya zimmedari ko theek se manage karna",
-    "synonyms": [
-      "manage karna"
-    ],
-    "antonyms": [],
-    "scene": "Pressure mein kaam sambhalne ka apna tareeka batao."
-  },
-  {
-    "word": "ahmiyat",
-    "level": "H3",
-    "meaning": "Kisi cheez ka kitna mahatva ya value hai",
-    "synonyms": [
-      "mahatva"
-    ],
-    "antonyms": [],
-    "scene": "Apni zindagi mein waqt ki ahmiyat samjhao."
-  },
-  {
-    "word": "maqsad",
-    "level": "H3",
-    "meaning": "Kisi kaam ke peeche ka reason ya goal",
-    "synonyms": [
-      "uddeshya"
-    ],
-    "antonyms": [],
-    "scene": "Kisi skill ko seekhne ka tumhara maqsad kya hai?"
-  },
-  {
-    "word": "maamla",
-    "level": "H3",
-    "meaning": "Kisi khaas situation ya issue ki baat",
-    "synonyms": [
-      "mudda"
-    ],
-    "antonyms": [],
-    "scene": "Kisi dost ko poora maamla samjhaane ka example do."
-  },
-  {
-    "word": "munasib",
-    "level": "H3",
-    "meaning": "Jo situation ya zaroorat ke hisaab se theek ho",
-    "synonyms": [
-      "uchit"
-    ],
-    "antonyms": [],
-    "scene": "Kisi formal event ke liye munasib kapdon ka example do."
-  },
-  {
-    "word": "bemauka",
-    "level": "H3",
-    "meaning": "Jo galat waqt ya situation par ho",
-    "synonyms": [
-      "be-waqt"
-    ],
-    "antonyms": [],
-    "scene": "Aisi baat ka example do jo kisi mauke par bemauka lage."
-  },
-  {
-    "word": "laazmi",
-    "level": "H3",
-    "meaning": "Jo karna zaroori ho, jise chhoda na ja sake",
-    "synonyms": [
-      "anivarya"
-    ],
-    "antonyms": [],
-    "scene": "Kisi trip se pehle laazmi taiyaari kya hoti hai?"
-  },
-  {
-    "word": "optional",
-    "level": "H3",
-    "meaning": "Jo zaroori na ho, choice par depend kare",
-    "synonyms": [
-      "vaikalpik"
-    ],
-    "antonyms": [],
-    "scene": "Kisi course mein optional subject ka example do."
-  },
-  {
-    "word": "khami",
-    "level": "H3",
-    "meaning": "Kisi cheez ya plan ka kamzor pehlu",
-    "synonyms": [
-      "kami"
-    ],
-    "antonyms": [],
-    "scene": "Apne phone ya app ki ek khami batao."
-  },
-  {
-    "word": "khoobi",
-    "level": "H3",
-    "meaning": "Kisi insaan ya cheez ka achha pehlu",
-    "synonyms": [
-      "quality"
-    ],
-    "antonyms": [],
-    "scene": "Apne kisi dost ki ek khaas khoobi batao."
-  },
-  {
-    "word": "kabiliyat",
-    "level": "H3",
-    "meaning": "Kisi kaam ko karne ki natural ya seekhi hui ability",
+    "meaning": "Kisi kaam ko kar paane ki taakat ya yogyata",
     "synonyms": [
       "yogyata"
     ],
     "antonyms": [],
-    "scene": "Kabiliyat aur experience mein kya farq hai?"
+    "scene": "Apni kisi kshamta ko behtar banane ke liye kya kar rahe ho?"
   },
   {
-    "word": "maharat",
-    "level": "H3",
-    "meaning": "Kisi kaam ko bahut achhe se karne ka skill",
+    "word": "yogyata",
+    "level": "H2",
+    "meaning": "Kisi kaam ke liye zaroori gyaan ya kshamta",
     "synonyms": [
-      "nipunta"
+      "kabiliyat"
     ],
     "antonyms": [],
-    "scene": "Kisi skill mein maharat haasil karne ke liye kya karna padta hai?"
+    "scene": "Kisi kaam ke liye kaunsi yogyata zaroori hoti hai?"
   },
   {
-    "word": "guzarish",
-    "level": "H3",
-    "meaning": "Adab se ki gayi request",
+    "word": "prayas",
+    "level": "H2",
+    "meaning": "Kisi kaam ko karne ke liye ki gayi koshish",
     "synonyms": [
-      "darkhwast"
+      "koshish"
     ],
     "antonyms": [],
-    "scene": "Kisi se madad maangte waqt guzarish kaise karoge?"
+    "scene": "Pehle prayas mein safalta na mile to kya karte ho?"
   },
   {
-    "word": "pechida",
-    "level": "H3",
-    "meaning": "Jo samajhne ya suljhane mein complicated ho",
+    "word": "nirnay",
+    "level": "H2",
+    "meaning": "Sochne ke baad liya gaya faisla",
     "synonyms": [
-      "jatil"
+      "faisla"
     ],
     "antonyms": [],
-    "scene": "Kisi pechida situation ko simple shabdon mein samjhao."
+    "scene": "Jaldi mein nirnay lene se kaise bach sakte hain?"
   },
   {
-    "word": "uljha",
-    "level": "H3",
-    "meaning": "Jisme baatein ya steps clear na hon",
+    "word": "sahansheelta",
+    "level": "H2",
+    "meaning": "Mushkil ya deri ko shaanti se sehne ki kshamta",
     "synonyms": [
-      "confusing"
+      "sabr"
     ],
     "antonyms": [],
-    "scene": "Kisi uljhe hue plan ko clear karne ka tareeka batao."
+    "scene": "Lambi line mein intezar karte waqt sahansheelta kaise rakhenge?"
   },
   {
-    "word": "suljha",
-    "level": "H3",
-    "meaning": "Jiski baat ya situation clear aur sorted ho",
+    "word": "nirasha",
+    "level": "H2",
+    "meaning": "Umeed poori na hone par hone wali udaasi",
     "synonyms": [
-      "saaf"
+      "udaasi"
     ],
     "antonyms": [],
-    "scene": "Ek suljhe hue insaan ki aadat batao."
+    "scene": "Kisi kaam mein nirasha mile to dobara shuru kaise karoge?"
   },
   {
-    "word": "wazeh",
-    "level": "H3",
-    "meaning": "Jo baat bilkul clear ho",
+    "word": "utsukta",
+    "level": "H2",
+    "meaning": "Kuch jaan-ne ki teevr ichchha",
     "synonyms": [
-      "saaf"
+      "jigyasa"
     ],
     "antonyms": [],
-    "scene": "Kisi instruction ko wazeh banane ke liye kya zaroori hai?"
+    "scene": "Kisi naye vishay ko lekar tumhari utsukta kaise badhti hai?"
   },
   {
-    "word": "unclear",
-    "level": "H3",
-    "meaning": "Jo saaf ya clearly samajh na aaye",
+    "word": "jaankari",
+    "level": "H2",
+    "meaning": "Kisi baat ya cheez ke baare mein mili hui khabar ya gyaan",
     "synonyms": [
-      "aspasht"
+      "khabar"
     ],
     "antonyms": [],
-    "scene": "Ek unclear message se kya confusion ho sakta hai?"
+    "scene": "Kisi naye kaam ki sahi jaankari tum kahan se loge?"
   },
   {
-    "word": "be-wajah",
+    "word": "jigyasa",
     "level": "H3",
-    "meaning": "Jiske peeche koi sahi reason na ho",
+    "meaning": "Kisi baat ko gehraai se jaan-ne ki ichchha",
     "synonyms": [
-      "bina wajah"
+      "utsukta"
     ],
     "antonyms": [],
-    "scene": "Be-wajah gussa karne se kya problem hoti hai?"
+    "scene": "Kisi naye vishay ko lekar apni jigyasa ka udaharan do."
   },
   {
-    "word": "aakhirkaar",
+    "word": "nazariya",
     "level": "H3",
-    "meaning": "Lambe intezar ya koshish ke baad",
+    "meaning": "Kisi baat ko dekhne aur samajhne ka tareeka",
     "synonyms": [
-      "aakhir mein"
+      "sochne ka dhang"
     ],
     "antonyms": [],
-    "scene": "Kisi goal ko aakhirkaar paane ka experience batao."
+    "scene": "Ek hi ghatna ko do alag nazariye se kaise dekh sakte hain?"
   },
   {
-    "word": "waqai",
+    "word": "drishtikon",
     "level": "H3",
-    "meaning": "Sach mein, haqeeqat mein",
+    "meaning": "Kisi baat ko dekhne aur samajhne ka nazariya",
     "synonyms": [
-      "sachmuch"
+      "sochne ka tareeka"
     ],
     "antonyms": [],
-    "scene": "Kisi aisi cheez ka zikr karo jo waqai tumhare kaam aayi."
+    "scene": "Kisi faisle par apna drishtikon kaise badal sakte ho?"
   },
   {
-    "word": "haqeeqat",
+    "word": "prasangik",
     "level": "H3",
-    "meaning": "Jo sach mein maujood ya hua ho",
+    "meaning": "Jo maujooda baat ya sthiti se seedha juda ho",
     "synonyms": [
-      "sachchai"
+      "sambandhit"
     ],
     "antonyms": [],
-    "scene": "Online dikhne wali image aur haqeeqat mein kya farq ho sakta hai?"
+    "scene": "Kisi charcha mein prasangik baat kaise pehchaanoge?"
   },
   {
-    "word": "afwaah",
+    "word": "asangat",
     "level": "H3",
-    "meaning": "Aisi khabar jo pakki tarah verify na hui ho",
+    "meaning": "Jiski baat baaki cheezon se mail na khaye",
     "synonyms": [
-      "udti khabar"
+      "bemel"
     ],
     "antonyms": [],
-    "scene": "Afwaah share karne se pehle kya check karna chahiye?"
+    "scene": "Kisi kahani mein asangat baat ka udaharan do."
   },
   {
-    "word": "verify",
+    "word": "susangat",
     "level": "H3",
-    "meaning": "Kisi baat ya jaankari ko check karke confirm karna",
+    "meaning": "Jiski baatein ek doosre se theek tarah judi hon",
     "synonyms": [
-      "tasdeeq karna"
+      "tark se judi"
     ],
     "antonyms": [],
-    "scene": "Kisi online news ko verify kaise karoge?"
+    "scene": "Apni baat ko susangat tareeke se kaise rakhoge?"
   },
   {
-    "word": "bharam",
+    "word": "tark",
     "level": "H3",
-    "meaning": "Galat yakeen ya misunderstanding",
+    "meaning": "Kisi baat ko samjhane ke liye diya gaya kaaran",
     "synonyms": [
-      "galatfehmi"
+      "daleel"
     ],
     "antonyms": [],
-    "scene": "Technology ko lekar ek aam bharam batao."
+    "scene": "Apni raay ke paksh mein ek mazboot tark do."
   },
   {
-    "word": "galatfehmi",
+    "word": "tark-sangat",
     "level": "H3",
-    "meaning": "Kisi baat ko galat samajh lena",
+    "meaning": "Jo soch aur kaaran ke hisaab se theek lage",
     "synonyms": [
-      "misunderstanding"
+      "uchit"
     ],
     "antonyms": [],
-    "scene": "Doston ke beech galatfehmi door karne ka tareeka batao."
+    "scene": "Kisi kharch ko tark-sangat kaise saabit karoge?"
   },
   {
-    "word": "samajhdaari",
+    "word": "nishpaksh",
     "level": "H3",
-    "meaning": "Soch-samajhkar sahi tareeke se kaam karna",
+    "meaning": "Jo bina pakshpaat ke faisla kare",
     "synonyms": [
-      "soojh-boojh"
+      "taTasth"
     ],
     "antonyms": [],
-    "scene": "Paise kharch karne mein samajhdaari ka example do."
+    "scene": "Doston ke jhagde mein nishpaksh rehna kab mushkil hota hai?"
   },
   {
-    "word": "soojh-boojh",
+    "word": "pakshpaat",
     "level": "H3",
-    "meaning": "Situation ko samajhkar sahi faisla lene ki ability",
+    "meaning": "Kisi ek taraf ko bina wajah zyada ahmiyat dena",
     "synonyms": [
-      "samajhdaari"
+      "bhedbhaav"
     ],
     "antonyms": [],
-    "scene": "Kisi mushkil waqt mein soojh-boojh kyun kaam aati hai?"
+    "scene": "Kisi jagah pakshpaat hone se kya nuksaan hota hai?"
   },
   {
-    "word": "doorandeshi",
+    "word": "sahajta",
     "level": "H3",
-    "meaning": "Aage hone wali baat ka pehle se sochna",
+    "meaning": "Bina banawat aur jhijhak ke rehne ka gun",
     "synonyms": [
-      "aage ki soch"
+      "swabhavikta"
     ],
     "antonyms": [],
-    "scene": "Padhai ya career mein doorandeshi ka example do."
+    "scene": "Baatcheet mein sahajta lane ke liye kya karoge?"
   },
   {
-    "word": "aatmanirbhar",
+    "word": "swabhavikta",
     "level": "H3",
-    "meaning": "Apne kaam ke liye khud par depend karne wala",
+    "meaning": "Bina zabardasti ke apne aap hone ka gun",
     "synonyms": [
-      "self-reliant"
+      "sahajta"
     ],
     "antonyms": [],
-    "scene": "Student apni padhai mein aatmanirbhar kaise ban sakta hai?"
+    "scene": "Naye dost ke saath swabhavikta kaise aati hai?"
   },
   {
-    "word": "par-nirbhar",
+    "word": "sanvedansheel",
     "level": "H3",
-    "meaning": "Apne kaam ke liye doosron par depend rehna",
+    "meaning": "Jo doosron ki bhavna aur dikkat samajhe",
     "synonyms": [
-      "nirbhar"
+      "samajhdaar"
     ],
     "antonyms": [],
-    "scene": "Zyada par-nirbhar hone se kya dikkat aa sakti hai?"
+    "scene": "Sanvedansheel vyakti dost ki pareshani par kaise pesh aayega?"
   },
   {
-    "word": "na-insaafi",
+    "word": "samvedana",
     "level": "H3",
-    "meaning": "Jab kisi ke saath barabari ya sahi bartav na ho",
+    "meaning": "Doosre ke dukh ya haalat ko samajhne ka bhaav",
     "synonyms": [
-      "anyay"
+      "hamdardi"
     ],
     "antonyms": [],
-    "scene": "Kisi public situation mein na-insaafi ka example do."
+    "scene": "Mushkil waqt mein samvedana dikhane ka tareeka batao."
   },
   {
-    "word": "insaaf",
+    "word": "sahanubhuti",
     "level": "H3",
-    "meaning": "Sabke saath sahi aur barabar bartav",
+    "meaning": "Doosre ki takleef ko samajhkar apnapan mehsoos karna",
     "synonyms": [
-      "nyaay"
+      "hamdardi"
     ],
     "antonyms": [],
-    "scene": "Doston ke beech insaaf karna kab mushkil hota hai?"
+    "scene": "Sirf salah dene ke bajaye sahanubhuti dikhana kab zaroori hai?"
   },
   {
-    "word": "nazarandaaz",
+    "word": "prerna",
     "level": "H3",
-    "meaning": "Jaan-boojhkar kisi baat par dhyaan na dena",
+    "meaning": "Kuch achha karne ke liye andar se milne wali himmat",
     "synonyms": [
-      "ignore karna"
+      "utsah"
     ],
     "antonyms": [],
-    "scene": "Kisi zaroori message ko nazarandaaz karne ka nuksaan batao."
+    "scene": "Tumhe roz kuch naya seekhne ki prerna kahan se milti hai?"
   },
   {
-    "word": "dilchaspi",
+    "word": "utsah",
     "level": "H3",
-    "meaning": "Kisi cheez ko jaanne ya karne ka interest",
+    "meaning": "Kisi kaam ko karne ka josh aur mann",
     "synonyms": [
-      "ruchi"
+      "josh"
     ],
     "antonyms": [],
-    "scene": "Kisi topic mein apni dilchaspi kaise badhaoge?"
+    "scene": "Jab utsah kam ho jaaye to khud ko kaise sambhalte ho?"
   },
   {
-    "word": "khudgarzi",
+    "word": "dridh",
     "level": "H3",
-    "meaning": "Sirf apne faayde ke baare mein sochna",
+    "meaning": "Jo apne faisle ya iraade par mazboot rahe",
     "synonyms": [
-      "swarth"
+      "pakka"
     ],
     "antonyms": [],
-    "scene": "Khudgarzi se dosti par kya asar pad sakta hai?"
+    "scene": "Kisi lakshya ko lekar dridh rehna kyun zaroori hai?"
   },
   {
-    "word": "nisswarthata",
+    "word": "dridhata",
     "level": "H3",
-    "meaning": "Bina apne faayde ke doosron ke liye karna",
+    "meaning": "Mushkil ke bawajood apne iraade par tike rehna",
     "synonyms": [
-      "paropkar"
+      "mazbooti"
     ],
     "antonyms": [],
-    "scene": "Nisswarth madad ka ek example do."
+    "scene": "Padhai ke dauraan dridhata kaise banaye rakhoge?"
   },
   {
-    "word": "sharmindagi",
+    "word": "lachilapan",
     "level": "H3",
-    "meaning": "Galti ya awkward baat ke baad mehsoos hone wali sharam",
+    "meaning": "Haalaat ke hisaab se khud ko badal paana",
     "synonyms": [
-      "jhemp"
+      "dhaalne ki kshamta"
     ],
     "antonyms": [],
-    "scene": "Kisi chhoti galti ke baad sharmindagi se kaise deal karoge?"
+    "scene": "Kaam ki yojana mein lachilapan rakhna kyun faydemand hai?"
   },
   {
-    "word": "beizzati",
+    "word": "samayojan",
     "level": "H3",
-    "meaning": "Kisi ko neecha dikhane ya apmaanit karne ki haalat",
+    "meaning": "Nayi sthiti ke hisaab se khud ko dhaalna",
     "synonyms": [
-      "apmaan"
+      "taal-mel"
     ],
     "antonyms": [],
-    "scene": "Public mein kisi ki beizzati karna galat kyun hai?"
+    "scene": "Naye college mein samayojan karne ke liye kya karoge?"
   },
   {
-    "word": "izzat",
+    "word": "prabandhan",
     "level": "H3",
-    "meaning": "Kisi ke liye respect ya maan",
+    "meaning": "Samay aur kaam ko sahi tareeke se sambhalna",
     "synonyms": [
-      "samman"
+      "intezaam"
     ],
     "antonyms": [],
-    "scene": "Doosron ki izzat dikhane ka ek simple tareeka batao."
+    "scene": "Apne din ke kaam ka prabandhan kaise karte ho?"
   },
   {
-    "word": "afsos",
+    "word": "vyavastha",
     "level": "H3",
-    "meaning": "Kisi baat ke ho jaane par dukh ya regret",
+    "meaning": "Cheezon ko sahi dhang se jamaane ka tareeka",
     "synonyms": [
-      "pachtawa"
+      "intezaam"
     ],
     "antonyms": [],
-    "scene": "Kisi chhoti baat ka afsos jo tumhe hua ho."
+    "scene": "Ghar mein padhai ke liye achhi vyavastha kaise banaoge?"
   },
   {
-    "word": "pachtawa",
+    "word": "karyakram",
     "level": "H3",
-    "meaning": "Apne kiye ya na kiye kaam par regret hona",
+    "meaning": "Kisi kaam ya ghatna ki pehle se tay yojana",
     "synonyms": [
-      "afsos"
+      "yojana"
     ],
     "antonyms": [],
-    "scene": "Aisa faisla batao jiska baad mein pachtawa hua."
+    "scene": "Agle hafte ka apna karyakram kaise banaoge?"
   },
   {
-    "word": "ghabrahat",
+    "word": "kaaryanvayan",
     "level": "H3",
-    "meaning": "Darr ya tension se hone wali bechaini",
+    "meaning": "Banayi gayi yojana ko asal mein poora karna",
     "synonyms": [
-      "nervousness"
+      "amal"
     ],
     "antonyms": [],
-    "scene": "Interview se pehle ghabrahat kam karne ka tareeka batao."
+    "scene": "Achhi yojana ka kaaryanvayan mushkil kyun ho sakta hai?"
   },
   {
-    "word": "bechaini",
+    "word": "parivartan",
     "level": "H3",
-    "meaning": "Mann ka shaant na rehna",
+    "meaning": "Pehle ki sthiti se alag ho jaana",
     "synonyms": [
-      "ghabrahat"
+      "badlav"
     ],
     "antonyms": [],
-    "scene": "Intezaar karte waqt bechaini kyun hoti hai?"
+    "scene": "Apni aadaton mein ek zaroori parivartan batao."
   },
   {
-    "word": "waaqif",
+    "word": "nirantar",
     "level": "H3",
-    "meaning": "Kisi baat ya situation ke baare mein jaankari rakhna",
+    "meaning": "Bina ruke ya toote jaari rehne wala",
     "synonyms": [
-      "jaankaar"
+      "lagataar"
     ],
     "antonyms": [],
-    "scene": "Kisi naye shehar mein local rules se waaqif hona kyun zaroori hai?"
+    "scene": "Kisi hunar mein sudhaar ke liye nirantar abhyas kyun chahiye?"
   },
   {
-    "word": "sanjeeda",
+    "word": "abhyas",
     "level": "H3",
-    "meaning": "Jo kisi baat ko seriously le",
+    "meaning": "Kisi kaam ko baar-baar karke behtar banana",
     "synonyms": [
-      "gambhir"
+      "riyaaz"
     ],
     "antonyms": [],
-    "scene": "Kisi issue ko sanjeeda tareeke se lena kab zaroori hai?"
+    "scene": "Bolne ka abhyas roz karne se kya fayda hota hai?"
   },
   {
-    "word": "ghair-zaroori",
+    "word": "samiksha",
     "level": "H3",
-    "meaning": "Jiski khaas zaroorat na ho",
+    "meaning": "Kisi kaam ko dobara dekhkar uski jaanch karna",
     "synonyms": [
-      "anavashyak"
+      "jaayza"
     ],
     "antonyms": [],
-    "scene": "Kisi ghair-zaroori kharch ka example do."
+    "scene": "Apne hafte ki samiksha karne se kya seekh milti hai?"
   },
   {
-    "word": "shukraguzaar",
+    "word": "mulyankan",
     "level": "H3",
-    "meaning": "Jo kisi ki madad ya achhai ke liye thankful ho",
+    "meaning": "Kisi kaam ya pradarshan ki jaanch karna",
     "synonyms": [
-      "aabhari"
+      "aakalan"
     ],
     "antonyms": [],
-    "scene": "Kisi aise insaan ka zikr karo jiske liye tum shukraguzaar ho."
+    "scene": "Apni pragati ka mulyankan kaise karoge?"
   },
   {
-    "word": "ehsaan",
+    "word": "pragati",
     "level": "H3",
-    "meaning": "Kisi ki taraf se ki gayi badi madad",
+    "meaning": "Pehle se aage badhne ya behtar hone ki sthiti",
     "synonyms": [
-      "upkaar"
+      "tarakki"
     ],
     "antonyms": [],
-    "scene": "Kisi ke ehsaan ko yaad rakhna kyun achha hai?"
+    "scene": "Apni pichhle mahine ki pragati kaise naapoge?"
   },
   {
-    "word": "khushfahmi",
+    "word": "girawat",
     "level": "H3",
-    "meaning": "Bina wajah apne baare mein bahut achha soch lena",
+    "meaning": "Pehle se kam ya kharab ho jaane ki sthiti",
     "synonyms": [
-      "galat umeed"
+      "kami"
     ],
     "antonyms": [],
-    "scene": "Kisi aam khushfahmi ka example do."
+    "scene": "Padhai mein girawat aaye to sabse pehle kya badloge?"
   },
   {
-    "word": "beparwah",
+    "word": "sudhaar",
     "level": "H3",
-    "meaning": "Jo kisi baat ki parwah ya fikr na kare",
+    "meaning": "Kisi kami ko door karke behtar banana",
     "synonyms": [
-      "befikr"
+      "behtari"
     ],
     "antonyms": [],
-    "scene": "Beparwah hone aur relaxed rehne mein kya farq hai?"
+    "scene": "Apni roz ki aadat mein kaunsa sudhaar karna chahoge?"
+  },
+  {
+    "word": "gunvatta",
+    "level": "H3",
+    "meaning": "Kisi cheez ke achhe ya kharab hone ka star",
+    "synonyms": [
+      "star"
+    ],
+    "antonyms": [],
+    "scene": "Kisi cheez ki gunvatta kaise pehchaanoge?"
+  },
+  {
+    "word": "maapdand",
+    "level": "H3",
+    "meaning": "Kisi cheez ko jaanchne ka tay tareeka",
+    "synonyms": [
+      "kasauti"
+    ],
+    "antonyms": [],
+    "scene": "Kisi dost par bharosa karne ke tumhare maapdand kya hain?"
+  },
+  {
+    "word": "kasauti",
+    "level": "H3",
+    "meaning": "Jis aadhar par kisi ki parakh ki jaaye",
+    "synonyms": [
+      "maapdand"
+    ],
+    "antonyms": [],
+    "scene": "Kisi daave ki sachchai jaanchne ki kasauti kya hogi?"
+  },
+  {
+    "word": "prathamik",
+    "level": "H3",
+    "meaning": "Jo sabse pehle ya sabse zaroori ho",
+    "synonyms": [
+      "pehla"
+    ],
+    "antonyms": [],
+    "scene": "Mushkil din mein apna prathamik kaam kaise chunoge?"
+  },
+  {
+    "word": "vaikalpik",
+    "level": "H3",
+    "meaning": "Jo zaroorat na ho aur chuna ja sake",
+    "synonyms": [
+      "chun sakne yogya"
+    ],
+    "antonyms": [],
+    "scene": "Kisi vishay ko vaikalpik chunne ka aadhar kya hoga?"
+  },
+  {
+    "word": "anivarya",
+    "level": "H3",
+    "meaning": "Jise karna ya hona zaroori ho",
+    "synonyms": [
+      "laazmi"
+    ],
+    "antonyms": [],
+    "scene": "Safar se pehle kaunsi taiyaari anivarya hai?"
+  },
+  {
+    "word": "paryapt",
+    "level": "H3",
+    "meaning": "Jitna zaroori ho utni maatra mein",
+    "synonyms": [
+      "kaafi"
+    ],
+    "antonyms": [],
+    "scene": "Kya roz ek ghanta padhna paryapt ho sakta hai?"
+  },
+  {
+    "word": "aparayapt",
+    "level": "H3",
+    "meaning": "Jo zaroorat ke hisaab se kaafi na ho",
+    "synonyms": [
+      "kam"
+    ],
+    "antonyms": [],
+    "scene": "Kaam ke liye jaankari aparyapt ho to kya karoge?"
+  },
+  {
+    "word": "sankshipt",
+    "level": "H3",
+    "meaning": "Kam shabdon mein kahi gayi poori baat",
+    "synonyms": [
+      "chhota"
+    ],
+    "antonyms": [],
+    "scene": "Kisi lambi baat ko sankshipt tareeke se kaise bataoge?"
+  },
+  {
+    "word": "vistaar",
+    "level": "H3",
+    "meaning": "Kisi baat ko zyada kholkar samjhana",
+    "synonyms": [
+      "tafsil"
+    ],
+    "antonyms": [],
+    "scene": "Apne kisi faisle ka vistaar se kaaran samjhao."
+  },
+  {
+    "word": "vivaran",
+    "level": "H3",
+    "meaning": "Kisi baat ya ghatna ki zaroori jaankari",
+    "synonyms": [
+      "byaura"
+    ],
+    "antonyms": [],
+    "scene": "Kisi yatra ka chhota vivaran do."
+  },
+  {
+    "word": "vishleshan",
+    "level": "H3",
+    "meaning": "Kisi baat ko hisson mein samajhkar jaanchna",
+    "synonyms": [
+      "jaanch"
+    ],
+    "antonyms": [],
+    "scene": "Kisi khabar ka vishleshan karte waqt kya dekhoge?"
+  },
+  {
+    "word": "nishkarsh",
+    "level": "H3",
+    "meaning": "Soch-vichaar ke baad nikla aakhri natija",
+    "synonyms": [
+      "natija"
+    ],
+    "antonyms": [],
+    "scene": "Kisi behas ke baad tum nishkarsh kaise nikaalte ho?"
+  },
+  {
+    "word": "saar",
+    "level": "H3",
+    "meaning": "Kisi lambi baat ka sabse zaroori hissa",
+    "synonyms": [
+      "nichod"
+    ],
+    "antonyms": [],
+    "scene": "Kisi film ka saar do vaakyon mein batao."
+  },
+  {
+    "word": "srot",
+    "level": "H3",
+    "meaning": "Jahan se jaankari ya koi cheez mili ho",
+    "synonyms": [
+      "zariya"
+    ],
+    "antonyms": [],
+    "scene": "Online mili jaankari ka srot jaan-na kyun zaroori hai?"
+  },
+  {
+    "word": "pramaan",
+    "level": "H3",
+    "meaning": "Kisi baat ko sach dikhane wali jaankari",
+    "synonyms": [
+      "saboot"
+    ],
+    "antonyms": [],
+    "scene": "Kisi daave ko maanne se pehle kaunsa pramaan maangoge?"
+  },
+  {
+    "word": "saarthak",
+    "level": "H3",
+    "meaning": "Jiska koi matlab ya achha uddeshya ho",
+    "synonyms": [
+      "maayne-daar"
+    ],
+    "antonyms": [],
+    "scene": "Apna samay saarthak kaam mein kaise lagaoge?"
   }
 ];
