@@ -614,7 +614,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "ajeeb"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "sahaj"
+    ],
     "scene": "Kisi anjaan jagah par tum kab asahaj mehsoos karte ho?"
   },
   {
@@ -724,7 +726,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "maan lena"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "asweekar"
+    ],
     "scene": "Apni galti sweekar karna kab mushkil lagta hai?"
   },
   {
@@ -734,7 +738,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "na maanna"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "sweekar"
+    ],
     "scene": "Kisi sujhav se sehmat na ho to use kaise asweekar karoge?"
   },
   {
@@ -794,7 +800,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "pakka"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "anishchit"
+    ],
     "scene": "Kisi yojana ko nishchit karne se pehle kya tay karte ho?"
   },
   {
@@ -804,7 +812,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "atay"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "nishchit"
+    ],
     "scene": "Jab aage ka raasta anishchit ho to kya karte ho?"
   },
   {
@@ -814,7 +824,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "swabhavik"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "asahaj"
+    ],
     "scene": "Naye logon ke saamne sahaj rehne ke liye kya karte ho?"
   },
   {
@@ -854,7 +866,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "ittefaq"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "asahmati"
+    ],
     "scene": "Kisi faisle par sabki sahmati lena kab zaroori hota hai?"
   },
   {
@@ -864,7 +878,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "matbhed"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "sahmati"
+    ],
     "scene": "Dost se asahmati hone par baat ko bigadne se kaise rokoge?"
   },
   {
@@ -884,7 +900,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "jaana-pehchana"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "aparichit"
+    ],
     "scene": "Naye shehar mein parichit jagah milne par kaisa lagta hai?"
   },
   {
@@ -894,7 +912,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "anjaan"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "parichit"
+    ],
     "scene": "Aparichit logon se milte waqt kya saavdhaani rakhte ho?"
   },
   {
@@ -1048,34 +1068,34 @@ export const HINDI_WORDS = [
     "scene": "Kisi faisle par apna drishtikon kaise badal sakte ho?"
   },
   {
-    "word": "prasangik",
+    "word": "uljhan",
     "level": "H3",
-    "meaning": "Jo maujooda baat ya sthiti se seedha juda ho",
+    "meaning": "Aisi sthiti jahan samajh na aaye ki kya karna chahiye",
     "synonyms": [
-      "sambandhit"
+      "pareshani"
     ],
     "antonyms": [],
-    "scene": "Kisi charcha mein prasangik baat kaise pehchaanoge?"
+    "scene": "Jab do raaste hon aur faisla na ho paaye, tumhari uljhan kya hoti hai?"
   },
   {
-    "word": "asangat",
+    "word": "jhijhak",
     "level": "H3",
-    "meaning": "Jiski baat baaki cheezon se mail na khaye",
+    "meaning": "Kuch kehne ya karne se pehle hone wali hichkichahat",
     "synonyms": [
-      "bemel"
+      "hichkichahat"
     ],
     "antonyms": [],
-    "scene": "Kisi kahani mein asangat baat ka udaharan do."
+    "scene": "Naye logon ke saamne tumhe kis baat ki jhijhak hoti hai?"
   },
   {
-    "word": "susangat",
+    "word": "samajhdari",
     "level": "H3",
-    "meaning": "Jiski baatein ek doosre se theek tarah judi hon",
+    "meaning": "Soch-samajhkar sahi tareeke se kaam lena",
     "synonyms": [
-      "tark se judi"
+      "sujhbujh"
     ],
     "antonyms": [],
-    "scene": "Apni baat ko susangat tareeke se kaise rakhoge?"
+    "scene": "Kisi behas ko samajhdari se kaise sambhaloge?"
   },
   {
     "word": "tark",
@@ -1088,84 +1108,84 @@ export const HINDI_WORDS = [
     "scene": "Apni raay ke paksh mein ek mazboot tark do."
   },
   {
-    "word": "tark-sangat",
+    "word": "zimmedari",
     "level": "H3",
-    "meaning": "Jo soch aur kaaran ke hisaab se theek lage",
+    "meaning": "Kisi kaam ko poora karne ka apna farz",
     "synonyms": [
-      "uchit"
+      "farz"
     ],
     "antonyms": [],
-    "scene": "Kisi kharch ko tark-sangat kaise saabit karoge?"
+    "scene": "Ghar ya padhai ki kaunsi zimmedari tum khud sambhalte ho?"
   },
   {
-    "word": "nishpaksh",
+    "word": "ghabrahat",
     "level": "H3",
-    "meaning": "Jo bina pakshpaat ke faisla kare",
+    "meaning": "Kisi mushkil ya anjaan sthiti mein mann ka ghabrana",
     "synonyms": [
-      "taTasth"
+      "bechaini"
     ],
     "antonyms": [],
-    "scene": "Doston ke jhagde mein nishpaksh rehna kab mushkil hota hai?"
+    "scene": "Sabke saamne bolne se pehle ghabrahat ho to kya karte ho?"
   },
   {
-    "word": "pakshpaat",
+    "word": "hairani",
     "level": "H3",
-    "meaning": "Kisi ek taraf ko bina wajah zyada ahmiyat dena",
+    "meaning": "Kisi anjaani ya umeed se alag baat par achambha",
     "synonyms": [
-      "bhedbhaav"
+      "achambha"
     ],
     "antonyms": [],
-    "scene": "Kisi jagah pakshpaat hone se kya nuksaan hota hai?"
+    "scene": "Kis baat ne tumhe haal hi mein hairani mein daal diya?"
   },
   {
-    "word": "sahajta",
+    "word": "santushti",
     "level": "H3",
-    "meaning": "Bina banawat aur jhijhak ke rehne ka gun",
+    "meaning": "Jo mila hai usse mann ka khush aur theek rehna",
     "synonyms": [
-      "swabhavikta"
+      "tasalli"
     ],
     "antonyms": [],
-    "scene": "Baatcheet mein sahajta lane ke liye kya karoge?"
+    "scene": "Kis kaam ko poora karne ke baad tumhe santushti milti hai?"
   },
   {
-    "word": "swabhavikta",
+    "word": "sujhbujh",
     "level": "H3",
-    "meaning": "Bina zabardasti ke apne aap hone ka gun",
+    "meaning": "Sahi waqt par sahi baat samajhne ki akal",
     "synonyms": [
-      "sahajta"
+      "samajhdari"
     ],
     "antonyms": [],
-    "scene": "Naye dost ke saath swabhavikta kaise aati hai?"
+    "scene": "Kisi mushkil faisle mein sujhbujh kaise kaam aati hai?"
   },
   {
-    "word": "sanvedansheel",
+    "word": "manmaani",
     "level": "H3",
-    "meaning": "Jo doosron ki bhavna aur dikkat samajhe",
+    "meaning": "Apni marzi se bina doosron ka dhyaan rakhe kaam karna",
     "synonyms": [
-      "samajhdaar"
+      "apni marzi"
     ],
     "antonyms": [],
-    "scene": "Sanvedansheel vyakti dost ki pareshani par kaise pesh aayega?"
+    "scene": "Ghar mein manmaani karne se kya dikkat hoti hai?"
   },
   {
-    "word": "samvedana",
+    "word": "nazuk",
     "level": "H3",
-    "meaning": "Doosre ke dukh ya haalat ko samajhne ka bhaav",
+    "meaning": "Jise aasani se chot ya nuksaan pahunch sakta ho",
     "synonyms": [
-      "hamdardi"
+      "naazuk"
     ],
     "antonyms": [],
-    "scene": "Mushkil waqt mein samvedana dikhane ka tareeka batao."
+    "scene": "Kisi nazuk baat ko dost ke saamne kaise uthaaoge?"
   },
   {
-    "word": "sahanubhuti",
+    "word": "gehraai",
     "level": "H3",
-    "meaning": "Doosre ki takleef ko samajhkar apnapan mehsoos karna",
+    "meaning": "Kisi baat ka andar tak pahunchne wala star",
     "synonyms": [
-      "hamdardi"
+      "gaharai"
     ],
     "antonyms": [],
-    "scene": "Sirf salah dene ke bajaye sahanubhuti dikhana kab zaroori hai?"
+    "scene": "Kisi rishte mein bharose ki gehraai kaise badhti hai?"
   },
   {
     "word": "prerna",
@@ -1188,84 +1208,84 @@ export const HINDI_WORDS = [
     "scene": "Jab utsah kam ho jaaye to khud ko kaise sambhalte ho?"
   },
   {
-    "word": "dridh",
+    "word": "aapsi",
     "level": "H3",
-    "meaning": "Jo apne faisle ya iraade par mazboot rahe",
+    "meaning": "Do ya zyada logon ke beech ka ya mil-julkar hone wala",
     "synonyms": [
-      "pakka"
+      "paraspar"
     ],
     "antonyms": [],
-    "scene": "Kisi lakshya ko lekar dridh rehna kyun zaroori hai?"
+    "scene": "Dosti mein aapsi samajh kyun zaroori hai?"
   },
   {
-    "word": "dridhata",
+    "word": "asliyat",
     "level": "H3",
-    "meaning": "Mushkil ke bawajood apne iraade par tike rehna",
+    "meaning": "Kisi cheez ya insaan ka asli roop",
     "synonyms": [
-      "mazbooti"
+      "haqeeqat"
     ],
     "antonyms": [],
-    "scene": "Padhai ke dauraan dridhata kaise banaye rakhoge?"
+    "scene": "Kisi insaan ki asliyat samajhne mein waqt kyun lagta hai?"
   },
   {
-    "word": "lachilapan",
+    "word": "saafgoi",
     "level": "H3",
-    "meaning": "Haalaat ke hisaab se khud ko badal paana",
+    "meaning": "Bina baat chhupaye seedhe aur sachche tareeke se bolna",
     "synonyms": [
-      "dhaalne ki kshamta"
+      "saaf baat"
     ],
     "antonyms": [],
-    "scene": "Kaam ki yojana mein lachilapan rakhna kyun faydemand hai?"
+    "scene": "Dosti mein saafgoi rakhna kab mushkil hota hai?"
   },
   {
-    "word": "samayojan",
+    "word": "manmaafik",
     "level": "H3",
-    "meaning": "Nayi sthiti ke hisaab se khud ko dhaalna",
+    "meaning": "Jo tumhari pasand ya zaroorat ke mutabik ho",
     "synonyms": [
-      "taal-mel"
+      "apni pasand ka"
     ],
     "antonyms": [],
-    "scene": "Naye college mein samayojan karne ke liye kya karoge?"
+    "scene": "Apne liye manmaafik padhai ka routine kaise banaoge?"
   },
   {
-    "word": "prabandhan",
+    "word": "bechaini",
     "level": "H3",
-    "meaning": "Samay aur kaam ko sahi tareeke se sambhalna",
+    "meaning": "Mann ka shaant na rehna aur baar-baar chinta hona",
     "synonyms": [
-      "intezaam"
+      "ghabrahat"
     ],
     "antonyms": [],
-    "scene": "Apne din ke kaam ka prabandhan kaise karte ho?"
+    "scene": "Intezaar ke waqt bechaini ko kaise sambhalte ho?"
   },
   {
-    "word": "vyavastha",
+    "word": "asmanjas",
     "level": "H3",
-    "meaning": "Cheezon ko sahi dhang se jamaane ka tareeka",
+    "meaning": "Jab samajh na aaye ki do mein se kya chunna hai",
     "synonyms": [
-      "intezaam"
+      "duvidha"
     ],
     "antonyms": [],
-    "scene": "Ghar mein padhai ke liye achhi vyavastha kaise banaoge?"
+    "scene": "Do achhe maukon mein se chunna ho to asmanjas kaise door karoge?"
   },
   {
-    "word": "karyakram",
+    "word": "dikhawa",
     "level": "H3",
-    "meaning": "Kisi kaam ya ghatna ki pehle se tay yojana",
+    "meaning": "Asli soch ya haalat se alag dikhne ki koshish",
     "synonyms": [
-      "yojana"
+      "banawat"
     ],
     "antonyms": [],
-    "scene": "Agle hafte ka apna karyakram kaise banaoge?"
+    "scene": "Social media par dikhawa karne ka kya nuksaan hai?"
   },
   {
-    "word": "kaaryanvayan",
+    "word": "milansaar",
     "level": "H3",
-    "meaning": "Banayi gayi yojana ko asal mein poora karna",
+    "meaning": "Jo aasani se logon se ghul-mil jaata ho",
     "synonyms": [
-      "amal"
+      "ghulne-milne wala"
     ],
     "antonyms": [],
-    "scene": "Achhi yojana ka kaaryanvayan mushkil kyun ho sakta hai?"
+    "scene": "Naye group mein milansaar banne ke liye kya karoge?"
   },
   {
     "word": "parivartan",
@@ -1278,24 +1298,24 @@ export const HINDI_WORDS = [
     "scene": "Apni aadaton mein ek zaroori parivartan batao."
   },
   {
-    "word": "nirantar",
+    "word": "bematlab",
     "level": "H3",
-    "meaning": "Bina ruke ya toote jaari rehne wala",
+    "meaning": "Jiska koi sahi kaaran ya fayda na ho",
     "synonyms": [
-      "lagataar"
+      "bekaar"
     ],
     "antonyms": [],
-    "scene": "Kisi hunar mein sudhaar ke liye nirantar abhyas kyun chahiye?"
+    "scene": "Bematlab behas ko rokne ke liye kya kehna chahiye?"
   },
   {
-    "word": "abhyas",
+    "word": "manpasand",
     "level": "H3",
-    "meaning": "Kisi kaam ko baar-baar karke behtar banana",
+    "meaning": "Jo tumhe sabse zyada pasand ho",
     "synonyms": [
-      "riyaaz"
+      "pasandeeda"
     ],
     "antonyms": [],
-    "scene": "Bolne ka abhyas roz karne se kya fayda hota hai?"
+    "scene": "Apni manpasand jagah ke baare mein batao."
   },
   {
     "word": "samiksha",
@@ -1414,7 +1434,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "kaafi"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "aparayapt"
+    ],
     "scene": "Kya roz ek ghanta padhna paryapt ho sakta hai?"
   },
   {
@@ -1424,7 +1446,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "kam"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "paryapt"
+    ],
     "scene": "Kaam ke liye jaankari aparyapt ho to kya karoge?"
   },
   {
