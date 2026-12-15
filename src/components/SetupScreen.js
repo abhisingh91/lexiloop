@@ -28,21 +28,27 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
         <p className="lead">Short, focused sessions that help you recognise words and use them naturally, with clear feedback on your answers.</p>
       </section>
 
-      <section className="experience-picker" aria-label="Personalize your experience">
+      <section className="experience-picker" aria-label="Session preferences">
         <div className="experience-copy">
-          <strong>Personalize your experience</strong>
+          <strong>Session preferences</strong>
         </div>
         <div className="experience-controls combined-controls">
           <div className="preference-control">
-            <span className="preference-label">Interface</span>
-            <Segmented label="Interface" value={prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "arcade" : "classic"} onChange={(visualStyle) => onPref({ visualStyle: visualStyle === "arcade" ? "pixel" : "classic" })} options={[
+            <div className="preference-description">
+              <strong>Choose your interface</strong>
+              <span>Pick the look you prefer.</span>
+            </div>
+            <Segmented label="Choose your interface" value={prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "arcade" : "classic"} onChange={(visualStyle) => onPref({ visualStyle: visualStyle === "arcade" ? "pixel" : "classic" })} options={[
               { value: "classic", label: "Classic" },
               { value: "arcade", label: "Arcade" },
             ]} />
           </div>
           <div className="preference-control">
-            <span className="preference-label">Language</span>
-            <Segmented label="Language" value={language} onChange={(value) => onPref({ language: value, level: "Mixed" })} options={LANGUAGE_OPTIONS} />
+            <div className="preference-description">
+              <strong>Choose your learning language</strong>
+              <span>Choose the language you want to practise.</span>
+            </div>
+            <Segmented label="Choose your learning language" value={language} onChange={(value) => onPref({ language: value, level: "Mixed" })} options={LANGUAGE_OPTIONS} />
           </div>
         </div>
       </section>
