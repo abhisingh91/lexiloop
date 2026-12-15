@@ -7,7 +7,7 @@ import ResultsScreen from "./ResultsScreen.js";
 import { useMission } from "../hooks/useMission.js";
 import { mergeBank } from "../lib/vocabulary.js";
 import { engineMode } from "../lib/modes.js";
-import { DEFAULT_STATE, applyResults, getServerState, getState, subscribe, updateState } from "../lib/storage.js";
+import { applyResults, getServerState, getState, subscribe, updateState } from "../lib/storage.js";
 
 export default function App() {
   const state = useSyncExternalStore(subscribe, getState, getServerState);
