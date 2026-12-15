@@ -785,3 +785,211 @@ html[data-visual-style="pixel"][data-theme="light"] body {
 @media (max-width: 380px) {
   .experience-picker .preference-control { grid-template-columns: 1fr !important; }
 }
+
+/* Responsive segmented choices: full-width tracks with evenly sized options. */
+@media (max-width: 860px) {
+  .options-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+
+  .options-row .field,
+  .experience-picker .preference-control .field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .options-row .segmented,
+  .experience-picker .combined-controls .segmented {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .options-row .seg,
+  .experience-picker .combined-controls .seg {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .options-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .options-row .field,
+  .options-row .segmented,
+  .experience-picker .preference-control,
+  .experience-picker .combined-controls .segmented {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .options-row .segmented,
+  .experience-picker .combined-controls .segmented {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+  }
+
+  .options-row .seg,
+  .experience-picker .combined-controls .seg {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    padding-inline: 6px;
+    text-align: center;
+  }
+}
+
+
+/* Final sizing pass: equal preference controls and content-safe segmented options. */
+.experience-picker .preference-control {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 280px) !important;
+}
+.experience-picker .combined-controls .segmented,
+.options-row .segmented {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none !important;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap !important;
+}
+.experience-picker .combined-controls .seg,
+.options-row .seg {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 5px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 13px;
+}
+@media (max-width: 860px) {
+  .options-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+  .options-row > .field,
+  .options-row .field {
+    width: 100%;
+    min-width: 0;
+  }
+  .experience-picker .preference-control {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 280px) !important;
+  }
+}
+@media (max-width: 600px) {
+  .options-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .experience-picker .preference-control {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .experience-picker .combined-controls .segmented,
+  .options-row .segmented {
+    width: 100% !important;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .experience-picker .combined-controls .seg,
+  .options-row .seg {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+}
+
+
+/* Correct setup sizing: duration and level each occupy half the row on desktop/tablet. */
+.options-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  justify-content: stretch !important;
+  gap: 12px;
+}
+.options-row > .field {
+  width: 100%;
+  min-width: 0;
+}
+.options-row > .field .segmented {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none !important;
+  width: 100% !important;
+  min-width: 0;
+}
+.options-row > .field .seg {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .options-row { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Arcade-only correction for the longer "All levels" option and its selected tile. */
+.theme-pixel .options-row > .field .segmented {
+  padding: 4px;
+  gap: 3px;
+  overflow: visible;
+}
+.theme-pixel .options-row > .field .seg {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: 2px;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.theme-pixel .options-row > .field .seg.active {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 2px;
+  white-space: nowrap;
+}
+
+
+/* Final layout: duration and level are separate full-width rows on every device. */
+.options-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100%;
+  gap: 16px !important;
+}
+.options-row > .field {
+  width: 100% !important;
+  min-width: 0;
+}
+.options-row > .field .segmented {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none !important;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+}
+.options-row > .field .seg {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: center;
+}
+.theme-pixel .options-row > .field .seg {
+  padding-inline: 8px;
+  font-size: 12px;
+}
