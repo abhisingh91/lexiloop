@@ -23,7 +23,7 @@ export default function ProgressPanel({ state, onReset, language = "en" }) {
         <h2 id="progress-title">Your progress</h2>
         {sessions.length > 0 && (confirming ? (
           <span className="confirm">
-            Erase all progress?
+            Erase {language === "hi" ? "Hindi" : "English"} progress?
             <button type="button" className="link danger" onClick={() => { onReset(); setConfirming(false); }}>Yes, erase</button>
             <button type="button" className="link" onClick={() => setConfirming(false)}>Cancel</button>
           </span>
