@@ -16,7 +16,7 @@ export default function PlayScreen({ mission }) {
   const prompt = PROMPTS[config.mode];
   const isSentence = config.mode === "sentence";
   const isHindi = config.language === "hi";
-  const hindiPrompt = ({ meaning: "Is meaning se match karta hua word likho:", synonym: "Is word ka ek synonym likho:", antonym: "Is word ka ek antonym likho:", sentence: "Is scene ke liye natural Hinglish sentence likho, jisme" })[config.mode];
+  const hindiPrompt = ({ meaning: "Is meaning se match karta hua word likho:", synonym: "Is word ka ek synonym likho:", antonym: "Is word ka ek antonym likho:", sentence: "Is scene par ek natural Hinglish sentence likho. Is word ka use karo:" })[config.mode];
   const hindiPlaceholder = ({ meaning: "Roman Hinglish mein word likho…", synonym: "Hinglish synonym likho…", antonym: "Hinglish antonym likho…", sentence: "Apna Hinglish sentence likho…" })[config.mode];
 
   const onSubmit = (e) => { e.preventDefault(); if (submit(answer)) setAnswer(""); };
