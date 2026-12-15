@@ -785,3 +785,64 @@ html[data-visual-style="pixel"][data-theme="light"] body {
 @media (max-width: 380px) {
   .experience-picker .preference-control { grid-template-columns: 1fr !important; }
 }
+
+/* Responsive segmented choices: full-width tracks with evenly sized options. */
+@media (max-width: 860px) {
+  .options-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+
+  .options-row .field,
+  .experience-picker .preference-control .field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .options-row .segmented,
+  .experience-picker .combined-controls .segmented {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .options-row .seg,
+  .experience-picker .combined-controls .seg {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .options-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .options-row .field,
+  .options-row .segmented,
+  .experience-picker .preference-control,
+  .experience-picker .combined-controls .segmented {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .options-row .segmented,
+  .experience-picker .combined-controls .segmented {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+  }
+
+  .options-row .seg,
+  .experience-picker .combined-controls .seg {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    padding-inline: 6px;
+    text-align: center;
+  }
+}
