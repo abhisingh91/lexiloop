@@ -705,3 +705,10 @@ html[data-visual-style="pixel"][data-theme="light"] body {
 /* Match the setup controls' type scale in the Make it yours panel. */
 .experience-picker .seg { font-size: 14px; }
 .theme-pixel .experience-picker .seg { font-size: 12px; }
+
+
+/* Keep interface and learning-language choices in distinct, compact panels. */
+.experience-picker .experience-controls.single-control { grid-template-columns: minmax(180px, 260px); }
+@media (max-width: 700px) {
+  .experience-picker .experience-controls.single-control { grid-template-columns: 1fr; }
+}
