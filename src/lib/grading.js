@@ -81,7 +81,7 @@ export function gradeLocal(entry) {
     const opposite = (isSyn ? entry.antonyms : entry.synonyms) || [];
     if (wordForms.has(answer)) return result("incorrect", "That is the target word itself.");
     if (accepted.some((a) => forms(a, entry.language).has(answer))) return result("correct", `Valid ${isSyn ? "synonym" : "antonym"}.`);
-    if (opposite.some((a) => forms(a).has(answer)))
+    if (opposite.some((a) => forms(a, entry.language).has(answer)))
       return result("incorrect", `That is actually ${isSyn ? "an antonym" : "a synonym"}.`);
     return result("needs-review", "");
   }
