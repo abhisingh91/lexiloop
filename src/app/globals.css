@@ -679,3 +679,25 @@ html[data-visual-style="pixel"][data-theme="light"] body {
   .theme-pixel .topbar-right { gap: 8px; }
   .theme-pixel .topbar-right .pill { min-height: 40px; min-width: 104px; padding: 7px 9px; font-size: 11px; }
 }
+
+
+/* Language choice sits alongside appearance settings; keep typography aligned with session setup. */
+.experience-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, auto);
+  align-items: center;
+  column-gap: 22px;
+  row-gap: 8px;
+}
+.experience-copy .section-kicker { font-size: 11px; }
+.experience-copy strong { font-size: 21px; line-height: 1.25; letter-spacing: -.025em; }
+.experience-copy > span:last-child { font-size: 13px; line-height: 1.5; }
+.experience-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.experience-controls .field { min-width: 0; }
+.language-note { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+@media (max-width: 700px) {
+  .experience-picker { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .experience-controls { grid-template-columns: 1fr; gap: 8px; }
+  .experience-copy strong { font-size: 19px; }
+  .language-note { font-size: 12px; }
+}
