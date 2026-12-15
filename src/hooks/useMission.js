@@ -48,8 +48,8 @@ export function useMission({ onReviewed } = {}) {
         const batch = answered.slice(i, i + REVIEW_BATCH_SIZE);
         const res = await fetch("/api/evaluate", {
           method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, cache: "no-store",
-          body: JSON.stringify({ entries: batch.map(({ mode, word, meaning, scene, response, synonyms, antonyms }) =>
-            ({ mode, word, meaning, scene, response, synonyms, antonyms })) }),
+          body: JSON.stringify({ language: configRef.current?.language || "en", entries: batch.map(({ mode, word, meaning, scene, response, synonyms, antonyms, language }) =>
+            ({ mode, word, meaning, scene, response, synonyms, antonyms, language })) }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(res.status === 429 ? "You're moving fast — wait a few seconds, then retry." : data.error || "The review service is unavailable.");
@@ -89,7 +89,7 @@ export function useMission({ onReviewed } = {}) {
   }, [phase, finish]);
 
   const start = useCallback((cfg, bank, modeHistory) => {
-    const pool = bank.filter((w) => supports(w, cfg.mode) && (cfg.level === "Mixed" || w.level === cfg.level));
+    const pool = bank.filter((w) => (w.language || "en") === (cfg.language || "en") && supports(w, cfg.mode) && (cfg.level === "Mixed" || w.level === cfg.level));
     if (!pool.length) return 0;
     abortRef.current?.abort();
     finishing.current = false;
@@ -106,7 +106,7 @@ export function useMission({ onReviewed } = {}) {
     if (!word || phase !== "playing") return false;
     if (!skipped && !response.trim()) return false;
     const entry = {
-      mode: configRef.current.mode, word: word.word, meaning: word.meaning, scene: word.scene || "",
+      mode: configRef.current.mode, language: configRef.current.language || "en", word: word.word, meaning: word.meaning, scene: word.scene || "",
       example: word.example || "", synonyms: word.synonyms || [], antonyms: word.antonyms || [], origin: word.origin,
       response: skipped ? "" : response.trim(), skipped,
     };
