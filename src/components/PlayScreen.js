@@ -66,7 +66,7 @@ export default function PlayScreen({ mission }) {
           <button type="submit" className="btn btn-primary" disabled={!answer.trim()}>Submit</button>
         </form>
         <div className="prompt-foot">
-          <span className="muted small prompt-hint">Press Enter to submit. Answers are reviewed when the session ends.</span>
+          <span className="muted small prompt-hint">{isHindi ? "Enter dabakar submit karo. Answers session ke end par review honge." : "Press Enter to submit. Answers are reviewed when the session ends."}</span>
           <button type="button" className="link skip-link-action" onClick={onSkip}><Icon name="skip" size={14} /> Skip word</button>
         </div>
       </article>
