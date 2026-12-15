@@ -375,22 +375,19 @@ export const HINDI_WORDS = [
     "synonyms": [
       "theek"
     ],
-    "antonyms": [
-      "galat"
-    ],
+    "antonyms": [],
     "scene": "Kisi situation mein sahi decision lena kyun zaroori hota hai?"
   },
   {
-    "word": "galat",
+    "word": "khayaal",
     "level": "H1",
-    "meaning": "Jo theek na ho",
+    "meaning": "Mann mein aane wali soch ya idea",
     "synonyms": [
-      "wrong"
+      "soch",
+      "vichaar"
     ],
-    "antonyms": [
-      "sahi"
-    ],
-    "scene": "Kisi aam galatfehmi ka example do."
+    "antonyms": [],
+    "scene": "Kisi aise khayaal ke baare mein batao jo tumhare mann mein haal hi mein aaya."
   },
   {
     "word": "taiyaar",
