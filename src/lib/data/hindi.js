@@ -211,7 +211,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "prasannata"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "udaasi"
+    ],
     "scene": "Kisi chhoti cheez ka zikr karo jo tumhe khushi deti hai."
   },
   {
@@ -265,7 +267,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "chain"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "bechaini"
+    ],
     "scene": "Kis jagah ya activity se tumhe sukoon milta hai?"
   },
   {
@@ -305,7 +309,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "khaali waqt"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "masroofiyat"
+    ],
     "scene": "Fursat milne par tum apna waqt kaise bitate ho?"
   },
   {
@@ -315,7 +321,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "ahm"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "gair-zaroori"
+    ],
     "scene": "Apne din ki sabse zaroori cheez ka zikr karo."
   },
   {
@@ -325,7 +333,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "sambhav"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "namumkin"
+    ],
     "scene": "Kisi aise kaam ka example do jo mushkil hai par mumkin hai."
   },
   {
@@ -365,7 +375,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "theek"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "galat"
+    ],
     "scene": "Kisi situation mein sahi decision lena kyun zaroori hota hai?"
   },
   {
@@ -375,7 +387,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "wrong"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "sahi"
+    ],
     "scene": "Kisi aam galatfehmi ka example do."
   },
   {
@@ -395,7 +409,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "nishchit"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "kachcha"
+    ],
     "scene": "Kisi plan ke pakka hone ka example do."
   },
   {
@@ -405,7 +421,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "hissa"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "alag"
+    ],
     "scene": "Kisi activity mein naye logon ko shaamil karne ka tareeka batao."
   },
   {
@@ -415,7 +433,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "fikar-mand"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "nishchint"
+    ],
     "scene": "Jab tum pareshan hote ho to kis se baat karte ho?"
   },
   {
@@ -435,7 +455,9 @@ export const HINDI_WORDS = [
     "synonyms": [
       "khafa"
     ],
-    "antonyms": [],
+    "antonyms": [
+      "raazi"
+    ],
     "scene": "Batao ki dost naraaz ho to tum use kaise manaoge."
   },
   {
