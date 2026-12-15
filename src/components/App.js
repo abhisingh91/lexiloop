@@ -12,7 +12,7 @@ import { DEFAULT_STATE, applyResults, getServerState, getState, subscribe, updat
 export default function App() {
   const state = useSyncExternalStore(subscribe, getState, getServerState);
   const { prefs } = state;
-  const bank = useMemo(() => mergeBank(), []);
+  const bank = useMemo(() => mergeBank(prefs.language || "en"), [prefs.language]);
   const [error, setError] = useState("");
   const mission = useMission({ onReviewed: (payload) => updateState((s) => applyResults(s, payload)) });
 
@@ -31,7 +31,8 @@ export default function App() {
 
   const startSession = useCallback(() => {
     const mode = engineMode(prefs.mission, prefs.relation);
-    const count = mission.start({ mode, level: prefs.level, duration: prefs.duration }, bank, state.history[mode]);
+    const historyKey = prefs.language === "hi" ? `hi:${mode}` : mode;
+    const count = mission.start({ mode, language: prefs.language || "en", level: prefs.level, duration: prefs.duration }, bank, state.history[historyKey]);
     if (!count) { setError("No words are available for this selection yet. Try another level or practice type."); return; }
     setError("");
   }, [prefs, bank, state.history, mission]);
