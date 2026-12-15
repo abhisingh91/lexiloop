@@ -1,2104 +1,1505 @@
-// Curated Roman-script Hindi vocabulary for conversational Hinglish practice.
-// Definitions and alternatives use everyday Roman Hinglish; headwords remain single-token for answer checking.
+// Curated contemporary conversational Hinglish vocabulary in Roman script.
+// H1-H3 are pedagogical difficulty bands, not official proficiency certifications.
+// Frequency-informed selection; meanings and scenes are written for natural spoken usage.
 export const HINDI_WORDS = [
   {
-    "word": "achha",
+    "word": "waise",
     "level": "H1",
-    "meaning": "Jo quality ya vyavhaar mein theek ho",
+    "meaning": "Baat ko halka sa mod dene ya apni baat jodne ke liye",
     "synonyms": [
-      "behtar",
-      "badhiya"
+      "vaise bhi"
     ],
-    "antonyms": [
-      "bura",
-      "kharab"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo quality ya vyavhaar mein theek ho"
+    "antonyms": [],
+    "scene": "Dost ko batao ki waise tumhara plan kya hai."
   },
   {
-    "word": "bura",
+    "word": "shayad",
     "level": "H1",
-    "meaning": "Jo achha ya theek na ho",
+    "meaning": "Jab kisi baat ka poora yakeen na ho",
     "synonyms": [
-      "kharab",
-      "ghatiya"
+      "mumkin hai"
     ],
-    "antonyms": [
-      "achha",
-      "badhiya"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo achha ya theek na ho"
+    "antonyms": [],
+    "scene": "Kisi ko batao ki tum shayad thoda late pahunchoge."
   },
   {
-    "word": "aasaan",
+    "word": "filhaal",
     "level": "H1",
-    "meaning": "Jise karna ya samajhna mushkil na ho",
+    "meaning": "Abhi ke liye, is waqt",
     "synonyms": [
-      "saral",
-      "sahaj"
+      "abhi"
+    ],
+    "antonyms": [],
+    "scene": "Kisi ko samjhao ki filhaal tum busy kyun ho."
+  },
+  {
+    "word": "aksar",
+    "level": "H1",
+    "meaning": "Kai baar, bahut se maukon par",
+    "synonyms": [
+      "zyadatar"
+    ],
+    "antonyms": [],
+    "scene": "Apni koi aisi aadat batao jo tum aksar karte ho."
+  },
+  {
+    "word": "turant",
+    "level": "H1",
+    "meaning": "Bina der kiye, usi waqt",
+    "synonyms": [
+      "fauran"
+    ],
+    "antonyms": [],
+    "scene": "Ek situation batao jahan tumhe turant decision lena pada."
+  },
+  {
+    "word": "lagbhag",
+    "level": "H1",
+    "meaning": "Thoda kam ya zyada, kareeb-kareeb",
+    "synonyms": [
+      "karib"
+    ],
+    "antonyms": [],
+    "scene": "Kisi ko samjhao ki tumhe pahunchne mein lagbhag kitna waqt lagega."
+  },
+  {
+    "word": "khaaskar",
+    "level": "H1",
+    "meaning": "Kisi ek cheez par zyada zor dete hue",
+    "synonyms": [
+      "vishesh roop se"
+    ],
+    "antonyms": [],
+    "scene": "Apni pasand ki kisi cheez ka zikr karo, khaaskar uski ek wajah."
+  },
+  {
+    "word": "warna",
+    "level": "H1",
+    "meaning": "Aisa na hone par, nahi to",
+    "synonyms": [
+      "nahin to"
+    ],
+    "antonyms": [],
+    "scene": "Kisi dost ko samjhao ki use abhi nikalna kyun chahiye, warna kya hoga."
+  },
+  {
+    "word": "dobara",
+    "level": "H1",
+    "meaning": "Ek baar aur, phir se",
+    "synonyms": [
+      "phir se"
+    ],
+    "antonyms": [],
+    "scene": "Kisi kaam ka example do jo tumhe dobara karna pada."
+  },
+  {
+    "word": "asal",
+    "level": "H1",
+    "meaning": "Jo sach mein ho, dikhawa nahi",
+    "synonyms": [
+      "haqeeqi"
     ],
     "antonyms": [
-      "mushkil",
-      "kathin"
+      "nakli"
     ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jise karna ya samajhna mushkil na ho"
+    "scene": "Kisi galatfehmi ki asal wajah samjhao."
+  },
+  {
+    "word": "galti",
+    "level": "H1",
+    "meaning": "Kisi kaam mein hui chook",
+    "synonyms": [
+      "bhool"
+    ],
+    "antonyms": [],
+    "scene": "Apni koi chhoti galti batao aur tumne use kaise theek kiya."
+  },
+  {
+    "word": "mauka",
+    "level": "H1",
+    "meaning": "Kuch karne ya paane ka avsar",
+    "synonyms": [
+      "avsar"
+    ],
+    "antonyms": [],
+    "scene": "Aise mauke ke baare mein batao jise tum khona nahi chahoge."
+  },
+  {
+    "word": "wajah",
+    "level": "H1",
+    "meaning": "Kisi baat ke hone ka kaaran",
+    "synonyms": [
+      "kaaran"
+    ],
+    "antonyms": [],
+    "scene": "Kisi recent decision ke peeche ki wajah batao."
+  },
+  {
+    "word": "aadat",
+    "level": "H1",
+    "meaning": "Aisa kaam jo baar-baar kiya jata ho",
+    "synonyms": [
+      "lat"
+    ],
+    "antonyms": [],
+    "scene": "Apni ek achhi aadat aur uska fayda batao."
+  },
+  {
+    "word": "zaroorat",
+    "level": "H1",
+    "meaning": "Jis cheez ki sach mein requirement ho",
+    "synonyms": [
+      "aavashyakta"
+    ],
+    "antonyms": [],
+    "scene": "Kisi aisi cheez ka zikr karo jiski tumhe abhi zaroorat hai."
+  },
+  {
+    "word": "koshish",
+    "level": "H1",
+    "meaning": "Kisi kaam ko karne ka poora prayas",
+    "synonyms": [
+      "prayas"
+    ],
+    "antonyms": [],
+    "scene": "Kisi mushkil kaam mein ki gayi apni koshish batao."
+  },
+  {
+    "word": "faisla",
+    "level": "H1",
+    "meaning": "Sochne ke baad liya gaya decision",
+    "synonyms": [
+      "nirnay"
+    ],
+    "antonyms": [],
+    "scene": "Ek aisa faisla batao jo tumne khud liya."
+  },
+  {
+    "word": "salah",
+    "level": "H1",
+    "meaning": "Kisi ko diya gaya sujhav",
+    "synonyms": [
+      "raay"
+    ],
+    "antonyms": [],
+    "scene": "Aisi salah batao jo tum kisi dost ko doge."
+  },
+  {
+    "word": "bharosa",
+    "level": "H1",
+    "meaning": "Kisi par ya kisi baat par yakeen",
+    "synonyms": [
+      "vishwas"
+    ],
+    "antonyms": [],
+    "scene": "Batao ki kisi par bharosa karne ke liye tum kya dekhte ho."
+  },
+  {
+    "word": "fikr",
+    "level": "H1",
+    "meaning": "Kisi baat ko lekar chinta",
+    "synonyms": [
+      "chinta"
+    ],
+    "antonyms": [],
+    "scene": "Kisi aisi baat ka zikr karo jiski tumhe fikr rehti hai."
+  },
+  {
+    "word": "khushi",
+    "level": "H1",
+    "meaning": "Achha mehsoos hone ki feeling",
+    "synonyms": [
+      "prasannata"
+    ],
+    "antonyms": [],
+    "scene": "Kisi chhoti cheez ka zikr karo jo tumhe khushi deti hai."
+  },
+  {
+    "word": "gussa",
+    "level": "H1",
+    "meaning": "Naraaz hone par aane wali feeling",
+    "synonyms": [
+      "narazgi"
+    ],
+    "antonyms": [],
+    "scene": "Batao ki gussa aane par tum khud ko kaise shaant karte ho."
+  },
+  {
+    "word": "thakaan",
+    "level": "H1",
+    "meaning": "Zyada kaam ke baad energy kam ho jaana",
+    "synonyms": [
+      "thakavat"
+    ],
+    "antonyms": [],
+    "scene": "Aakhri baar kab bahut thakaan mehsoos hui aur kyun?"
+  },
+  {
+    "word": "bhookh",
+    "level": "H1",
+    "meaning": "Khana khane ki zaroorat mehsoos hona",
+    "synonyms": [],
+    "antonyms": [],
+    "scene": "Batao bhookh lagne par tum sabse pehle kya khana pasand karte ho."
+  },
+  {
+    "word": "pyaas",
+    "level": "H1",
+    "meaning": "Paani peene ki zaroorat mehsoos hona",
+    "synonyms": [],
+    "antonyms": [],
+    "scene": "Kisi ko batao ki safar mein paani saath rakhna kyun zaroori hai."
+  },
+  {
+    "word": "neend",
+    "level": "H1",
+    "meaning": "Sone ki zaroorat ya sone ki haalat",
+    "synonyms": [],
+    "antonyms": [],
+    "scene": "Apni neend ka routine behtar karne ka ek tareeka batao."
+  },
+  {
+    "word": "sukoon",
+    "level": "H1",
+    "meaning": "Mann ka shaant aur aaraam mein hona",
+    "synonyms": [
+      "chain"
+    ],
+    "antonyms": [],
+    "scene": "Kis jagah ya activity se tumhe sukoon milta hai?"
+  },
+  {
+    "word": "pareshani",
+    "level": "H1",
+    "meaning": "Aisi dikkat jo tension de",
+    "synonyms": [
+      "mushkil"
+    ],
+    "antonyms": [],
+    "scene": "Kisi roz ki pareshani aur uska simple hal batao."
+  },
+  {
+    "word": "jaldi",
+    "level": "H1",
+    "meaning": "Kam waqt mein ya waqt se pehle",
+    "synonyms": [
+      "sheeghra"
+    ],
+    "antonyms": [],
+    "scene": "Kisi kaam ko jaldi khatam karne ka apna tareeka batao."
+  },
+  {
+    "word": "der",
+    "level": "H1",
+    "meaning": "Tay waqt ke baad hona",
+    "synonyms": [
+      "late"
+    ],
+    "antonyms": [],
+    "scene": "Agar tumhe der ho rahi ho to kisi ko kaise bataoge?"
+  },
+  {
+    "word": "fursat",
+    "level": "H1",
+    "meaning": "Jab koi zaroori kaam ya jaldi na ho",
+    "synonyms": [
+      "khaali waqt"
+    ],
+    "antonyms": [],
+    "scene": "Fursat milne par tum apna waqt kaise bitate ho?"
+  },
+  {
+    "word": "zaroori",
+    "level": "H1",
+    "meaning": "Jiske bina kaam na chale ya jo important ho",
+    "synonyms": [
+      "ahm"
+    ],
+    "antonyms": [],
+    "scene": "Apne din ki sabse zaroori cheez ka zikr karo."
+  },
+  {
+    "word": "mumkin",
+    "level": "H1",
+    "meaning": "Jo ho sakta ho",
+    "synonyms": [
+      "sambhav"
+    ],
+    "antonyms": [],
+    "scene": "Kisi aise kaam ka example do jo mushkil hai par mumkin hai."
   },
   {
     "word": "mushkil",
     "level": "H1",
     "meaning": "Jise karna ya samajhna aasaan na ho",
     "synonyms": [
-      "kathin",
-      "dushwar"
+      "kathin"
     ],
-    "antonyms": [
-      "aasaan",
+    "antonyms": [],
+    "scene": "Kisi mushkil cheez ko seekhne ka apna experience batao."
+  },
+  {
+    "word": "aasaan",
+    "level": "H1",
+    "meaning": "Jise karna ya samajhna mushkil na ho",
+    "synonyms": [
       "saral"
     ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jise karna ya samajhna aasaan na ho"
+    "antonyms": [],
+    "scene": "Kisi aise app ya tool ka zikr karo jisne kaam aasaan kiya."
+  },
+  {
+    "word": "behtar",
+    "level": "H1",
+    "meaning": "Jo pehle se zyada achha ya munasib ho",
+    "synonyms": [
+      "achha"
+    ],
+    "antonyms": [],
+    "scene": "Apni padhai ya routine ko behtar banane ka ek idea do."
   },
   {
     "word": "sahi",
     "level": "H1",
-    "meaning": "Jo theek aur durust ho",
+    "meaning": "Jo theek ho ya galti se pare ho",
     "synonyms": [
-      "theek",
-      "durust"
+      "theek"
     ],
-    "antonyms": [
-      "galat",
-      "na-durust"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo theek aur durust ho"
+    "antonyms": [],
+    "scene": "Kisi situation mein sahi decision lena kyun zaroori hota hai?"
   },
   {
     "word": "galat",
     "level": "H1",
-    "meaning": "Jo theek ya durust na ho",
+    "meaning": "Jo theek na ho",
     "synonyms": [
-      "wrong",
-      "na-durust"
+      "wrong"
     ],
-    "antonyms": [
-      "sahi",
-      "durust"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo theek ya durust na ho"
+    "antonyms": [],
+    "scene": "Kisi aam galatfehmi ka example do."
   },
   {
-    "word": "naya",
+    "word": "taiyaar",
     "level": "H1",
-    "meaning": "Jo haal hi mein aaya ya bana ho",
+    "meaning": "Jo kaam shuru karne ke liye ready ho",
     "synonyms": [
-      "taaza",
-      "navin"
+      "ready"
     ],
-    "antonyms": [
-      "purana",
-      "praacheen"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo haal hi mein aaya ya bana ho"
+    "antonyms": [],
+    "scene": "Kisi event ya exam ke liye tum kaise taiyaar hote ho?"
   },
   {
-    "word": "purana",
+    "word": "pakka",
     "level": "H1",
-    "meaning": "Jo naya na ho ya kaafi samay se ho",
+    "meaning": "Jis baat ka yakeen ho ya jo tay ho",
     "synonyms": [
-      "praacheen",
-      "puraana"
+      "nishchit"
     ],
-    "antonyms": [
-      "naya",
-      "navin"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo naya na ho ya kaafi samay se ho"
+    "antonyms": [],
+    "scene": "Kisi plan ke pakka hone ka example do."
   },
   {
-    "word": "saaf",
+    "word": "shaamil",
     "level": "H1",
-    "meaning": "Jisme gandagi na ho ya baat clear ho",
+    "meaning": "Kisi group ya kaam ka hissa hona",
     "synonyms": [
-      "swachh",
-      "spasht"
+      "hissa"
     ],
-    "antonyms": [
-      "ganda",
-      "dhundhla"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme gandagi na ho ya baat clear ho"
-  },
-  {
-    "word": "ganda",
-    "level": "H1",
-    "meaning": "Jo saaf na ho",
-    "synonyms": [
-      "maila",
-      "ashuddh"
-    ],
-    "antonyms": [
-      "saaf",
-      "swachh"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo saaf na ho"
-  },
-  {
-    "word": "tez",
-    "level": "H1",
-    "meaning": "Jiski raftaar ya intensity zyada ho",
-    "synonyms": [
-      "fast",
-      "furtila"
-    ],
-    "antonyms": [
-      "dheema",
-      "sust"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski raftaar ya intensity zyada ho"
-  },
-  {
-    "word": "dheema",
-    "level": "H1",
-    "meaning": "Jiski raftaar ya intensity kam ho",
-    "synonyms": [
-      "slow",
-      "mand"
-    ],
-    "antonyms": [
-      "tez",
-      "fast"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski raftaar ya intensity kam ho"
-  },
-  {
-    "word": "mehenga",
-    "level": "H1",
-    "meaning": "Jiski keemat zyada ho",
-    "synonyms": [
-      "costly",
-      "mahanga"
-    ],
-    "antonyms": [
-      "sasta",
-      "kifayati"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski keemat zyada ho"
-  },
-  {
-    "word": "sasta",
-    "level": "H1",
-    "meaning": "Jiski keemat kam ho",
-    "synonyms": [
-      "kifayati",
-      "kam-daam"
-    ],
-    "antonyms": [
-      "mehenga",
-      "costly"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski keemat kam ho"
-  },
-  {
-    "word": "paas",
-    "level": "H1",
-    "meaning": "Jo door na ho",
-    "synonyms": [
-      "nazdeek",
-      "kareeb"
-    ],
-    "antonyms": [
-      "door",
-      "daraaz"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo door na ho"
-  },
-  {
-    "word": "door",
-    "level": "H1",
-    "meaning": "Jo nazdeek na ho",
-    "synonyms": [
-      "daraaz",
-      "faasle par"
-    ],
-    "antonyms": [
-      "paas",
-      "nazdeek"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo nazdeek na ho"
-  },
-  {
-    "word": "taaza",
-    "level": "H1",
-    "meaning": "Jo fresh ya abhi-abhi bana ho",
-    "synonyms": [
-      "fresh",
-      "naya"
-    ],
-    "antonyms": [
-      "baasi",
-      "puraana"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo fresh ya abhi-abhi bana ho"
-  },
-  {
-    "word": "baasi",
-    "level": "H1",
-    "meaning": "Jo taaza na raha ho",
-    "synonyms": [
-      "stale",
-      "puraana"
-    ],
-    "antonyms": [
-      "taaza",
-      "fresh"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo taaza na raha ho"
-  },
-  {
-    "word": "mazboot",
-    "level": "H1",
-    "meaning": "Jo aasani se na toote ya jisme dum ho",
-    "synonyms": [
-      "taakatwar",
-      "pakka"
-    ],
-    "antonyms": [
-      "kamzor",
-      "naazuk"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo aasani se na toote ya jisme dum ho"
-  },
-  {
-    "word": "kamzor",
-    "level": "H1",
-    "meaning": "Jisme taakat ya pakad kam ho",
-    "synonyms": [
-      "nirbal",
-      "naazuk"
-    ],
-    "antonyms": [
-      "mazboot",
-      "taakatwar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme taakat ya pakad kam ho"
-  },
-  {
-    "word": "naazuk",
-    "level": "H1",
-    "meaning": "Jo aasani se toot ya bigad sakta ho",
-    "synonyms": [
-      "komal",
-      "nazuk"
-    ],
-    "antonyms": [
-      "mazboot",
-      "sakht"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo aasani se toot ya bigad sakta ho"
-  },
-  {
-    "word": "sakht",
-    "level": "H1",
-    "meaning": "Jo naram na ho",
-    "synonyms": [
-      "kathor",
-      "kadak"
-    ],
-    "antonyms": [
-      "naram",
-      "komal"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo naram na ho"
-  },
-  {
-    "word": "naram",
-    "level": "H1",
-    "meaning": "Jo chhoone mein soft ho",
-    "synonyms": [
-      "mulayam",
-      "komal"
-    ],
-    "antonyms": [
-      "sakht",
-      "kathor"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo chhoone mein soft ho"
-  },
-  {
-    "word": "garam",
-    "level": "H1",
-    "meaning": "Jiska temperature zyada ho",
-    "synonyms": [
-      "ushn",
-      "tapta"
-    ],
-    "antonyms": [
-      "thanda",
-      "sheetal"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska temperature zyada ho"
-  },
-  {
-    "word": "thanda",
-    "level": "H1",
-    "meaning": "Jiska temperature kam ho",
-    "synonyms": [
-      "sheetal",
-      "sard"
-    ],
-    "antonyms": [
-      "garam",
-      "tapta"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska temperature kam ho"
-  },
-  {
-    "word": "bhara",
-    "level": "H1",
-    "meaning": "Jisme jagah khaali na ho",
-    "synonyms": [
-      "poora",
-      "labrez"
-    ],
-    "antonyms": [
-      "khaali",
-      "rikta"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme jagah khaali na ho"
-  },
-  {
-    "word": "khaali",
-    "level": "H1",
-    "meaning": "Jisme kuch na ho",
-    "synonyms": [
-      "rikta",
-      "soon"
-    ],
-    "antonyms": [
-      "bhara",
-      "poora"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme kuch na ho"
-  },
-  {
-    "word": "khula",
-    "level": "H1",
-    "meaning": "Jo band na ho",
-    "synonyms": [
-      "mukt",
-      "open"
-    ],
-    "antonyms": [
-      "band",
-      "avaruddh"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo band na ho"
-  },
-  {
-    "word": "band",
-    "level": "H1",
-    "meaning": "Jo khula na ho",
-    "synonyms": [
-      "sealed",
-      "avaruddh"
-    ],
-    "antonyms": [
-      "khula",
-      "mukt"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo khula na ho"
-  },
-  {
-    "word": "geela",
-    "level": "H1",
-    "meaning": "Jisme paani ya nami ho",
-    "synonyms": [
-      "nam",
-      "tar"
-    ],
-    "antonyms": [
-      "sukha",
-      "khushk"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme paani ya nami ho"
-  },
-  {
-    "word": "sukha",
-    "level": "H1",
-    "meaning": "Jisme nami ya paani na ho",
-    "synonyms": [
-      "khushk",
-      "rookha"
-    ],
-    "antonyms": [
-      "geela",
-      "nam"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme nami ya paani na ho"
-  },
-  {
-    "word": "meetha",
-    "level": "H1",
-    "meaning": "Jiska taste sugar jaisa ho",
-    "synonyms": [
-      "madhur",
-      "shakkar-jaisa"
-    ],
-    "antonyms": [
-      "kadwa",
-      "talkh"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska taste sugar jaisa ho"
-  },
-  {
-    "word": "kadwa",
-    "level": "H1",
-    "meaning": "Jiska taste meetha na ho",
-    "synonyms": [
-      "talkh",
-      "karwa"
-    ],
-    "antonyms": [
-      "meetha",
-      "madhur"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska taste meetha na ho"
-  },
-  {
-    "word": "teekha",
-    "level": "H1",
-    "meaning": "Jiska taste spicy ho",
-    "synonyms": [
-      "chatpata",
-      "masaledaar"
-    ],
-    "antonyms": [
-      "feeka",
-      "saada"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska taste spicy ho"
-  },
-  {
-    "word": "feeka",
-    "level": "H1",
-    "meaning": "Jisme taste ya rang kam ho",
-    "synonyms": [
-      "saada",
-      "be-rang"
-    ],
-    "antonyms": [
-      "chatpata",
-      "teekha"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme taste ya rang kam ho"
-  },
-  {
-    "word": "sundar",
-    "level": "H1",
-    "meaning": "Jo dekhne mein achha lage",
-    "synonyms": [
-      "khoobsurat",
-      "haseen"
-    ],
-    "antonyms": [
-      "badsoorat",
-      "bhadda"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo dekhne mein achha lage"
-  },
-  {
-    "word": "badsoorat",
-    "level": "H1",
-    "meaning": "Jo dekhne mein achha na lage",
-    "synonyms": [
-      "bhadda",
-      "kuroop"
-    ],
-    "antonyms": [
-      "sundar",
-      "khoobsurat"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo dekhne mein achha na lage"
-  },
-  {
-    "word": "lamba",
-    "level": "H1",
-    "meaning": "Jiski length ya duration zyada ho",
-    "synonyms": [
-      "dirgh",
-      "vistaarit"
-    ],
-    "antonyms": [
-      "chhota",
-      "laghu"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski length ya duration zyada ho"
-  },
-  {
-    "word": "chhota",
-    "level": "H1",
-    "meaning": "Jiska size ya length kam ho",
-    "synonyms": [
-      "laghu",
-      "nanha"
-    ],
-    "antonyms": [
-      "lamba",
-      "vishaal"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska size ya length kam ho"
-  },
-  {
-    "word": "bhaari",
-    "level": "H1",
-    "meaning": "Jiska wazan zyada ho",
-    "synonyms": [
-      "wazni",
-      "bojhil"
-    ],
-    "antonyms": [
-      "halka",
-      "halka-phulka"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska wazan zyada ho"
-  },
-  {
-    "word": "halka",
-    "level": "H1",
-    "meaning": "Jiska wazan ya intensity kam ho",
-    "synonyms": [
-      "kam-wazan",
-      "mand"
-    ],
-    "antonyms": [
-      "bhaari",
-      "wazni"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska wazan ya intensity kam ho"
-  },
-  {
-    "word": "saadhaaran",
-    "level": "H1",
-    "meaning": "Jo aam ho aur khaas na ho",
-    "synonyms": [
-      "aam",
-      "mamooli"
-    ],
-    "antonyms": [
-      "khaas",
-      "asadhaaran"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo aam ho aur khaas na ho"
-  },
-  {
-    "word": "khaas",
-    "level": "H1",
-    "meaning": "Jo aam se alag ya important ho",
-    "synonyms": [
-      "vishesh",
-      "anokha"
-    ],
-    "antonyms": [
-      "mamooli",
-      "aam"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo aam se alag ya important ho"
-  },
-  {
-    "word": "seedha",
-    "level": "H1",
-    "meaning": "Jo tedha na ho ya simple ho",
-    "synonyms": [
-      "saral",
-      "saaf"
-    ],
-    "antonyms": [
-      "tedha",
-      "pechida"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo tedha na ho ya simple ho"
-  },
-  {
-    "word": "tedha",
-    "level": "H1",
-    "meaning": "Jo seedha na ho",
-    "synonyms": [
-      "tircha",
-      "vakra"
-    ],
-    "antonyms": [
-      "seedha",
-      "saral"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo seedha na ho"
-  },
-  {
-    "word": "poora",
-    "level": "H1",
-    "meaning": "Jisme koi hissa baaki na ho",
-    "synonyms": [
-      "mukammal",
-      "sampoorn"
-    ],
-    "antonyms": [
-      "adhura",
-      "apoorna"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme koi hissa baaki na ho"
-  },
-  {
-    "word": "adhura",
-    "level": "H1",
-    "meaning": "Jiska kuch hissa baaki ho",
-    "synonyms": [
-      "apoorna",
-      "na-mukammal"
-    ],
-    "antonyms": [
-      "poora",
-      "mukammal"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska kuch hissa baaki ho"
-  },
-  {
-    "word": "khush",
-    "level": "H1",
-    "meaning": "Jiske mann mein khushi ho",
-    "synonyms": [
-      "prasann",
-      "aanandit"
-    ],
-    "antonyms": [
-      "udaas",
-      "dukhi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiske mann mein khushi ho"
-  },
-  {
-    "word": "udaas",
-    "level": "H1",
-    "meaning": "Jiska mann khush na ho",
-    "synonyms": [
-      "dukhi",
-      "mayoos"
-    ],
-    "antonyms": [
-      "khush",
-      "prasann"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska mann khush na ho"
-  },
-  {
-    "word": "shaant",
-    "level": "H1",
-    "meaning": "Jahan shor ya gussa na ho",
-    "synonyms": [
-      "sukoon-bhara",
-      "sthir"
-    ],
-    "antonyms": [
-      "ashant",
-      "bechain"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jahan shor ya gussa na ho"
-  },
-  {
-    "word": "samajhdaar",
-    "level": "H2",
-    "meaning": "Jo soch-samajhkar achhe faisle le",
-    "synonyms": [
-      "aqalmand",
-      "viveki"
-    ],
-    "antonyms": [
-      "naasamajh",
-      "bewakoof"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo soch-samajhkar achhe faisle le"
-  },
-  {
-    "word": "laaparwah",
-    "level": "H2",
-    "meaning": "Jo zaroori baaton par dhyaan na de",
-    "synonyms": [
-      "beparwah",
-      "careless"
-    ],
-    "antonyms": [
-      "satark",
-      "zimmedaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo zaroori baaton par dhyaan na de"
-  },
-  {
-    "word": "zimmedaar",
-    "level": "H2",
-    "meaning": "Jo apne kaam ki zimmedari le",
-    "synonyms": [
-      "uttardayi",
-      "accountable"
-    ],
-    "antonyms": [
-      "laaparwah",
-      "gair-zimmedaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo apne kaam ki zimmedari le"
-  },
-  {
-    "word": "mehnati",
-    "level": "H2",
-    "meaning": "Jo lagan se kaam kare",
-    "synonyms": [
-      "parishrami",
-      "hardworking"
-    ],
-    "antonyms": [
-      "aalsi",
-      "sust"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo lagan se kaam kare"
-  },
-  {
-    "word": "aalsi",
-    "level": "H2",
-    "meaning": "Jo kaam karne se bache ya taal-matol kare",
-    "synonyms": [
-      "sust",
-      "kaamchor"
-    ],
-    "antonyms": [
-      "mehnati",
-      "sakriya"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kaam karne se bache ya taal-matol kare"
-  },
-  {
-    "word": "imaandaar",
-    "level": "H2",
-    "meaning": "Jo sach bole aur dhokha na de",
-    "synonyms": [
-      "sachcha",
-      "nek"
-    ],
-    "antonyms": [
-      "beimaan",
-      "dhokebaaz"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo sach bole aur dhokha na de"
-  },
-  {
-    "word": "beimaan",
-    "level": "H2",
-    "meaning": "Jo dhokha de ya galat tareeke se fayda uthaye",
-    "synonyms": [
-      "dhokebaaz",
-      "kapati"
-    ],
-    "antonyms": [
-      "imaandaar",
-      "sachcha"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo dhokha de ya galat tareeke se fayda uthaye"
-  },
-  {
-    "word": "hoshiyaar",
-    "level": "H2",
-    "meaning": "Jo jaldi samjhe aur achhi soch rakhe",
-    "synonyms": [
-      "tez-dimaag",
-      "chatur"
-    ],
-    "antonyms": [
-      "mand-buddhi",
-      "naasamajh"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo jaldi samjhe aur achhi soch rakhe"
-  },
-  {
-    "word": "naraaz",
-    "level": "H2",
-    "meaning": "Jab kisi ki baat se bura lage",
-    "synonyms": [
-      "khafa",
-      "rootha"
-    ],
-    "antonyms": [
-      "raazi",
-      "khush"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jab kisi ki baat se bura lage"
-  },
-  {
-    "word": "hairaan",
-    "level": "H2",
-    "meaning": "Jab kuch dekhkar achambha ho",
-    "synonyms": [
-      "chakit",
-      "dang"
-    ],
-    "antonyms": [
-      "aashvast",
-      "beparwah"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jab kuch dekhkar achambha ho"
+    "antonyms": [],
+    "scene": "Kisi activity mein naye logon ko shaamil karne ka tareeka batao."
   },
   {
     "word": "pareshan",
-    "level": "H2",
-    "meaning": "Jab koi baat chinta ya uljhan de",
+    "level": "H1",
+    "meaning": "Jab mann mein tension ya chinta ho",
     "synonyms": [
-      "chintit",
-      "bechain"
+      "fikar-mand"
     ],
-    "antonyms": [
-      "nishchint",
-      "pur-sukoon"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jab koi baat chinta ya uljhan de"
+    "antonyms": [],
+    "scene": "Jab tum pareshan hote ho to kis se baat karte ho?"
   },
   {
-    "word": "nishchint",
-    "level": "H2",
-    "meaning": "Jiske mann mein chinta na ho",
+    "word": "hairaan",
+    "level": "H1",
+    "meaning": "Kisi anokhi baat se chauk jaana",
     "synonyms": [
-      "befikr",
-      "aashvast"
+      "achambhit"
     ],
-    "antonyms": [
-      "pareshan",
-      "chintit"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiske mann mein chinta na ho"
+    "antonyms": [],
+    "scene": "Aisi baat batao jisne tumhe haal hi mein hairaan kiya."
   },
   {
-    "word": "munasib",
-    "level": "H2",
-    "meaning": "Jo situation ke hisaab se theek ho",
+    "word": "naraaz",
+    "level": "H1",
+    "meaning": "Kisi baat se khush na hona",
     "synonyms": [
-      "uchit",
-      "theek"
+      "khafa"
     ],
-    "antonyms": [
-      "na-munasib",
-      "beja"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo situation ke hisaab se theek ho"
+    "antonyms": [],
+    "scene": "Batao ki dost naraaz ho to tum use kaise manaoge."
   },
   {
-    "word": "na-munasib",
-    "level": "H2",
-    "meaning": "Jo situation ke hisaab se theek na ho",
+    "word": "zaroor",
+    "level": "H1",
+    "meaning": "Pakka ya nishchit roop se",
     "synonyms": [
-      "anuchit",
-      "beja"
+      "pakka"
     ],
-    "antonyms": [
-      "munasib",
-      "uchit"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo situation ke hisaab se theek na ho"
+    "antonyms": [],
+    "scene": "Kisi ko batao ki tum kis kaam mein zaroor madad karoge."
   },
   {
-    "word": "kaabil",
-    "level": "H2",
-    "meaning": "Jisme kisi kaam ki yogyata ho",
+    "word": "waqt",
+    "level": "H1",
+    "meaning": "Samay ya kisi kaam ke liye milne wala time",
     "synonyms": [
-      "yogya",
-      "laayak"
+      "samay"
     ],
-    "antonyms": [
-      "naakaabil",
-      "ayogya"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme kisi kaam ki yogyata ho"
+    "antonyms": [],
+    "scene": "Apne waqt ka behtar istemaal karne ka ek tareeka batao."
   },
   {
-    "word": "naakaabil",
-    "level": "H2",
-    "meaning": "Jisme zaroori yogyata na ho",
+    "word": "baat",
+    "level": "H1",
+    "meaning": "Kehne, sochne ya discuss karne wali cheez",
     "synonyms": [
-      "ayogya",
-      "aksham"
+      "charcha"
     ],
-    "antonyms": [
-      "kaabil",
-      "yogya"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme zaroori yogyata na ho"
+    "antonyms": [],
+    "scene": "Kisi aisi baat ka zikr karo jo tum apne dost se discuss karna chahte ho."
   },
   {
-    "word": "kaamyab",
-    "level": "H2",
-    "meaning": "Jo apna maqsad haasil kar le",
+    "word": "khud",
+    "level": "H1",
+    "meaning": "Apne aap, kisi doosre ke bajaye",
     "synonyms": [
-      "safal",
-      "kamyab"
+      "apne aap"
     ],
-    "antonyms": [
-      "naakaam",
-      "asafal"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo apna maqsad haasil kar le"
+    "antonyms": [],
+    "scene": "Kisi aise kaam ka zikr karo jo tum khud karna pasand karte ho."
   },
   {
-    "word": "naakaam",
-    "level": "H2",
-    "meaning": "Jo apne maqsad mein safal na ho",
+    "word": "saath",
+    "level": "H1",
+    "meaning": "Kisi ke sang ya kisi cheez ke saath",
     "synonyms": [
-      "asafal",
-      "vifal"
+      "sang"
     ],
-    "antonyms": [
-      "kaamyab",
-      "safal"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo apne maqsad mein safal na ho"
+    "antonyms": [],
+    "scene": "Batao ki tum apne doston ke saath waqt kaise bitate ho."
   },
   {
-    "word": "santulit",
-    "level": "H2",
-    "meaning": "Jisme alag cheezon ka theek balance ho",
+    "word": "thoda",
+    "level": "H1",
+    "meaning": "Kam matra mein, zyada nahi",
     "synonyms": [
-      "balanced",
-      "samta-bhara"
+      "zara"
     ],
-    "antonyms": [
-      "asantulit",
-      "ek-tarfa"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme alag cheezon ka theek balance ho"
+    "antonyms": [],
+    "scene": "Kisi cheez ke baare mein batao jise tum thoda aur seekhna chahte ho."
   },
   {
-    "word": "asantulit",
+    "word": "tajurba",
     "level": "H2",
-    "meaning": "Jisme zaroori balance na ho",
+    "meaning": "Kisi kaam ko karke ya dekhkar mili samajh",
     "synonyms": [
-      "be-tarteeb",
-      "asam"
+      "anubhav"
     ],
-    "antonyms": [
-      "santulit",
-      "balanced"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme zaroori balance na ho"
+    "antonyms": [],
+    "scene": "Kisi naye tajurbe se tumne kya seekha?"
   },
   {
-    "word": "sahaj",
+    "word": "nazariya",
     "level": "H2",
-    "meaning": "Jo bina banawat ke natural aur aasaan lage",
+    "meaning": "Kisi cheez ko dekhne ya samajhne ka apna tareeka",
     "synonyms": [
-      "swabhavik",
-      "natural"
+      "soch"
     ],
-    "antonyms": [
-      "banawati",
-      "asahaj"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo bina banawat ke natural aur aasaan lage"
+    "antonyms": [],
+    "scene": "Ek hi situation ko do log alag nazariye se kaise dekh sakte hain?"
   },
   {
-    "word": "banawati",
+    "word": "rawaiya",
     "level": "H2",
-    "meaning": "Jo asli ya natural na lage",
+    "meaning": "Doosron ke saath pesh aane ka tareeka",
     "synonyms": [
-      "dikhawati",
-      "kritrim"
+      "bartav"
     ],
-    "antonyms": [
-      "sahaj",
-      "asli"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo asli ya natural na lage"
+    "antonyms": [],
+    "scene": "Achhe rawaiye ki ek misaal do."
   },
   {
-    "word": "asahaj",
+    "word": "bartav",
     "level": "H2",
-    "meaning": "Jo natural ya comfortable na lage",
+    "meaning": "Logon ke saath behave karne ka tareeka",
     "synonyms": [
-      "ajeeb",
-      "be-sahaj"
+      "vyavhaar"
     ],
-    "antonyms": [
-      "sahaj",
-      "swabhavik"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo natural ya comfortable na lage"
+    "antonyms": [],
+    "scene": "Kisi public place par achhe bartav ka example do."
   },
   {
-    "word": "sanjeeda",
+    "word": "zimmedari",
     "level": "H2",
-    "meaning": "Jo baat ko gambhirta se le",
+    "meaning": "Kisi kaam ko sambhalne aur poora karne ka farz",
     "synonyms": [
-      "gambhir",
-      "sanjida"
+      "farz"
     ],
-    "antonyms": [
-      "gair-sanjeeda",
-      "laaparwah"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo baat ko gambhirta se le"
+    "antonyms": [],
+    "scene": "Ghar ya college ki ek zimmedari batao jo tum sambhalte ho."
   },
   {
-    "word": "gair-sanjeeda",
+    "word": "laaparwahi",
     "level": "H2",
-    "meaning": "Jo kisi maamle ko gambhirta se na le",
+    "meaning": "Zaroori baat par dhyaan na dena",
     "synonyms": [
-      "laaparwah",
-      "bachkana"
+      "be-dhyaani"
     ],
     "antonyms": [
-      "sanjeeda",
-      "gambhir"
+      "ehtiyaat"
     ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kisi maamle ko gambhirta se na le"
+    "scene": "Laaparwahi ki wajah se hone wali ek aam problem samjhao."
   },
   {
-    "word": "sabr-daar",
+    "word": "ehtiyaat",
     "level": "H2",
-    "meaning": "Jo intezaar mein shaant reh sake",
+    "meaning": "Nuksaan ya galti se bachne ke liye pehle se dhyaan",
     "synonyms": [
-      "dhairyavaan",
-      "sabr wala"
+      "savdhaani"
     ],
     "antonyms": [
-      "be-sabr",
-      "adhir"
+      "laaparwahi"
     ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo intezaar mein shaant reh sake"
+    "scene": "Safar karte waqt kaunsi ehtiyaat rakhni chahiye?"
   },
   {
-    "word": "be-sabr",
+    "word": "uljhan",
     "level": "H2",
-    "meaning": "Jo deri bardasht na kar sake",
+    "meaning": "Jab samajh na aaye ki kya karna ya maanna hai",
     "synonyms": [
-      "adhir",
-      "utawla"
+      "duvidha"
     ],
-    "antonyms": [
-      "sabr-daar",
-      "dhairyavaan"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo deri bardasht na kar sake"
+    "antonyms": [],
+    "scene": "Kisi aisi uljhan ka zikr karo jiska tumne hal nikala."
   },
   {
-    "word": "uljha",
+    "word": "andaaza",
     "level": "H2",
-    "meaning": "Jisme clarity na ho ya jo samajhna mushkil ho",
+    "meaning": "Adhoori jaankari se lagaya gaya estimate",
     "synonyms": [
-      "pechida",
-      "bhramit"
+      "anumaan"
     ],
-    "antonyms": [
-      "suljha",
-      "spasht"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme clarity na ho ya jo samajhna mushkil ho"
+    "antonyms": [],
+    "scene": "Bina ghadi dekhe waqt ka andaaza lagane ka example do."
   },
   {
-    "word": "suljha",
+    "word": "iraada",
     "level": "H2",
-    "meaning": "Jo clear aur samajhne mein aasaan ho",
+    "meaning": "Kuch karne ka mann ya plan",
     "synonyms": [
-      "spasht",
-      "seedha"
+      "mansha"
     ],
-    "antonyms": [
-      "uljha",
-      "pechida"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo clear aur samajhne mein aasaan ho"
+    "antonyms": [],
+    "scene": "Apna ek aisa iraada batao jise tum poora karna chahte ho."
   },
   {
-    "word": "asardaar",
+    "word": "intezar",
     "level": "H2",
-    "meaning": "Jo strong ya achha effect chhode",
+    "meaning": "Kisi ke aane ya kuch hone tak rukna",
     "synonyms": [
-      "prabhavi",
-      "kaargar"
+      "prateeksha"
     ],
-    "antonyms": [
-      "be-asar",
-      "kamzor"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo strong ya achha effect chhode"
+    "antonyms": [],
+    "scene": "Aakhri baar kis cheez ka intezar karna pada?"
   },
   {
-    "word": "be-asar",
+    "word": "nateeja",
     "level": "H2",
-    "meaning": "Jiska koi khaas effect na ho",
+    "meaning": "Kisi kaam ya koshish ka final result",
     "synonyms": [
-      "nishprabhav",
-      "aprabhavi"
+      "parinaam"
     ],
-    "antonyms": [
-      "asardaar",
-      "prabhavi"
+    "antonyms": [],
+    "scene": "Koshish aur nateeje ke beech ka rishta samjhao."
+  },
+  {
+    "word": "asar",
+    "level": "H2",
+    "meaning": "Kisi baat ya cheez ka padne wala effect",
+    "synonyms": [
+      "prabhav"
     ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska koi khaas effect na ho"
+    "antonyms": [],
+    "scene": "Social media ka rozmarra ki zindagi par kya asar padta hai?"
+  },
+  {
+    "word": "faayda",
+    "level": "H2",
+    "meaning": "Kisi cheez se milne wala benefit",
+    "synonyms": [
+      "laabh"
+    ],
+    "antonyms": [],
+    "scene": "Online padhai ka ek faayda batao."
+  },
+  {
+    "word": "nuksaan",
+    "level": "H2",
+    "meaning": "Kisi cheez se hone wali haani ya loss",
+    "synonyms": [
+      "ghata"
+    ],
+    "antonyms": [],
+    "scene": "Late sone ka ek nuksaan batao."
+  },
+  {
+    "word": "samjhauta",
+    "level": "H2",
+    "meaning": "Dono taraf se kuch maan kar beech ka raasta nikalna",
+    "synonyms": [
+      "sulah"
+    ],
+    "antonyms": [],
+    "scene": "Doston ke beech kisi plan par samjhauta kaise ho sakta hai?"
+  },
+  {
+    "word": "inkaar",
+    "level": "H2",
+    "meaning": "Kisi request ya baat ko na maanna",
+    "synonyms": [
+      "mana karna"
+    ],
+    "antonyms": [],
+    "scene": "Agar tum kisi invitation ko accept nahi kar sakte to inkaar kaise karoge?"
+  },
+  {
+    "word": "manzoor",
+    "level": "H2",
+    "meaning": "Kisi baat ko accept kar lena",
+    "synonyms": [
+      "sweekar"
+    ],
+    "antonyms": [],
+    "scene": "Kisi plan ko manzoor karne se pehle tum kya check karte ho?"
+  },
+  {
+    "word": "shikayat",
+    "level": "H2",
+    "meaning": "Kisi problem ya na-insaafi ke baare mein kehna",
+    "synonyms": [
+      "gila"
+    ],
+    "antonyms": [],
+    "scene": "Customer service se shikayat karne ki ek situation batao."
+  },
+  {
+    "word": "sifarish",
+    "level": "H2",
+    "meaning": "Kisi ko ya kisi cheez ko recommend karna",
+    "synonyms": [
+      "recommendation"
+    ],
+    "antonyms": [],
+    "scene": "Kisi dost ko movie ya book ki sifarish karo."
+  },
+  {
+    "word": "tarteeb",
+    "level": "H2",
+    "meaning": "Cheezon ko sahi order mein rakhna",
+    "synonyms": [
+      "kram"
+    ],
+    "antonyms": [],
+    "scene": "Apne kaam ko tarteeb se karne ka tareeka batao."
+  },
+  {
+    "word": "silsila",
+    "level": "H2",
+    "meaning": "Ek ke baad ek judi hui ghatna ya baat",
+    "synonyms": [
+      "kram"
+    ],
+    "antonyms": [],
+    "scene": "Kisi series ya event ka silsila samjhao."
+  },
+  {
+    "word": "rawani",
+    "level": "H2",
+    "meaning": "Bina rukawat ke aasani se chalna ya bolna",
+    "synonyms": [
+      "flow"
+    ],
+    "antonyms": [],
+    "scene": "Kisi language mein rawani lane ke liye tum kya karoge?"
+  },
+  {
+    "word": "raahat",
+    "level": "H2",
+    "meaning": "Tension ya takleef kam hone par milne wala aaraam",
+    "synonyms": [
+      "sukoon"
+    ],
+    "antonyms": [],
+    "scene": "Kisi mushkil ke khatam hone par mili raahat ka zikr karo."
+  },
+  {
+    "word": "majboori",
+    "level": "H2",
+    "meaning": "Aisi situation jahan choice bahut kam ho",
+    "synonyms": [
+      "bebasi"
+    ],
+    "antonyms": [],
+    "scene": "Kisi ko samjhao ki tum majboori mein plan kyun badal rahe ho."
+  },
+  {
+    "word": "ikhtiyaar",
+    "level": "H2",
+    "meaning": "Kisi faisle ya kaam par apna control hona",
+    "synonyms": [
+      "adhikaar"
+    ],
+    "antonyms": [],
+    "scene": "Apni zindagi ke kis faisle par tumhara poora ikhtiyaar hai?"
   },
   {
     "word": "bharosemand",
     "level": "H2",
-    "meaning": "Jis par bharosa kiya ja sake",
+    "meaning": "Jis par yakeen karke kaam chhoda ja sake",
     "synonyms": [
-      "vishwasniya",
-      "pramaanik"
-    ],
-    "antonyms": [
-      "avishwasniya",
-      "dhokebaaz"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jis par bharosa kiya ja sake"
-  },
-  {
-    "word": "avishwasniya",
-    "level": "H2",
-    "meaning": "Jis par bharosa karna mushkil ho",
-    "synonyms": [
-      "mashkook",
-      "be-bharosa"
-    ],
-    "antonyms": [
-      "bharosemand",
       "vishwasniya"
     ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jis par bharosa karna mushkil ho"
+    "antonyms": [],
+    "scene": "Ek bharosemand dost ki do qualities batao."
   },
   {
-    "word": "khudgarz",
+    "word": "kaabil",
     "level": "H2",
-    "meaning": "Jo sirf apne fayde ke baare mein soche",
+    "meaning": "Jo kisi kaam ko achhe se karne ki ability rakhta ho",
     "synonyms": [
-      "swarthi",
-      "matlabi"
+      "layak"
     ],
-    "antonyms": [
-      "nisswarth",
-      "paropkaari"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo sirf apne fayde ke baare mein soche"
+    "antonyms": [],
+    "scene": "Kisi job ke liye kaabil hone ka matlab samjhao."
   },
   {
-    "word": "nisswarth",
+    "word": "mehnat",
     "level": "H2",
-    "meaning": "Jo bina apne fayde ke doosron ki madad kare",
+    "meaning": "Kisi kaam ke liye lagaya gaya effort",
     "synonyms": [
-      "nishkaam",
-      "paropkaari"
+      "parishram"
     ],
-    "antonyms": [
-      "khudgarz",
-      "swarthi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo bina apne fayde ke doosron ki madad kare"
+    "antonyms": [],
+    "scene": "Mehnat aur smart work mein tum kya farq dekhte ho?"
   },
   {
-    "word": "paripakv",
+    "word": "lagan",
     "level": "H2",
-    "meaning": "Jiski soch aur vyavhaar mature ho",
+    "meaning": "Kisi kaam ko dil se aur lagataar karne ka jazba",
     "synonyms": [
-      "pukhta",
-      "samajhdaar"
+      "junoon"
     ],
-    "antonyms": [
-      "aparipakv",
-      "bachkana"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski soch aur vyavhaar mature ho"
+    "antonyms": [],
+    "scene": "Kisi skill ko seekhne mein lagan kyun zaroori hai?"
   },
   {
-    "word": "aparipakv",
+    "word": "dhyaan",
     "level": "H2",
-    "meaning": "Jiski soch ya vyavhaar mature na ho",
+    "meaning": "Kisi cheez par mann lagana",
     "synonyms": [
-      "bachkana",
-      "naasamajh"
+      "tawajjoh"
     ],
-    "antonyms": [
-      "paripakv",
-      "pukhta"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski soch ya vyavhaar mature na ho"
+    "antonyms": [],
+    "scene": "Padhai ke waqt dhyaan banaye rakhne ka tareeka batao."
   },
   {
-    "word": "pukhta",
+    "word": "tawajjoh",
     "level": "H2",
-    "meaning": "Jo mazboot ya achhi tarah socha hua ho",
+    "meaning": "Kisi baat par khaas dhyaan dena",
     "synonyms": [
-      "thos",
-      "mazboot"
+      "dhyaan"
     ],
-    "antonyms": [
-      "kachcha",
-      "kamzor"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo mazboot ya achhi tarah socha hua ho"
+    "antonyms": [],
+    "scene": "Kisi se baat karte waqt tawajjoh dikhane ka tareeka batao."
   },
   {
-    "word": "thos",
+    "word": "tanaav",
     "level": "H2",
-    "meaning": "Jo mazboot ho ya jiske peeche evidence ho",
+    "meaning": "Zyada pressure ya stress mehsoos hona",
     "synonyms": [
-      "pukhta",
-      "mazboot"
+      "stress"
     ],
-    "antonyms": [
-      "khokhla",
-      "kamzor"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo mazboot ho ya jiske peeche evidence ho"
+    "antonyms": [],
+    "scene": "Tanaav kam karne ke liye tum kya karte ho?"
   },
   {
-    "word": "khokhla",
+    "word": "jhijhak",
     "level": "H2",
-    "meaning": "Jisme asli mazbooti ya gehraai na ho",
+    "meaning": "Kuch kehne ya karne se pehle hone wali hesitation",
     "synonyms": [
-      "be-asar",
-      "khali"
+      "hichkichahat"
     ],
-    "antonyms": [
-      "thos",
-      "mazboot"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme asli mazbooti ya gehraai na ho"
+    "antonyms": [],
+    "scene": "Naye logon se milte waqt jhijhak kaise door karoge?"
   },
   {
-    "word": "dilkash",
+    "word": "hichkichana",
     "level": "H2",
-    "meaning": "Jo dekhne ya sunne mein bahut achha lage",
+    "meaning": "Kuch karne ya kehne mein rukna kyunki mann poora sure na ho",
     "synonyms": [
-      "aakarshak",
-      "manmohak"
+      "jhijhakna"
     ],
-    "antonyms": [
-      "be-akarshak",
-      "feeka"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo dekhne ya sunne mein bahut achha lage"
+    "antonyms": [],
+    "scene": "Kisi situation ka example do jahan tum pehle hichkichaye."
   },
   {
-    "word": "manmohak",
+    "word": "suljhana",
     "level": "H2",
-    "meaning": "Jo apni khoobsurti se mann jeet le",
+    "meaning": "Kisi mushkil ya uljhe hue maamle ko samajhkar theek karna",
     "synonyms": [
-      "dilkash",
-      "aakarshak"
+      "hal karna"
     ],
-    "antonyms": [
-      "badsoorat",
-      "be-akarshak"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo apni khoobsurti se mann jeet le"
+    "antonyms": [],
+    "scene": "Doston ke beech misunderstanding ko kaise suljhaoge?"
   },
   {
-    "word": "dilchasp",
+    "word": "bigadna",
     "level": "H2",
-    "meaning": "Jisme interest bana rahe",
+    "meaning": "Haalaat ya cheez ka pehle se kharab ho jaana",
     "synonyms": [
-      "majedaar",
-      "rochak"
+      "kharab hona"
     ],
-    "antonyms": [
-      "ubaau",
-      "neeras"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme interest bana rahe"
+    "antonyms": [],
+    "scene": "Ek aisi aadat batao jo routine bigaad sakti hai."
   },
   {
-    "word": "ubaau",
+    "word": "sudharna",
     "level": "H2",
-    "meaning": "Jisme interest ya excitement na ho",
+    "meaning": "Kisi cheez ko pehle se behtar banana",
     "synonyms": [
-      "boring",
-      "neeras"
+      "behtar karna"
     ],
-    "antonyms": [
-      "dilchasp",
-      "rochak"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme interest ya excitement na ho"
+    "antonyms": [],
+    "scene": "Apne communication ko sudharne ke liye kya karoge?"
   },
   {
-    "word": "sargarm",
+    "word": "nibhana",
     "level": "H2",
-    "meaning": "Jo kisi kaam mein actively laga ho",
+    "meaning": "Rishte ya zimmedari ko imaandari se jaari rakhna",
     "synonyms": [
-      "sakriya",
-      "active"
+      "poora karna"
     ],
-    "antonyms": [
-      "nishkriya",
-      "sust"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kisi kaam mein actively laga ho"
+    "antonyms": [],
+    "scene": "Dosti nibhaane ke liye kya zaroori hai?"
   },
   {
-    "word": "nishkriya",
+    "word": "jhelna",
     "level": "H2",
-    "meaning": "Jo active na ho ya hissa na le",
+    "meaning": "Mushkil ya takleef ko sehna",
     "synonyms": [
-      "sust",
-      "be-kaar"
+      "bardasht karna"
     ],
-    "antonyms": [
-      "sargarm",
-      "sakriya"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo active na ho ya hissa na le"
+    "antonyms": [],
+    "scene": "Kisi difficult day ko tumne kaise jhela?"
   },
   {
-    "word": "pragatishil",
+    "word": "bardasht",
     "level": "H2",
-    "meaning": "Jo behtari aur naye badlav ko apnaye",
+    "meaning": "Takleef ya buri baat ko seh paana",
     "synonyms": [
-      "vikasheel",
-      "aage-badhne-wala"
+      "sahna"
     ],
-    "antonyms": [
-      "pichhda",
-      "rudhivaadi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo behtari aur naye badlav ko apnaye"
+    "antonyms": [],
+    "scene": "Aisi kaunsi cheez hai jo tum bilkul bardasht nahi kar sakte?"
   },
   {
-    "word": "rudhivaadi",
+    "word": "takraar",
     "level": "H2",
-    "meaning": "Jo purani soch ya parampara se juda ho",
+    "meaning": "Do logon ke beech baar-baar behas ya jhagda",
     "synonyms": [
-      "paramparavaadi",
-      "conservative"
+      "bahas"
     ],
-    "antonyms": [
-      "pragatishil",
-      "navachar-priya"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo purani soch ya parampara se juda ho"
+    "antonyms": [],
+    "scene": "Chhoti si baat par takraar hone se kaise bacha ja sakta hai?"
   },
   {
-    "word": "niyamit",
+    "word": "bahana",
     "level": "H2",
-    "meaning": "Jo fixed routine ya schedule ke mutabik ho",
+    "meaning": "Asli wajah chhupane ke liye banayi gayi baat",
     "synonyms": [
-      "regular",
-      "paband"
+      "excuse"
     ],
-    "antonyms": [
-      "aniyamit",
-      "be-tarteeb"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo fixed routine ya schedule ke mutabik ho"
+    "antonyms": [],
+    "scene": "Ek aam bahana batao jo log late hone par dete hain."
   },
   {
-    "word": "aniyamit",
+    "word": "dikhawa",
     "level": "H2",
-    "meaning": "Jo fixed routine ya schedule mein na ho",
+    "meaning": "Asli haalat se zyada ya alag dikhne ki koshish",
     "synonyms": [
-      "be-tarteeb",
-      "irregular"
+      "show-off"
     ],
-    "antonyms": [
-      "niyamit",
-      "regular"
+    "antonyms": [],
+    "scene": "Social media par dikhawa karne ka ek example do."
+  },
+  {
+    "word": "saadgi",
+    "level": "H2",
+    "meaning": "Bina extra dikhave ke simple hona",
+    "synonyms": [
+      "sahajta"
     ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo fixed routine ya schedule mein na ho"
+    "antonyms": [],
+    "scene": "Rozmarra ki zindagi mein saadgi ka ek fayda batao."
+  },
+  {
+    "word": "raay",
+    "level": "H2",
+    "meaning": "Kisi maamle par apni soch ya opinion",
+    "synonyms": [
+      "mat"
+    ],
+    "antonyms": [],
+    "scene": "Kisi controversial topic par apni raay kaise rakhoge?"
+  },
+  {
+    "word": "mudda",
+    "level": "H2",
+    "meaning": "Woh khaas baat jis par discussion ya disagreement ho",
+    "synonyms": [
+      "masla"
+    ],
+    "antonyms": [],
+    "scene": "College ya office ka koi aam mudda batao."
+  },
+  {
+    "word": "masla",
+    "level": "H2",
+    "meaning": "Aisi baat jiska hal nikalna ho",
+    "synonyms": [
+      "samasya"
+    ],
+    "antonyms": [],
+    "scene": "Kisi chhote masle ko bada hone se pehle kaise suljhaoge?"
+  },
+  {
+    "word": "hal",
+    "level": "H2",
+    "meaning": "Kisi problem ko door karne ka tareeka",
+    "synonyms": [
+      "samadhan"
+    ],
+    "antonyms": [],
+    "scene": "Phone distraction ka practical hal batao."
+  },
+  {
+    "word": "sambhalna",
+    "level": "H2",
+    "meaning": "Kisi mushkil situation ya zimmedari ko theek se manage karna",
+    "synonyms": [
+      "manage karna"
+    ],
+    "antonyms": [],
+    "scene": "Pressure mein kaam sambhalne ka apna tareeka batao."
+  },
+  {
+    "word": "ahmiyat",
+    "level": "H3",
+    "meaning": "Kisi cheez ka kitna mahatva ya value hai",
+    "synonyms": [
+      "mahatva"
+    ],
+    "antonyms": [],
+    "scene": "Apni zindagi mein waqt ki ahmiyat samjhao."
+  },
+  {
+    "word": "maqsad",
+    "level": "H3",
+    "meaning": "Kisi kaam ke peeche ka reason ya goal",
+    "synonyms": [
+      "uddeshya"
+    ],
+    "antonyms": [],
+    "scene": "Kisi skill ko seekhne ka tumhara maqsad kya hai?"
+  },
+  {
+    "word": "maamla",
+    "level": "H3",
+    "meaning": "Kisi khaas situation ya issue ki baat",
+    "synonyms": [
+      "mudda"
+    ],
+    "antonyms": [],
+    "scene": "Kisi dost ko poora maamla samjhaane ka example do."
+  },
+  {
+    "word": "munasib",
+    "level": "H3",
+    "meaning": "Jo situation ya zaroorat ke hisaab se theek ho",
+    "synonyms": [
+      "uchit"
+    ],
+    "antonyms": [],
+    "scene": "Kisi formal event ke liye munasib kapdon ka example do."
+  },
+  {
+    "word": "bemauka",
+    "level": "H3",
+    "meaning": "Jo galat waqt ya situation par ho",
+    "synonyms": [
+      "be-waqt"
+    ],
+    "antonyms": [],
+    "scene": "Aisi baat ka example do jo kisi mauke par bemauka lage."
+  },
+  {
+    "word": "laazmi",
+    "level": "H3",
+    "meaning": "Jo karna zaroori ho, jise chhoda na ja sake",
+    "synonyms": [
+      "anivarya"
+    ],
+    "antonyms": [],
+    "scene": "Kisi trip se pehle laazmi taiyaari kya hoti hai?"
+  },
+  {
+    "word": "optional",
+    "level": "H3",
+    "meaning": "Jo zaroori na ho, choice par depend kare",
+    "synonyms": [
+      "vaikalpik"
+    ],
+    "antonyms": [],
+    "scene": "Kisi course mein optional subject ka example do."
+  },
+  {
+    "word": "khami",
+    "level": "H3",
+    "meaning": "Kisi cheez ya plan ka kamzor pehlu",
+    "synonyms": [
+      "kami"
+    ],
+    "antonyms": [],
+    "scene": "Apne phone ya app ki ek khami batao."
+  },
+  {
+    "word": "khoobi",
+    "level": "H3",
+    "meaning": "Kisi insaan ya cheez ka achha pehlu",
+    "synonyms": [
+      "quality"
+    ],
+    "antonyms": [],
+    "scene": "Apne kisi dost ki ek khaas khoobi batao."
+  },
+  {
+    "word": "kabiliyat",
+    "level": "H3",
+    "meaning": "Kisi kaam ko karne ki natural ya seekhi hui ability",
+    "synonyms": [
+      "yogyata"
+    ],
+    "antonyms": [],
+    "scene": "Kabiliyat aur experience mein kya farq hai?"
+  },
+  {
+    "word": "maharat",
+    "level": "H3",
+    "meaning": "Kisi kaam ko bahut achhe se karne ka skill",
+    "synonyms": [
+      "nipunta"
+    ],
+    "antonyms": [],
+    "scene": "Kisi skill mein maharat haasil karne ke liye kya karna padta hai?"
+  },
+  {
+    "word": "guzarish",
+    "level": "H3",
+    "meaning": "Adab se ki gayi request",
+    "synonyms": [
+      "darkhwast"
+    ],
+    "antonyms": [],
+    "scene": "Kisi se madad maangte waqt guzarish kaise karoge?"
+  },
+  {
+    "word": "pechida",
+    "level": "H3",
+    "meaning": "Jo samajhne ya suljhane mein complicated ho",
+    "synonyms": [
+      "jatil"
+    ],
+    "antonyms": [],
+    "scene": "Kisi pechida situation ko simple shabdon mein samjhao."
+  },
+  {
+    "word": "uljha",
+    "level": "H3",
+    "meaning": "Jisme baatein ya steps clear na hon",
+    "synonyms": [
+      "confusing"
+    ],
+    "antonyms": [],
+    "scene": "Kisi uljhe hue plan ko clear karne ka tareeka batao."
+  },
+  {
+    "word": "suljha",
+    "level": "H3",
+    "meaning": "Jiski baat ya situation clear aur sorted ho",
+    "synonyms": [
+      "saaf"
+    ],
+    "antonyms": [],
+    "scene": "Ek suljhe hue insaan ki aadat batao."
+  },
+  {
+    "word": "wazeh",
+    "level": "H3",
+    "meaning": "Jo baat bilkul clear ho",
+    "synonyms": [
+      "saaf"
+    ],
+    "antonyms": [],
+    "scene": "Kisi instruction ko wazeh banane ke liye kya zaroori hai?"
+  },
+  {
+    "word": "unclear",
+    "level": "H3",
+    "meaning": "Jo saaf ya clearly samajh na aaye",
+    "synonyms": [
+      "aspasht"
+    ],
+    "antonyms": [],
+    "scene": "Ek unclear message se kya confusion ho sakta hai?"
+  },
+  {
+    "word": "be-wajah",
+    "level": "H3",
+    "meaning": "Jiske peeche koi sahi reason na ho",
+    "synonyms": [
+      "bina wajah"
+    ],
+    "antonyms": [],
+    "scene": "Be-wajah gussa karne se kya problem hoti hai?"
+  },
+  {
+    "word": "aakhirkaar",
+    "level": "H3",
+    "meaning": "Lambe intezar ya koshish ke baad",
+    "synonyms": [
+      "aakhir mein"
+    ],
+    "antonyms": [],
+    "scene": "Kisi goal ko aakhirkaar paane ka experience batao."
+  },
+  {
+    "word": "waqai",
+    "level": "H3",
+    "meaning": "Sach mein, haqeeqat mein",
+    "synonyms": [
+      "sachmuch"
+    ],
+    "antonyms": [],
+    "scene": "Kisi aisi cheez ka zikr karo jo waqai tumhare kaam aayi."
+  },
+  {
+    "word": "haqeeqat",
+    "level": "H3",
+    "meaning": "Jo sach mein maujood ya hua ho",
+    "synonyms": [
+      "sachchai"
+    ],
+    "antonyms": [],
+    "scene": "Online dikhne wali image aur haqeeqat mein kya farq ho sakta hai?"
+  },
+  {
+    "word": "afwaah",
+    "level": "H3",
+    "meaning": "Aisi khabar jo pakki tarah verify na hui ho",
+    "synonyms": [
+      "udti khabar"
+    ],
+    "antonyms": [],
+    "scene": "Afwaah share karne se pehle kya check karna chahiye?"
+  },
+  {
+    "word": "verify",
+    "level": "H3",
+    "meaning": "Kisi baat ya jaankari ko check karke confirm karna",
+    "synonyms": [
+      "tasdeeq karna"
+    ],
+    "antonyms": [],
+    "scene": "Kisi online news ko verify kaise karoge?"
+  },
+  {
+    "word": "bharam",
+    "level": "H3",
+    "meaning": "Galat yakeen ya misunderstanding",
+    "synonyms": [
+      "galatfehmi"
+    ],
+    "antonyms": [],
+    "scene": "Technology ko lekar ek aam bharam batao."
+  },
+  {
+    "word": "galatfehmi",
+    "level": "H3",
+    "meaning": "Kisi baat ko galat samajh lena",
+    "synonyms": [
+      "misunderstanding"
+    ],
+    "antonyms": [],
+    "scene": "Doston ke beech galatfehmi door karne ka tareeka batao."
+  },
+  {
+    "word": "samajhdaari",
+    "level": "H3",
+    "meaning": "Soch-samajhkar sahi tareeke se kaam karna",
+    "synonyms": [
+      "soojh-boojh"
+    ],
+    "antonyms": [],
+    "scene": "Paise kharch karne mein samajhdaari ka example do."
+  },
+  {
+    "word": "soojh-boojh",
+    "level": "H3",
+    "meaning": "Situation ko samajhkar sahi faisla lene ki ability",
+    "synonyms": [
+      "samajhdaari"
+    ],
+    "antonyms": [],
+    "scene": "Kisi mushkil waqt mein soojh-boojh kyun kaam aati hai?"
   },
   {
     "word": "doorandeshi",
     "level": "H3",
-    "meaning": "Jo aage ke natije pehle se soch sake",
+    "meaning": "Aage hone wali baat ka pehle se sochna",
     "synonyms": [
-      "soojh-boojh",
-      "foresight"
+      "aage ki soch"
     ],
-    "antonyms": [
-      "alpadrishti",
-      "naasamajhi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo aage ke natije pehle se soch sake"
+    "antonyms": [],
+    "scene": "Padhai ya career mein doorandeshi ka example do."
   },
   {
-    "word": "vyavaharik",
+    "word": "aatmanirbhar",
     "level": "H3",
-    "meaning": "Jo real life mein kaam aaye",
+    "meaning": "Apne kaam ke liye khud par depend karne wala",
     "synonyms": [
-      "amli",
-      "practical"
+      "self-reliant"
     ],
-    "antonyms": [
-      "avaastavik",
-      "saiddhantik"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo real life mein kaam aaye"
+    "antonyms": [],
+    "scene": "Student apni padhai mein aatmanirbhar kaise ban sakta hai?"
   },
   {
-    "word": "avaastavik",
+    "word": "par-nirbhar",
     "level": "H3",
-    "meaning": "Jo haqeeqat se match na kare",
+    "meaning": "Apne kaam ke liye doosron par depend rehna",
     "synonyms": [
-      "kalpanik",
-      "be-buniyaad"
+      "nirbhar"
     ],
-    "antonyms": [
-      "vyavaharik",
-      "haqeeqi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo haqeeqat se match na kare"
+    "antonyms": [],
+    "scene": "Zyada par-nirbhar hone se kya dikkat aa sakti hai?"
   },
   {
-    "word": "siddhantwadi",
+    "word": "na-insaafi",
     "level": "H3",
-    "meaning": "Jo apne principles par tika rahe",
+    "meaning": "Jab kisi ke saath barabari ya sahi bartav na ho",
     "synonyms": [
-      "adarshwadi",
-      "usool-pasand"
+      "anyay"
     ],
-    "antonyms": [
-      "maukaparast",
-      "samjhauta-pasand"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo apne principles par tika rahe"
+    "antonyms": [],
+    "scene": "Kisi public situation mein na-insaafi ka example do."
   },
   {
-    "word": "maukaparast",
+    "word": "insaaf",
     "level": "H3",
-    "meaning": "Jo fayde ke liye apna paksh badal le",
+    "meaning": "Sabke saath sahi aur barabar bartav",
     "synonyms": [
-      "swarthi",
-      "avsarwadi"
+      "nyaay"
     ],
-    "antonyms": [
-      "siddhantwadi",
-      "usool-pasand"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo fayde ke liye apna paksh badal le"
+    "antonyms": [],
+    "scene": "Doston ke beech insaaf karna kab mushkil hota hai?"
   },
   {
-    "word": "sahishnu",
+    "word": "nazarandaaz",
     "level": "H3",
-    "meaning": "Jo alag soch ko bardasht kar sake",
+    "meaning": "Jaan-boojhkar kisi baat par dhyaan na dena",
     "synonyms": [
-      "udaar",
-      "tolerant"
+      "ignore karna"
     ],
-    "antonyms": [
-      "asahishnu",
-      "sankirn"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo alag soch ko bardasht kar sake"
+    "antonyms": [],
+    "scene": "Kisi zaroori message ko nazarandaaz karne ka nuksaan batao."
   },
   {
-    "word": "asahishnu",
+    "word": "dilchaspi",
     "level": "H3",
-    "meaning": "Jo alag soch ya baat bardasht na kare",
+    "meaning": "Kisi cheez ko jaanne ya karne ka interest",
     "synonyms": [
-      "kattar",
-      "sankirn"
+      "ruchi"
     ],
-    "antonyms": [
-      "sahishnu",
-      "udaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo alag soch ya baat bardasht na kare"
+    "antonyms": [],
+    "scene": "Kisi topic mein apni dilchaspi kaise badhaoge?"
   },
   {
-    "word": "udaar",
+    "word": "khudgarzi",
     "level": "H3",
-    "meaning": "Jo doosron ke prati khule dil ka ho",
+    "meaning": "Sirf apne faayde ke baare mein sochna",
     "synonyms": [
-      "dildaar",
-      "generous"
+      "swarth"
     ],
-    "antonyms": [
-      "kanjoos",
-      "sankirn"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo doosron ke prati khule dil ka ho"
+    "antonyms": [],
+    "scene": "Khudgarzi se dosti par kya asar pad sakta hai?"
   },
   {
-    "word": "kanjoos",
+    "word": "nisswarthata",
     "level": "H3",
-    "meaning": "Jo kharch karne ya dene mein bahut hichkichaaye",
+    "meaning": "Bina apne faayde ke doosron ke liye karna",
     "synonyms": [
-      "makhichoos",
-      "kripan"
+      "paropkar"
     ],
-    "antonyms": [
-      "udaar",
-      "dildaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kharch karne ya dene mein bahut hichkichaaye"
+    "antonyms": [],
+    "scene": "Nisswarth madad ka ek example do."
   },
   {
-    "word": "nishpaksh",
+    "word": "sharmindagi",
     "level": "H3",
-    "meaning": "Jo kisi ek taraf ka paksh na le",
+    "meaning": "Galti ya awkward baat ke baad mehsoos hone wali sharam",
     "synonyms": [
-      "tatasth",
-      "impartial"
+      "jhemp"
     ],
-    "antonyms": [
-      "pakshpaati",
-      "biased"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kisi ek taraf ka paksh na le"
+    "antonyms": [],
+    "scene": "Kisi chhoti galti ke baad sharmindagi se kaise deal karoge?"
   },
   {
-    "word": "pakshpaati",
+    "word": "beizzati",
     "level": "H3",
-    "meaning": "Jo bina wajah ek taraf ka saath de",
+    "meaning": "Kisi ko neecha dikhane ya apmaanit karne ki haalat",
     "synonyms": [
-      "biased",
-      "tarafdaar"
+      "apmaan"
     ],
-    "antonyms": [
-      "nishpaksh",
-      "tatasth"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo bina wajah ek taraf ka saath de"
+    "antonyms": [],
+    "scene": "Public mein kisi ki beizzati karna galat kyun hai?"
   },
   {
-    "word": "tatasth",
+    "word": "izzat",
     "level": "H3",
-    "meaning": "Jo kisi paksh mein na ho",
+    "meaning": "Kisi ke liye respect ya maan",
     "synonyms": [
-      "nishpaksh",
-      "neutral"
+      "samman"
     ],
-    "antonyms": [
-      "pakshpaati",
-      "tarafdaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kisi paksh mein na ho"
+    "antonyms": [],
+    "scene": "Doosron ki izzat dikhane ka ek simple tareeka batao."
   },
   {
-    "word": "pakka",
+    "word": "afsos",
     "level": "H3",
-    "meaning": "Jo bharose ya mazbooti ke laayak ho",
+    "meaning": "Kisi baat ke ho jaane par dukh ya regret",
     "synonyms": [
-      "pukhta",
-      "sthir"
+      "pachtawa"
     ],
-    "antonyms": [
-      "kachcha",
-      "asthir"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo bharose ya mazbooti ke laayak ho"
+    "antonyms": [],
+    "scene": "Kisi chhoti baat ka afsos jo tumhe hua ho."
   },
   {
-    "word": "kachcha",
+    "word": "pachtawa",
     "level": "H3",
-    "meaning": "Jo abhi poori tarah taiyaar ya mazboot na ho",
+    "meaning": "Apne kiye ya na kiye kaam par regret hona",
     "synonyms": [
-      "adhpaka",
-      "aparipakv"
+      "afsos"
     ],
-    "antonyms": [
-      "pakka",
-      "pukhta"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo abhi poori tarah taiyaar ya mazboot na ho"
+    "antonyms": [],
+    "scene": "Aisa faisla batao jiska baad mein pachtawa hua."
   },
   {
-    "word": "asthaayi",
+    "word": "ghabrahat",
     "level": "H3",
-    "meaning": "Jo sirf kuch samay ke liye ho",
+    "meaning": "Darr ya tension se hone wali bechaini",
     "synonyms": [
-      "temporary",
-      "aarzi"
+      "nervousness"
     ],
-    "antonyms": [
-      "sthaayi",
-      "permanent"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo sirf kuch samay ke liye ho"
+    "antonyms": [],
+    "scene": "Interview se pehle ghabrahat kam karne ka tareeka batao."
   },
   {
-    "word": "sthaayi",
+    "word": "bechaini",
     "level": "H3",
-    "meaning": "Jo lambe samay tak bana rahe",
+    "meaning": "Mann ka shaant na rehna",
     "synonyms": [
-      "permanent",
-      "mustaqil"
+      "ghabrahat"
     ],
-    "antonyms": [
-      "asthaayi",
-      "aarzi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo lambe samay tak bana rahe"
+    "antonyms": [],
+    "scene": "Intezaar karte waqt bechaini kyun hoti hai?"
   },
   {
-    "word": "aarzi",
+    "word": "waaqif",
     "level": "H3",
-    "meaning": "Jo kuch waqt ke liye ho",
+    "meaning": "Kisi baat ya situation ke baare mein jaankari rakhna",
     "synonyms": [
-      "asthaayi",
-      "temporary"
+      "jaankaar"
     ],
-    "antonyms": [
-      "sthaayi",
-      "mustaqil"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kuch waqt ke liye ho"
+    "antonyms": [],
+    "scene": "Kisi naye shehar mein local rules se waaqif hona kyun zaroori hai?"
   },
   {
-    "word": "mustaqil",
+    "word": "sanjeeda",
     "level": "H3",
-    "meaning": "Jo lagataar ya sthir bana rahe",
+    "meaning": "Jo kisi baat ko seriously le",
     "synonyms": [
-      "sthaayi",
-      "nirantar"
-    ],
-    "antonyms": [
-      "aarzi",
-      "asthaayi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo lagataar ya sthir bana rahe"
-  },
-  {
-    "word": "prabhavshaali",
-    "level": "H3",
-    "meaning": "Jiska asar ya dabdaba zyada ho",
-    "synonyms": [
-      "asar-daar",
-      "taaqatwar"
-    ],
-    "antonyms": [
-      "be-asar",
-      "kamzor"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska asar ya dabdaba zyada ho"
-  },
-  {
-    "word": "prabhavheen",
-    "level": "H3",
-    "meaning": "Jiska koi khaas asar na ho",
-    "synonyms": [
-      "be-asar",
-      "nishprabhav"
-    ],
-    "antonyms": [
-      "prabhavshaali",
-      "asardaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska koi khaas asar na ho"
-  },
-  {
-    "word": "sukshm",
-    "level": "H3",
-    "meaning": "Jo bahut bareek ya chhota ho",
-    "synonyms": [
-      "bareek",
-      "naazuk"
-    ],
-    "antonyms": [
-      "sthool",
-      "mota"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo bahut bareek ya chhota ho"
-  },
-  {
-    "word": "sthool",
-    "level": "H3",
-    "meaning": "Jo bareek na ho ya mota ho",
-    "synonyms": [
-      "mota",
-      "bhaari"
-    ],
-    "antonyms": [
-      "sukshm",
-      "bareek"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo bareek na ho ya mota ho"
-  },
-  {
-    "word": "gehra",
-    "level": "H3",
-    "meaning": "Jisme depth ya intensity zyada ho",
-    "synonyms": [
-      "gambhir",
-      "athaah"
-    ],
-    "antonyms": [
-      "uthla",
-      "satahi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme depth ya intensity zyada ho"
-  },
-  {
-    "word": "uthla",
-    "level": "H3",
-    "meaning": "Jisme depth ya gehraai kam ho",
-    "synonyms": [
-      "satahi",
-      "kam-gehra"
-    ],
-    "antonyms": [
-      "gehra",
       "gambhir"
     ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jisme depth ya gehraai kam ho"
+    "antonyms": [],
+    "scene": "Kisi issue ko sanjeeda tareeke se lena kab zaroori hai?"
   },
   {
-    "word": "satahi",
+    "word": "ghair-zaroori",
     "level": "H3",
-    "meaning": "Jo sirf upar-upar se ho",
+    "meaning": "Jiski khaas zaroorat na ho",
     "synonyms": [
-      "uthla",
-      "baahari"
+      "anavashyak"
     ],
-    "antonyms": [
-      "gehra",
-      "vyaapak"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo sirf upar-upar se ho"
+    "antonyms": [],
+    "scene": "Kisi ghair-zaroori kharch ka example do."
   },
   {
-    "word": "vyaapak",
+    "word": "shukraguzaar",
     "level": "H3",
-    "meaning": "Jo bahut bade area ya scope mein phaila ho",
+    "meaning": "Jo kisi ki madad ya achhai ke liye thankful ho",
     "synonyms": [
-      "vistrit",
-      "vishaal"
+      "aabhari"
     ],
-    "antonyms": [
-      "seemit",
-      "sankuchit"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo bahut bade area ya scope mein phaila ho"
+    "antonyms": [],
+    "scene": "Kisi aise insaan ka zikr karo jiske liye tum shukraguzaar ho."
   },
   {
-    "word": "seemit",
+    "word": "ehsaan",
     "level": "H3",
-    "meaning": "Jiski had ya scope kam ho",
+    "meaning": "Kisi ki taraf se ki gayi badi madad",
     "synonyms": [
-      "mehdood",
-      "simit"
+      "upkaar"
     ],
-    "antonyms": [
-      "vyaapak",
-      "aseemit"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski had ya scope kam ho"
+    "antonyms": [],
+    "scene": "Kisi ke ehsaan ko yaad rakhna kyun achha hai?"
   },
   {
-    "word": "aseemit",
+    "word": "khushfahmi",
     "level": "H3",
-    "meaning": "Jiski koi tay seema na ho",
+    "meaning": "Bina wajah apne baare mein bahut achha soch lena",
     "synonyms": [
-      "anant",
-      "be-had"
+      "galat umeed"
     ],
-    "antonyms": [
-      "seemit",
-      "mehdood"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiski koi tay seema na ho"
+    "antonyms": [],
+    "scene": "Kisi aam khushfahmi ka example do."
   },
   {
-    "word": "sankuchit",
+    "word": "beparwah",
     "level": "H3",
-    "meaning": "Jiska daayra ya soch simti hui ho",
+    "meaning": "Jo kisi baat ki parwah ya fikr na kare",
     "synonyms": [
-      "simita",
-      "tang"
+      "befikr"
     ],
-    "antonyms": [
-      "vyaapak",
-      "udaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jiska daayra ya soch simti hui ho"
-  },
-  {
-    "word": "sahasi",
-    "level": "H3",
-    "meaning": "Jo mushkil mein bhi himmat dikhaye",
-    "synonyms": [
-      "bahadur",
-      "nidar"
-    ],
-    "antonyms": [
-      "darpok",
-      "kayar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo mushkil mein bhi himmat dikhaye"
-  },
-  {
-    "word": "darpok",
-    "level": "H3",
-    "meaning": "Jo khatre ya mushkil se dare",
-    "synonyms": [
-      "kayar",
-      "buzdil"
-    ],
-    "antonyms": [
-      "sahasi",
-      "nidar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo khatre ya mushkil se dare"
-  },
-  {
-    "word": "nidar",
-    "level": "H3",
-    "meaning": "Jo darr ke bina kaam kare",
-    "synonyms": [
-      "bahadur",
-      "be-khauf"
-    ],
-    "antonyms": [
-      "bhaybheet",
-      "darpok"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo darr ke bina kaam kare"
-  },
-  {
-    "word": "bhaybheet",
-    "level": "H3",
-    "meaning": "Jo darr se ghabraya ho",
-    "synonyms": [
-      "dara hua",
-      "sahma"
-    ],
-    "antonyms": [
-      "nidar",
-      "nirbhay"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo darr se ghabraya ho"
-  },
-  {
-    "word": "dridh",
-    "level": "H3",
-    "meaning": "Jo apne faisle ya iraade par tika rahe",
-    "synonyms": [
-      "atal",
-      "pakka"
-    ],
-    "antonyms": [
-      "dwand mein",
-      "asthir"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo apne faisle ya iraade par tika rahe"
-  },
-  {
-    "word": "asthir",
-    "level": "H3",
-    "meaning": "Jo sthir ya ek jaisa na rahe",
-    "synonyms": [
-      "chanchal",
-      "dagmag"
-    ],
-    "antonyms": [
-      "sthir",
-      "dridh"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo sthir ya ek jaisa na rahe"
-  },
-  {
-    "word": "sthir",
-    "level": "H3",
-    "meaning": "Jo apni jagah ya faisle par tika rahe",
-    "synonyms": [
-      "atal",
-      "dridh"
-    ],
-    "antonyms": [
-      "asthir",
-      "chanchal"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo apni jagah ya faisle par tika rahe"
-  },
-  {
-    "word": "chanchal",
-    "level": "H3",
-    "meaning": "Jo jaldi badalta ya tikta na ho",
-    "synonyms": [
-      "chulbula",
-      "asthir"
-    ],
-    "antonyms": [
-      "sthir",
-      "gambhir"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo jaldi badalta ya tikta na ho"
-  },
-  {
-    "word": "sankalp-baddh",
-    "level": "H3",
-    "meaning": "Jo kisi maqsad ko poora karne ke liye committed ho",
-    "synonyms": [
-      "dridh-nishchayi",
-      "pratibaddh"
-    ],
-    "antonyms": [
-      "anichchhuk",
-      "be-iraada"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kisi maqsad ko poora karne ke liye committed ho"
-  },
-  {
-    "word": "pratibaddh",
-    "level": "H3",
-    "meaning": "Jo kisi zimmedari ya vaade se bandha ho",
-    "synonyms": [
-      "vachanbaddh",
-      "committed"
-    ],
-    "antonyms": [
-      "mukt",
-      "gair-zimmedaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kisi zimmedari ya vaade se bandha ho"
-  },
-  {
-    "word": "anukool",
-    "level": "H3",
-    "meaning": "Jo kisi kaam ya sthiti ke favour mein ho",
-    "synonyms": [
-      "munasib",
-      "sahayak"
-    ],
-    "antonyms": [
-      "pratikool",
-      "vipreet"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kisi kaam ya sthiti ke favour mein ho"
-  },
-  {
-    "word": "pratikool",
-    "level": "H3",
-    "meaning": "Jo kisi kaam ya sthiti ke khilaaf ho",
-    "synonyms": [
-      "vipreet",
-      "asuvidhajanak"
-    ],
-    "antonyms": [
-      "anukool",
-      "sahayak"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kisi kaam ya sthiti ke khilaaf ho"
-  },
-  {
-    "word": "sahayak",
-    "level": "H3",
-    "meaning": "Jo madad ya support kare",
-    "synonyms": [
-      "madadgaar",
-      "upyogi"
-    ],
-    "antonyms": [
-      "baadhak",
-      "virodhi"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo madad ya support kare"
-  },
-  {
-    "word": "baadhak",
-    "level": "H3",
-    "meaning": "Jo kaam mein rukawat daale",
-    "synonyms": [
-      "avrodhak",
-      "rukawat"
-    ],
-    "antonyms": [
-      "sahayak",
-      "madadgaar"
-    ],
-    "scene": "Kisi rozmarra ki situation ya vyakti ka varnan karo jo is meaning se match karta ho: Jo kaam mein rukawat daale"
-  },
-  {
-    "word": "anishchit",
-    "level": "H3",
-    "meaning": "Jiske baare mein abhi pakka faisla ya jaankari na ho",
-    "synonyms": [
-      "aspasht",
-      "ghair-pakka"
-    ],
-    "antonyms": [
-      "nishchit",
-      "pakka"
-    ],
-    "scene": "Kisi rozmarra ki situation ka varnan karo jo is meaning se match karti ho: Jiske baare mein abhi pakka faisla ya jaankari na ho"
-  },
-  {
-    "word": "nishchit",
-    "level": "H3",
-    "meaning": "Jiske baare mein poora yakeen ya faisla ho",
-    "synonyms": [
-      "pakka",
-      "tay"
-    ],
-    "antonyms": [
-      "anishchit",
-      "anishchaya"
-    ],
-    "scene": "Kisi rozmarra ki situation ka varnan karo jo is meaning se match karti ho: Jiske baare mein poora yakeen ya faisla ho"
-  },
-  {
-    "word": "apratyashit",
-    "level": "H3",
-    "meaning": "Jo pehle se socha ya ummeed na kiya gaya ho",
-    "synonyms": [
-      "achanak",
-      "anhoona"
-    ],
-    "antonyms": [
-      "pratyashit",
-      "ummeed ke mutabik"
-    ],
-    "scene": "Kisi rozmarra ki situation ka varnan karo jo is meaning se match karti ho: Jo pehle se socha ya ummeed na kiya gaya ho"
-  },
-  {
-    "word": "anivarya",
-    "level": "H3",
-    "meaning": "Jiske bina kaam poora na ho sake",
-    "synonyms": [
-      "zaroori",
-      "laazmi"
-    ],
-    "antonyms": [
-      "vaikalpik",
-      "gair-zaroori"
-    ],
-    "scene": "Kisi rozmarra ki situation ka varnan karo jo is meaning se match karti ho: Jiske bina kaam poora na ho sake"
-  },
-  {
-    "word": "vaikalpik",
-    "level": "H3",
-    "meaning": "Jo zaroori na ho aur choice par depend kare",
-    "synonyms": [
-      "optional",
-      "ikhtiyaari"
-    ],
-    "antonyms": [
-      "anivarya",
-      "laazmi"
-    ],
-    "scene": "Kisi rozmarra ki situation ka varnan karo jo is meaning se match karti ho: Jo zaroori na ho aur choice par depend kare"
-  },
-  {
-    "word": "sarvabhaumik",
-    "level": "H3",
-    "meaning": "Jo sabhi logon ya jagahon par lagu ho",
-    "synonyms": [
-      "universal",
-      "aam"
-    ],
-    "antonyms": [
-      "seemit",
-      "sthaniya"
-    ],
-    "scene": "Kisi rozmarra ki situation ka varnan karo jo is meaning se match karti ho: Jo sabhi logon ya jagahon par lagu ho"
-  },
-  {
-    "word": "bahu-aayaami",
-    "level": "H3",
-    "meaning": "Jiske kai alag pehlu ya dimensions hon",
-    "synonyms": [
-      "anek-pakshiya",
-      "vyaapak"
-    ],
-    "antonyms": [
-      "ek-aayaami",
-      "seemit"
-    ],
-    "scene": "Kisi rozmarra ki situation ka varnan karo jo is meaning se match karti ho: Jiske kai alag pehlu ya dimensions hon"
+    "antonyms": [],
+    "scene": "Beparwah hone aur relaxed rehne mein kya farq hai?"
   }
 ];
