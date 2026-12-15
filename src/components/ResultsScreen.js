@@ -17,7 +17,7 @@ const VERDICT = {
 function promptFor(e) {
   if (e.mode === "meaning") return e.meaning;
   if (e.mode === "sentence") return e.language === "hi" ? `${e.scene} — “${e.word}” ka use karo.` : `${e.scene} — use “${e.word}”.`;
-  if (e.language === "hi") return `${e.mode === "synonym" ? "Synonym" : "Antonym"} for “${e.word}”`;
+  if (e.language === "hi") return `${e.mode === "synonym" ? "Iska synonym" : "Iska antonym"}: “${e.word}”`;
   return `${e.mode === "synonym" ? "Synonym" : "Antonym"} for “${e.word}”`;
 }
 
