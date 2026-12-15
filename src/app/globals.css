@@ -701,3 +701,7 @@ html[data-visual-style="pixel"][data-theme="light"] body {
   .experience-copy strong { font-size: 19px; }
   .language-note { font-size: 12px; }
 }
+
+/* Match the setup controls' type scale in the Make it yours panel. */
+.experience-picker .seg { font-size: 14px; }
+.theme-pixel .experience-picker .seg { font-size: 12px; }
