@@ -9,7 +9,8 @@ test("Hindi bank contains 150 Roman-script words across H1-H3", () => {
   assert.equal(HINDI_WORDS.length, 150);
   for (const level of ["H1", "H2", "H3"])
     assert.equal(HINDI_WORDS.filter((entry) => entry.level === level).length, 50);
-  assert.equal(new Set(HINDI_WORDS.map((entry) => entry.word)).size, 150);\n  for (const entry of HINDI_WORDS) {
+  assert.equal(new Set(HINDI_WORDS.map((entry) => entry.word)).size, 150);
+  for (const entry of HINDI_WORDS) {
     assert.match(entry.word, /^[a-z][a-z'-]{1,29}$/);
     assert.ok(entry.meaning && entry.scene && Array.isArray(entry.synonyms) && Array.isArray(entry.antonyms));
     assert.doesNotMatch(JSON.stringify(entry), /[\u0900-\u097f]/);
