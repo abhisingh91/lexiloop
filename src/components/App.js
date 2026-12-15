@@ -47,7 +47,13 @@ export default function App() {
       <main id="main" className="main">
         {mission.phase === "idle" && (
           <SetupScreen state={state} bank={bank} onPref={setPref} onStart={startSession} error={error}
-            onReset={() => updateState(() => ({ ...DEFAULT_STATE, prefs: state.prefs }))} />
+            onReset={() => updateState((current) => {
+              const isHindi = (prefs.language || "en") === "hi";
+              const history = Object.fromEntries(Object.entries(current.history).filter(([key]) => isHindi ? !key.startsWith("hi:") : key.startsWith("hi:")));
+              const best = Object.fromEntries(Object.entries(current.best).filter(([key]) => isHindi ? !key.startsWith("hi:") : key.startsWith("hi:")));
+              const sessions = current.sessions.filter((session) => ((session.language || "en") === "hi") !== isHindi);
+              return { ...current, history, best, sessions };
+            })} />
         )}
         {mission.phase === "playing" && <PlayScreen mission={mission} />}
         {mission.phase === "done" && <ResultsScreen mission={mission} onAgain={startSession} onHome={goHome} />}
