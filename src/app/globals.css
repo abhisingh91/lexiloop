@@ -957,3 +957,39 @@ html[data-visual-style="pixel"][data-theme="light"] body {
   padding-inline: 2px;
   white-space: nowrap;
 }
+
+
+/* Final layout: duration and level are separate full-width rows on every device. */
+.options-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100%;
+  gap: 16px !important;
+}
+.options-row > .field {
+  width: 100% !important;
+  min-width: 0;
+}
+.options-row > .field .segmented {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none !important;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+}
+.options-row > .field .seg {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: center;
+}
+.theme-pixel .options-row > .field .seg {
+  padding-inline: 8px;
+  font-size: 12px;
+}
