@@ -726,3 +726,18 @@ html[data-visual-style="pixel"][data-theme="light"] body {
   .experience-controls.combined-controls { grid-template-columns: 1fr; gap: 12px; }
   .experience-picker .combined-controls .segmented { width: max-content; max-width: 100%; }
 }
+
+
+/* Tighten both preference controls: size to their labels, never stretch into empty space. */
+.experience-picker .preference-control { justify-items: start; }
+.experience-picker .combined-controls .segmented {
+  display: inline-flex;
+  width: fit-content !important;
+  max-width: 100%;
+  justify-self: start;
+}
+.experience-picker .combined-controls .seg { flex: 0 0 auto; }
+@media (max-width: 600px) {
+  .experience-picker .combined-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience-picker .combined-controls .segmented { width: fit-content !important; }
+}
