@@ -5,14 +5,17 @@ import { modeLabel } from "../lib/modes.js";
 
 const date = (ts) => new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
-export default function ProgressPanel({ state, onReset }) {
+export default function ProgressPanel({ state, onReset, language = "en" }) {
   const [confirming, setConfirming] = useState(false);
-  const { sessions, history, best } = state;
-  const words = new Set(Object.values(history).flatMap((m) => Object.keys(m))).size;
+  const { history, best } = state;
+  const sessions = state.sessions.filter((s) => (s.language || "en") === language);
+  const keys = Object.keys(history).filter((key) => language === "hi" ? key.startsWith("hi:") : !key.startsWith("hi:"));
+  const words = new Set(keys.flatMap((key) => Object.keys(history[key] || {}))).size;
   const verified = sessions.reduce((n, s) => n + s.verified, 0);
   const correct = sessions.reduce((n, s) => n + s.correct, 0);
   const accuracy = verified ? Math.round((correct / verified) * 100) : null;
-  const top = Math.max(0, ...Object.values(best));
+  const bestKeys = Object.keys(best).filter((key) => language === "hi" ? key.startsWith("hi:") : !key.startsWith("hi:"));
+  const top = Math.max(0, ...bestKeys.map((key) => best[key] || 0));
 
   return (
     <section className="card" aria-labelledby="progress-title">
@@ -29,7 +32,7 @@ export default function ProgressPanel({ state, onReset }) {
         ))}
       </div>
       {sessions.length === 0 ? (
-        <p className="muted">Complete your first session and your stats will appear here. Everything is stored privately on this device.</p>
+        <p className="muted">Complete your first {language === "hi" ? "Hindi" : "English"} session and your stats will appear here. Everything is stored privately on this device.</p>
       ) : (
         <>
           <dl className="stats">
