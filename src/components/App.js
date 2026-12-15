@@ -7,12 +7,12 @@ import ResultsScreen from "./ResultsScreen.js";
 import { useMission } from "../hooks/useMission.js";
 import { mergeBank } from "../lib/vocabulary.js";
 import { engineMode } from "../lib/modes.js";
-import { DEFAULT_STATE, applyResults, getServerState, getState, subscribe, updateState } from "../lib/storage.js";
+import { applyResults, getServerState, getState, subscribe, updateState } from "../lib/storage.js";
 
 export default function App() {
   const state = useSyncExternalStore(subscribe, getState, getServerState);
   const { prefs } = state;
-  const bank = useMemo(() => mergeBank(), []);
+  const bank = useMemo(() => mergeBank(prefs.language || "en"), [prefs.language]);
   const [error, setError] = useState("");
   const mission = useMission({ onReviewed: (payload) => updateState((s) => applyResults(s, payload)) });
 
@@ -31,7 +31,8 @@ export default function App() {
 
   const startSession = useCallback(() => {
     const mode = engineMode(prefs.mission, prefs.relation);
-    const count = mission.start({ mode, level: prefs.level, duration: prefs.duration }, bank, state.history[mode]);
+    const historyKey = prefs.language === "hi" ? `hi:${mode}` : mode;
+    const count = mission.start({ mode, language: prefs.language || "en", level: prefs.level, duration: prefs.duration }, bank, state.history[historyKey]);
     if (!count) { setError("No words are available for this selection yet. Try another level or practice type."); return; }
     setError("");
   }, [prefs, bank, state.history, mission]);
@@ -46,7 +47,13 @@ export default function App() {
       <main id="main" className="main">
         {mission.phase === "idle" && (
           <SetupScreen state={state} bank={bank} onPref={setPref} onStart={startSession} error={error}
-            onReset={() => updateState(() => ({ ...DEFAULT_STATE, prefs: state.prefs }))} />
+            onReset={() => updateState((current) => {
+              const isHindi = (prefs.language || "en") === "hi";
+              const history = Object.fromEntries(Object.entries(current.history).filter(([key]) => isHindi ? !key.startsWith("hi:") : key.startsWith("hi:")));
+              const best = Object.fromEntries(Object.entries(current.best).filter(([key]) => isHindi ? !key.startsWith("hi:") : key.startsWith("hi:")));
+              const sessions = current.sessions.filter((session) => ((session.language || "en") === "hi") !== isHindi);
+              return { ...current, history, best, sessions };
+            })} />
         )}
         {mission.phase === "playing" && <PlayScreen mission={mission} />}
         {mission.phase === "done" && <ResultsScreen mission={mission} onAgain={startSession} onHome={goHome} />}

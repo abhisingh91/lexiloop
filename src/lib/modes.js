@@ -15,10 +15,13 @@ export const DURATIONS = [
   { value: 300, label: "5 min" }, { value: 600, label: "10 min" },
 ];
 
-export const LEVEL_OPTIONS = [
-  { value: "Mixed", label: "All levels" }, { value: "B1", label: "B1" },
-  { value: "B2", label: "B2" }, { value: "C1", label: "C1" },
-];
+export const LEVEL_OPTIONS = {
+  en: [{ value: "Mixed", label: "All levels" }, { value: "B1", label: "B1" }, { value: "B2", label: "B2" }, { value: "C1", label: "C1" }],
+  hi: [{ value: "Mixed", label: "All levels" }, { value: "H1", label: "H1" }, { value: "H2", label: "H2" }, { value: "H3", label: "H3" }],
+};
+
+export const LANGUAGE_OPTIONS = [{ value: "en", label: "English" }, { value: "hi", label: "Hindi" }];
+export const levelNames = (language) => language === "hi" ? ["H1", "H2", "H3"] : ["B1", "B2", "C1"];
 
 export const engineMode = (mission, relation) => (mission === "relations" ? relation : mission);
 

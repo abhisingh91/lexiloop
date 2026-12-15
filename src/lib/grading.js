@@ -10,9 +10,11 @@ export const normalize = (value) =>
     .replace(/\s+/g, " ")
     .trim();
 
-export function forms(word) {
+export function forms(word, language = "en") {
   const w = normalize(word);
-  const set = new Set([w, `${w}s`, `${w}es`, `${w}ed`, `${w}d`, `${w}ing`, `${w}ly`]);
+  const set = new Set([w]);
+  if (language === "hi") return set;
+  for (const form of [`${w}s`, `${w}es`, `${w}ed`, `${w}d`, `${w}ing`, `${w}ly`]) set.add(form);
   const last = w.slice(-1);
   if (w.endsWith("e")) { set.add(`${w.slice(0, -1)}ing`); set.add(`${w.slice(0, -1)}ably`); }
   if (w.endsWith("y")) { set.add(`${w.slice(0, -1)}ies`); set.add(`${w.slice(0, -1)}ied`); set.add(`${w.slice(0, -1)}ily`); }
@@ -21,8 +23,8 @@ export function forms(word) {
   return set;
 }
 
-export const containsWord = (text, word) => {
-  const wordForms = forms(word);
+export const containsWord = (text, word, language = "en") => {
+  const wordForms = forms(word, language);
   return normalize(text).split(" ").some((token) => wordForms.has(token));
 };
 
@@ -58,16 +60,16 @@ export function gradeOffline(entries) {
 export function gradeLocal(entry) {
   const answer = normalize(entry.response);
   const word = normalize(entry.word);
-  const wordForms = forms(word);
+  const wordForms = forms(word, entry.language);
 
   if (!answer) return result("incorrect", "No answer was given.");
 
   if (entry.mode === "meaning") {
     const definitionTokens = new Set(normalize(entry.meaning).split(" "));
-    if ([...forms(answer)].some((form) => definitionTokens.has(form)))
+    if ([...forms(answer, entry.language)].some((form) => definitionTokens.has(form)))
       return result("incorrect", "Use the word being defined, not a word copied from the definition.");
     if (wordForms.has(answer)) return result("correct", "Correct word recalled.");
-    if (word.length >= 7 && editDistance(answer, word) <= 1)
+    if (entry.language !== "hi" && word.length >= 7 && editDistance(answer, word) <= 1)
       return result("correct", `Correct — mind the spelling: “${word}”.`);
     // A different word may still fit the definition; let the tutor assess it.
     return result("needs-review", "");
@@ -78,15 +80,15 @@ export function gradeLocal(entry) {
     const accepted = (isSyn ? entry.synonyms : entry.antonyms) || [];
     const opposite = (isSyn ? entry.antonyms : entry.synonyms) || [];
     if (wordForms.has(answer)) return result("incorrect", "That is the target word itself.");
-    if (accepted.some((a) => forms(a).has(answer))) return result("correct", `Valid ${isSyn ? "synonym" : "antonym"}.`);
-    if (opposite.some((a) => forms(a).has(answer)))
+    if (accepted.some((a) => forms(a, entry.language).has(answer))) return result("correct", `Valid ${isSyn ? "synonym" : "antonym"}.`);
+    if (opposite.some((a) => forms(a, entry.language).has(answer)))
       return result("incorrect", `That is actually ${isSyn ? "an antonym" : "a synonym"}.`);
     return result("needs-review", "");
   }
 
   const tokens = answer.split(" ").filter(Boolean);
-  if (!containsWord(answer, word)) return result("incorrect", `Use “${word}” (or a form of it) in your sentence.`);
-  if (tokens.length < 4) return result("incorrect", "Write a complete sentence of at least four words.");
+  if (!containsWord(answer, word, entry.language)) return result("incorrect", `Use “${word}” (or a form of it) in your sentence.`);
+  if (tokens.length < (entry.language === "hi" ? 3 : 4)) return result("incorrect", entry.language === "hi" ? "Kam se kam 3 words ka natural Hinglish sentence likho." : "Write a complete sentence of at least four words.");
   if (answer === normalize(entry.scene)) return result("incorrect", "Write your own sentence, not the scene.");
   return result("needs-review", "");
 }

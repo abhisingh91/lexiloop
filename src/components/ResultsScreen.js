@@ -16,7 +16,8 @@ const VERDICT = {
 
 function promptFor(e) {
   if (e.mode === "meaning") return e.meaning;
-  if (e.mode === "sentence") return `${e.scene} — use “${e.word}”.`;
+  if (e.mode === "sentence") return e.language === "hi" ? `${e.scene} — “${e.word}” ka use karo.` : `${e.scene} — use “${e.word}”.`;
+  if (e.language === "hi") return `${e.mode === "synonym" ? "Iska synonym" : "Iska antonym"}: “${e.word}”`;
   return `${e.mode === "synonym" ? "Synonym" : "Antonym"} for “${e.word}”`;
 }
 
@@ -44,6 +45,7 @@ export default function ResultsScreen({ mission, onAgain, onHome }) {
       <p className="eyebrow">{modeLabel(config.mode)} · session complete</p>
       <h1 className="h1-sm">Session summary</h1>
       <p className="muted">{REASON[reason]}</p>
+      {config.language === "hi" && <p className="muted small">Hindi practice · Answers reviewed for natural, conversational Hinglish in Roman script.</p>}
 
       {answered.length === 0 && <p className="notice">No answers were submitted in this session.</p>}
 

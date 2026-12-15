@@ -3,7 +3,7 @@ const KEY = "lexiloop:v3";
 
 export const DEFAULT_STATE = Object.freeze({
   version: 3,
-  prefs: { mission: "meaning", relation: "synonym", duration: 180, level: "Mixed", theme: "system", visualStyle: "classic" },
+  prefs: { language: "en", mission: "meaning", relation: "synonym", duration: 180, level: "Mixed", theme: "system", visualStyle: "classic" },
   history: {},
   bank: [],
   sessions: [],
@@ -32,8 +32,9 @@ export function updateState(fn) {
   listeners.forEach((l) => l());
 }
 
-export function applyResults(state, { mode, level, entries, results }, now = Date.now()) {
-  const modeHistory = { ...(state.history[mode] || {}) };
+export function applyResults(state, { mode, level, language = "en", entries, results }, now = Date.now()) {
+  const historyKey = language === "hi" ? `hi:${mode}` : mode;
+  const modeHistory = { ...(state.history[historyKey] || {}) };
   let verified = 0, correct = 0, ri = 0;
   for (const e of entries) {
     const prev = modeHistory[e.word] || { seen: 0, last: 0, missed: 0 };
@@ -50,11 +51,11 @@ export function applyResults(state, { mode, level, entries, results }, now = Dat
     modeHistory[e.word] = { seen: prev.seen + 1, last: now, missed };
   }
   const score = correct * 10;
-  const session = { ts: now, mode, level, correct, verified, answered: entries.filter((e) => !e.skipped).length, score };
+  const session = { ts: now, mode, language, level, correct, verified, answered: entries.filter((e) => !e.skipped).length, score };
   return {
     ...state,
-    history: { ...state.history, [mode]: modeHistory },
+    history: { ...state.history, [historyKey]: modeHistory },
     sessions: [session, ...state.sessions].slice(0, 50),
-    best: { ...state.best, [mode]: Math.max(state.best[mode] || 0, score) },
+    best: { ...state.best, [historyKey]: Math.max(state.best[historyKey] || 0, score) },
   };
 }

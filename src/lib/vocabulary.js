@@ -1,4 +1,5 @@
 import { WORDS } from "./data/words.js";
+import { HINDI_WORDS } from "./data/hindi.js";
 import { ANTONYMS, SCENES } from "./data/extras.js";
 
 export const LEVELS = ["B1", "B2", "C1"];
@@ -24,4 +25,8 @@ export function supports(entry, mode) {
   }
 }
 
-export function mergeBank() { return CURATED; }
+export const HINDI_CURATED = HINDI_WORDS.map((entry) => ({
+  ...entry, language: "hi", origin: "curated",
+  synonyms: clean(entry.synonyms, entry.word), antonyms: clean(entry.antonyms, entry.word),
+}));
+export function mergeBank(language = "en") { return language === "hi" ? HINDI_CURATED : CURATED; }

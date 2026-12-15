@@ -1,7 +1,7 @@
 // Strict, dependency-free request validation shared by the API routes.
 
 export const MODES = ["meaning", "synonym", "antonym", "sentence"];
-export const LEVELS = ["Mixed", "B1", "B2", "C1"];
+export const LEVELS = ["Mixed", "B1", "B2", "C1", "H1", "H2", "H3"];
 const WORD_RE = /^[a-z][a-z'-]{1,29}$/;
 
 const str = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
@@ -11,6 +11,8 @@ const strList = (v, maxItems, maxLen) =>
 export const clip = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "");
 
 export function validateEvaluateBody(body) {
+  const language = body?.language === "hi" ? "hi" : body?.language === undefined || body?.language === "en" ? "en" : null;
+  if (!language) return { ok: false, error: "A valid language is required." };
   const entries = body?.entries;
   if (!Array.isArray(entries) || entries.length === 0 || entries.length > 100)
     return { ok: false, error: "Between 1 and 100 answers are required." };
@@ -24,11 +26,11 @@ export function validateEvaluateBody(body) {
       (e.antonyms === undefined || strList(e.antonyms, 12, 60));
     if (!ok) return { ok: false, error: "One or more answers were malformed." };
     clean.push({
-      mode: e.mode, word: e.word.toLowerCase(), meaning: clip(e.meaning, 250), scene: clip(e.scene || "", 250),
+      mode: e.mode, language, word: e.word.toLowerCase(), meaning: clip(e.meaning, 250), scene: clip(e.scene || "", 250),
       response: clip(e.response, 500), synonyms: e.synonyms || [], antonyms: e.antonyms || [],
     });
   }
-  return { ok: true, entries: clean };
+  return { ok: true, language, entries: clean };
 }
 
 export function validateWordsBody(body) {

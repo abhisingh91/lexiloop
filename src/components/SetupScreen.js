@@ -2,13 +2,14 @@
 import { useState } from "react";
 import { Icon, Segmented } from "./ui.js";
 import ProgressPanel from "./ProgressPanel.js";
-import { MISSIONS, RELATIONS, DURATIONS, LEVEL_OPTIONS } from "../lib/modes.js";
+import { MISSIONS, RELATIONS, DURATIONS, LEVEL_OPTIONS, LANGUAGE_OPTIONS, levelNames } from "../lib/modes.js";
 
 export default function SetupScreen({ state, bank, onPref, onStart, onReset, error }) {
   const { prefs } = state;
   const [wordBankOpen, setWordBankOpen] = useState(false);
   const mission = MISSIONS.find((m) => m.id === prefs.mission);
-  const levels = ["B1", "B2", "C1"];
+  const language = prefs.language || "en";
+  const levels = levelNames(language);
   const supportsPractice = (w) => prefs.mission === "relations"
     ? Boolean(w[prefs.relation === "synonym" ? "synonyms" : "antonyms"]?.length)
     : prefs.mission === "sentence" ? Boolean(w.scene && w.meaning) : Boolean(w.meaning);
@@ -22,22 +23,33 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Vocabulary practice · B1–C1</p>
+        <p className="eyebrow">Vocabulary practice</p>
         <h1>Learn words you will <em>actually use.</em></h1>
         <p className="lead">Short, focused sessions that help you recognise words and use them naturally, with clear feedback on your answers.</p>
       </section>
 
-      <section className="experience-picker" aria-label="Choose your interface">
+      <section className="experience-picker" aria-label="Session preferences">
         <div className="experience-copy">
-          <span className="section-kicker">Make it yours</span>
-          <strong>Choose your interface</strong>
-          <span>Switch looks anytime. Your progress stays the same.</span>
+          <strong>Session preferences</strong>
         </div>
-        <div className="experience-controls">
-          <Segmented label="Interface" value={prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "arcade" : "classic"} onChange={(visualStyle) => onPref({ visualStyle: visualStyle === "arcade" ? "pixel" : "classic" })} options={[
-            { value: "classic", label: "Classic" },
-            { value: "arcade", label: "Arcade" },
-          ]} />
+        <div className="experience-controls combined-controls">
+          <div className="preference-control">
+            <div className="preference-description">
+              <strong>Choose your interface</strong>
+              <span>Pick the look you prefer.</span>
+            </div>
+            <Segmented label="Choose your interface" value={prefs.visualStyle === "pixel" || prefs.visualStyle === "pixel-light" ? "arcade" : "classic"} onChange={(visualStyle) => onPref({ visualStyle: visualStyle === "arcade" ? "pixel" : "classic" })} options={[
+              { value: "classic", label: "Classic" },
+              { value: "arcade", label: "Arcade" },
+            ]} />
+          </div>
+          <div className="preference-control">
+            <div className="preference-description">
+              <strong>Choose your learning language</strong>
+              <span>Choose the language you want to practise.</span>
+            </div>
+            <Segmented label="Choose your learning language" value={language} onChange={(value) => onPref({ language: value, level: "Mixed" })} options={LANGUAGE_OPTIONS} />
+          </div>
         </div>
       </section>
 
@@ -50,7 +62,7 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
           </div>
           <div className="options-row options-row-top">
             <Segmented label="Duration" value={prefs.duration} onChange={(duration) => onPref({ duration })} options={DURATIONS} />
-            <Segmented label="Level" value={prefs.level} onChange={(level) => onPref({ level })} options={LEVEL_OPTIONS} />
+            <Segmented label="Level" value={prefs.level} onChange={(level) => onPref({ level })} options={LEVEL_OPTIONS[language]} />
           </div>
           <div className="field practice-field">
             <div className="field-label" id="mission-label">Practice type</div>
@@ -66,9 +78,6 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
               ))}
             </div>
           </div>
-          {prefs.mission === "sentence" && (
-            <p className="sentence-guidance"><strong>Sentence challenge:</strong> Write a natural, complete sentence using the target word. It must contain at least 4 words.</p>
-          )}
 
           {prefs.mission === "relations" && (
             <Segmented label="Relation" value={prefs.relation} onChange={(relation) => onPref({ relation })} options={RELATIONS} />
@@ -100,7 +109,7 @@ export default function SetupScreen({ state, bank, onPref, onStart, onReset, err
             <button type="button" className="btn btn-primary" onClick={onStart}>Start session <Icon name="arrow" /></button>
           </div>
         </section>
-        <ProgressPanel state={state} onReset={onReset} />
+        <ProgressPanel state={state} onReset={onReset} language={language} />
       </div>
     </>
   );
